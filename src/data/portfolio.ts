@@ -22,6 +22,7 @@ export type IconName =
   | "git-branch"
   | "briefcase"
   | "graduation-cap"
+  | "award"
   | "external-link"
   | "github";
 
@@ -336,7 +337,7 @@ export const CASES: CaseStudy[] = [
     short: "ARM VINO",
     icon: "cctv",
     domain: "Plate recognition · Edge AI",
-    year: 2021,
+    year: 2022,
     status: "Completed",
     line: "Set up a plate-recognition camera from the browser, not the terminal.",
     role: "Frontend development · UI design · 2026 rebuild",
@@ -366,14 +367,17 @@ export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js · TS · Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js · TS · FastAPI", status: "Prototype", caseId: "cmms-plus" },
   { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js · FastAPI · REST", status: "Prototype", caseId: "cmms-plus" },
+  { year: 2026, title: "Jalur", desc: "Highway network, assets and operations", domain: "Operations", stack: "Next.js · TS · Docker", status: "In progress" },
   { year: 2026, title: "RoadOps", desc: "AI road inspection to repair queue", domain: "Operations", stack: "Next.js · TS · CV", status: "Prototype", caseId: "roadops" },
+  { year: 2026, title: "RoadMaster Maintenance", desc: "Work orders, inspections and assets", domain: "Operations", stack: "Next.js · TS · REST", status: "Concept" },
   { year: 2026, title: "Analytics Presentation", desc: "Executive reports that stay consistent", domain: "Analytics", stack: "React · TS · Chart.js", status: "Prototype", caseId: "analytics-presentation" },
   { year: 2026, title: "MRT Operations Monitor", desc: "Rail crowding, fleet & forecasts", domain: "Transport", stack: "Next.js · TS · Chart.js", status: "Prototype", caseId: "mrt-operations-monitor" },
   { year: 2026, title: "Image Analysis Builder", desc: "Guided setup for image-analysis jobs", domain: "Computer vision", stack: "React · TS · AI", status: "Prototype" },
   { year: 2026, title: "Visual Analytics Interfaces", desc: "Camera output turned into evidence", domain: "Computer vision", stack: "React · TS · CV", status: "Prototype" },
+  { year: 2026, title: "ANPR Vision", desc: "Plate-recognition monitoring and search", domain: "Computer vision", stack: "Next.js · TS · MQTT", status: "Prototype" },
   { year: 2026, title: "Developer Source Viewer", desc: "Inspect API responses in-product", domain: "Dev tools", stack: "Next.js · TS · JSON", status: "Concept" },
   { year: 2026, title: "Recogine Company Site", desc: "Products and capabilities, clearly told", domain: "Web", stack: "HTML · CSS · JS", status: "In progress" },
-  { year: 2021, title: "ARM VINO ANPR Webview", desc: "Plate-recognition camera setup in the browser", domain: "Computer vision", stack: "Flask · jQuery · Next.js", status: "Completed", caseId: "arm-vino-anpr-webview" },
+  { year: 2022, title: "ARM VINO ANPR Webview", desc: "Plate-recognition camera setup in the browser", domain: "Computer vision", stack: "Flask · jQuery · Next.js", status: "Completed", caseId: "arm-vino-anpr-webview" },
   { year: 2021, title: "Traffic Vehicle Analytics", desc: "Public traffic data dashboard", domain: "Analytics", stack: "React · JS", status: "Completed" },
   { year: 2021, title: "Train Load Indicator", desc: "Train crowding at a glance", domain: "Transport", stack: "React · Chart.js", status: "Completed" },
   { year: 2021, title: "React Weather Search", desc: "Weather search with live API data", domain: "Web", stack: "React · Axios", status: "Completed" },
@@ -455,9 +459,19 @@ export const groupScore = (g: SkillGroup) =>
 export const TOOLKIT: ToolkitGroup[] = [
   { icon: "layout-template", title: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"] },
   { icon: "chart-line", title: "Data & viz", items: ["Recharts", "Chart.js", "Grafana", "PostgreSQL", "SQL"] },
-  { icon: "server", title: "Backend", items: ["FastAPI", "Flask", "Node.js", "Express", "REST APIs"] },
+  { icon: "server", title: "Backend", items: ["Python", "FastAPI", "Flask", "Node.js", "Express", "REST APIs"] },
   { icon: "git-branch", title: "Delivery", items: ["Docker", "Git", "GitHub", "GitLab", "Vercel"] },
 ];
+
+/** First day of full-time work (Recogine, Jan 2022). Years of experience count from here. */
+export const CAREER_START = new Date(2022, 0, 1);
+
+/** Whole years since CAREER_START. Worked out when the site is built, so a rebuild picks up a new year. */
+export const YEARS_EXPERIENCE = (() => {
+  const now = new Date();
+  const months = (now.getFullYear() - CAREER_START.getFullYear()) * 12 + now.getMonth() - CAREER_START.getMonth();
+  return Math.floor(months / 12);
+})();
 
 export const TIMELINE: TimelineEntry[] = [
   {
@@ -469,21 +483,35 @@ export const TIMELINE: TimelineEntry[] = [
     desc: "I build dashboards and product UI for traffic, transit, maintenance and computer-vision products, from first idea to working prototype.",
   },
   {
+    icon: "briefcase",
+    date: "Mar 2021 — Aug 2021",
+    title: "Research Intern",
+    org: "IT Centre, Universiti Kebangsaan Malaysia",
+    desc: "Researched Microsoft products and features, and helped write technical documentation and research reports.",
+  },
+  {
     icon: "graduation-cap",
     date: "2018 — 2021",
     title: "B.Sc. Computer Science (Hons.)",
     org: "Universiti Teknologi MARA",
     desc: "First Class Honours · CGPA 3.51",
   },
+  {
+    icon: "graduation-cap",
+    date: "2015 — 2018",
+    title: "Diploma in Computer Science",
+    org: "Universiti Teknologi MARA, Kelantan",
+    desc: "CGPA 3.62 · Mentor, C++ Peer Mentoring",
+  },
 ];
 
-/** Dashboard modules in the KKR NITMC product; shown in the hero chip and the stats row. */
-export const MODULES_SHIPPED = 15;
+/** Dashboard modules in the KKR NITMC prototype; shown in the hero chip and the stats row. */
+export const KKR_MODULES = 15;
 
 export const STATS: Stat[] = [
-  { value: 4, suffix: "+", label: "years building dashboards" },
+  { value: YEARS_EXPERIENCE, suffix: "+", label: "years building dashboards" },
   { value: ARCHIVE.length, label: "products & prototypes" },
-  { value: MODULES_SHIPPED, label: "modules in one product" },
+  { value: KKR_MODULES, label: "modules in one product" },
   { display: "1", sup: "st", label: "Class Hons., Computer Science" },
 ];
 

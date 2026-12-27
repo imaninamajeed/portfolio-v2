@@ -1,4 +1,5 @@
 import { SKILLS, SKILL_LEVELS, TIMELINE, TOOLKIT, groupScore, type SkillLevel } from "@/data/portfolio";
+import { RESUME } from "@/data/resume";
 import { cssVars, reveal } from "@/lib/dom";
 
 import { Icon } from "./icon";
@@ -80,6 +81,22 @@ export function Experience() {
               </div>
             ))}
           </div>
+
+          {/* Same list as the résumé, so the two stay in step. */}
+          <h3 className={`${styles.subhead} ${styles.certsHead}`}>Certifications</h3>
+          <ul className={`glass ${styles.certs}`} {...reveal()}>
+            {RESUME.certifications.map((cert) => (
+              <li key={cert.title} className={styles.cert}>
+                <Icon name="award" />
+                <div>
+                  <p className={styles.certTitle}>{cert.title}</p>
+                  <p className={styles.certMeta}>
+                    {cert.issuer} · {cert.date}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

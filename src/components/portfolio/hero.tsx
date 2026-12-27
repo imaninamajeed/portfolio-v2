@@ -1,6 +1,6 @@
 import { ArrowDownRight, CodeXml, FileText, LayoutDashboard, MapPin } from "lucide-react";
 
-import { MODULES_SHIPPED, ROLES, SITE, roleName } from "@/data/portfolio";
+import { KKR_MODULES, ROLES, SITE, roleName } from "@/data/portfolio";
 import { cssVars } from "@/lib/dom";
 
 import { HeroPortrait } from "./hero-portrait";
@@ -79,7 +79,7 @@ export function Hero() {
           <CodeXml /> React · Next.js · TS
         </div>
         <div className={`${styles.chip} ${styles.chipB}`} aria-hidden="true">
-          <LayoutDashboard /> {MODULES_SHIPPED} modules shipped
+          <LayoutDashboard /> {KKR_MODULES} modules, one product
         </div>
       </div>
     </section>

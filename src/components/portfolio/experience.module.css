@@ -111,6 +111,37 @@
   gap: 6px;
 }
 
+.certsHead {
+  margin-top: 32px;
+}
+.certs {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+}
+.cert {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.cert :global(.lucide) {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--volt-fg);
+}
+.certTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+}
+.certMeta {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+
 /* ---------- Row 2: radar + skill groups ---------- */
 .skills {
   display: grid;

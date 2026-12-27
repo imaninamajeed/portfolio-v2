@@ -4,7 +4,7 @@
  * verified numbers only, prototypes labelled as prototypes.
  */
 
-import { SITE, type CaseId, type IconName } from "./portfolio";
+import { ARCHIVE, KKR_MODULES, SITE, YEARS_EXPERIENCE, type CaseId, type IconName } from "./portfolio";
 
 export type ResumeProjectStatus = "Live demo" | "Prototype" | "In development" | "Concept";
 
@@ -55,14 +55,14 @@ export const RESUME = {
 
   /** At-a-glance strip on the page (not printed; the summary carries the same facts). */
   highlights: [
-    { value: "4+ yrs", label: "building web products" },
-    { value: "15", label: "modules in one shipped dashboard" },
-    { value: "8", label: "products & prototypes" },
+    { value: `${YEARS_EXPERIENCE}+ yrs`, label: "building web products" },
+    { value: String(KKR_MODULES), label: "modules in one deployed dashboard" },
+    // Same count as the home page's stats row.
+    { value: String(ARCHIVE.length), label: "products & prototypes" },
     { value: "1st", label: "Class Honours, Computer Science" },
   ],
 
-  summary:
-    "Software engineer with 4+ years of experience building web applications, operational dashboards and product prototypes for intelligent transportation, traffic intelligence and asset-management teams. Combines frontend engineering in React, Next.js and TypeScript with product thinking and UI/UX design to turn complex operational data into clear, responsive interfaces. Experienced with REST API integration, SQL and PostgreSQL, data visualisation and Docker-based delivery. First Class Honours in Computer Science.",
+  summary: `Software engineer with ${YEARS_EXPERIENCE}+ years of experience building web applications, operational dashboards and product prototypes for intelligent transportation, traffic intelligence and asset-management teams. Combines frontend engineering in React, Next.js and TypeScript with product thinking and UI/UX design to turn complex operational data into clear, responsive interfaces. Experienced with REST API integration, SQL and PostgreSQL, data visualisation and Docker-based delivery. First Class Honours in Computer Science.`,
 
   skills: [
     {
@@ -95,7 +95,7 @@ export const RESUME = {
     {
       icon: "server",
       title: "Backend & integration",
-      items: ["REST APIs", "FastAPI", "Flask", "Node.js", "Express.js", "Axios", "MQTT", "JWT authentication", "Postman"],
+      items: ["Python", "REST APIs", "FastAPI", "Flask", "Node.js", "Express.js", "Axios", "MQTT", "JWT authentication", "Postman"],
     },
     {
       icon: "git-branch",
@@ -144,7 +144,7 @@ export const RESUME = {
       title: "KKR NITMC Dashboard",
       subtitle: "Traffic & transit operations",
       year: 2026,
-      status: "Live demo",
+      status: "Prototype",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Recharts", "Google Maps API"],
       bullets: [
         "Unified executive, operations, traffic, transit and planning views into 15 dashboard modules within one navigable interface, deployed on Vercel.",
@@ -224,7 +224,7 @@ export const RESUME = {
     {
       title: "ARM VINO ANPR Webview",
       subtitle: "ANPR camera control panel",
-      year: 2021,
+      year: 2022,
       status: "Live demo",
       stack: ["Flask", "jQuery", "Bootstrap", "JSON Schema", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
       bullets: [

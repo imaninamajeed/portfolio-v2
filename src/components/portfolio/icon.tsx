@@ -1,4 +1,5 @@
 import {
+  Award,
   Boxes,
   Briefcase,
   Cctv,
@@ -63,6 +64,7 @@ const ICONS: Record<IconName, ComponentType<IconProps>> = {
   "git-branch": GitBranch,
   briefcase: Briefcase,
   "graduation-cap": GraduationCap,
+  award: Award,
   "external-link": ExternalLink,
   github: Github,
 };
