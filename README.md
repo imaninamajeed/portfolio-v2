@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Imanina Majeed — Portfolio
 
-## Getting Started
+Next.js portfolio site: featured work on the homepage, a searchable project
+archive, and a reusable case-study template driven by one typed data file.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- [Next.js](https://nextjs.org) (App Router, TypeScript)
+- [Tailwind CSS v4](https://tailwindcss.com) for tokens and utilities, CSS Modules for section styles
+- [`next/font`](https://nextjs.org/docs/app/getting-started/fonts): Oxanium (headings) and Outfit (body)
+- [lucide-react](https://lucide.dev) icons
+- [pnpm](https://pnpm.io), the only supported package manager
+
+The visual system (tokens, type, motion, light/dark rules) is specified in [`THEME.md`](THEME.md).
+
+## Structure
+
+```text
+src/
+├── app/
+│   ├── layout.tsx               # Fonts, theme init script, metadata, shell
+│   ├── page.tsx                 # Hero → Stats → Roles → Work → Archive → Experience (timeline + skills radar) → Contact
+│   ├── resume/page.tsx          # Web résumé (prints to a clean A4 PDF)
+│   ├── globals.css              # Design tokens + shared primitives
+│   ├── manifest.ts, icon.svg, apple-icon.png, favicon.ico, opengraph-image.tsx
+├── components/portfolio/        # One file (+ .module.css) per section; "use client" only where needed
+├── data/portfolio.ts            # Portfolio content
+├── data/resume.ts               # Résumé content
+└── lib/                         # theme.ts (theme storage), dom.ts (helpers)
+public/
+├── icons/                       # PWA icons
+├── images/projects/             # Optional screenshots, named after the case id
+└── resume/                      # Résumé PDF
+archive/                         # Superseded predecessors, kept for reference
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Add a project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open `src/data/portfolio.ts`, duplicate an object in `CASES`, and update its
+fields (`id`, `title`, `domain`, `status`, `metrics`, `problem`, `did`,
+`result`, `stack`, …). Add the new id to the `CaseId` type. The work cards, the
+case dialog and the "next project" flow all derive from this array. To list it
+in the archive, add a row to `ARCHIVE` with `caseId` set.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`sketch` picks the animated interface drawing shown when there is no
+screenshot: `map`, `table`, `periods`, `line` or `pipeline`. To use a real
+screenshot instead, drop it in `public/images/projects/<id>.png` and set
+`image: "/images/projects/<id>.png"`.
 
-## Learn More
+Case studies deep-link at `/#case/<id>`.
 
-To learn more about Next.js, take a look at the following resources:
+## Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm lint
+pnpm build
+pnpm start    # serve the production build locally
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Zero-config on [Vercel](https://vercel.com): connect the repo, it detects
+Next.js and `pnpm-lock.yaml` automatically. No `vercel.json` required.
