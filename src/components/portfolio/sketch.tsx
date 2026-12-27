@@ -276,7 +276,7 @@ function AnprSketch() {
       <rect className={s.accent} x="66" y="63" width="26" height="2" rx="1" />
       <rect className={s.aPanel} x="346" y="47" width="42" height="13" rx="6.5" />
       <text className={s.label} x="367" y="55.6" fontSize="5.8" textAnchor="middle">
-        EN · BM
+        EN / BM
       </text>
 
       {/* Reference frame: a road scene from the camera */}
@@ -321,7 +321,7 @@ function AnprSketch() {
       <rect className={s.osdBg} x="150" y="84" width="74" height="12" rx="3" />
       <circle className={clsx(s.rec, s.blink)} cx="157" cy="90" r="2.2" />
       <text className={s.osd} x="162" y="92.2" fontSize="5.6">
-        cam-01 · 25 fps
+        cam-01, 25 fps
       </text>
 
       {/* Detection zone, always inside the crop area (the app enforces it), with a scan line,

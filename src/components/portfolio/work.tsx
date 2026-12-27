@@ -48,7 +48,7 @@ export function Work() {
               </div>
               <p className={styles.domain}>
                 <Icon name={study.icon} />
-                {study.domain} · {study.year}
+                {study.domain}, {study.year}
               </p>
               <h3 id={`card-${study.id}`}>{study.title}</h3>
               <p className={styles.line}>{study.line}</p>

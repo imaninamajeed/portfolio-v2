@@ -257,7 +257,7 @@ function StatusBadge({ s, color, status, year }: { s: Styles; color: string; sta
     <View style={[s.badge, { borderColor: hexAlpha(color, 0.45), backgroundColor: hexAlpha(color, 0.1) }]}>
       <PdfIcon name={STATUS_ICON[status]} size={7} color={color} strokeWidth={2.4} />
       <Text style={[s.badgeText, { color }]}>
-        {status} · {year}
+        {status}, {year}
       </Text>
     </View>
   );
@@ -384,7 +384,7 @@ export function PortfolioResume({ mode }: { mode: PortfolioMode }) {
                     <Bullets s={s} c={c} items={p.bullets} card />
                     <View style={s.footRow}>
                       <PdfIcon name="code-xml" size={7.5} color={c.text3} style={{ marginTop: 0.6 }} />
-                      <Text style={s.tech}>{p.stack.join("\u00a0 ·  ")}</Text>
+                      <Text style={s.tech}>{p.stack.join(", ")}</Text>
                     </View>
                     {p.link && (
                       <View style={s.cardLink}>
@@ -410,7 +410,7 @@ export function PortfolioResume({ mode }: { mode: PortfolioMode }) {
                   <Text style={s.entryTitle}>{e.title}</Text>
                   <Text style={s.entryOrg}>{e.org}</Text>
                   <Text style={s.entryMeta}>
-                    {e.dates} · {e.notes[0]}
+                    {e.dates} ({e.notes[0]})
                   </Text>
                 </View>
               ))}
@@ -423,7 +423,7 @@ export function PortfolioResume({ mode }: { mode: PortfolioMode }) {
                 <View key={cert.title} style={s.entry}>
                   <Text style={s.entryTitle}>{cert.title}</Text>
                   <Text style={s.entryMeta}>
-                    {cert.issuer} · {cert.date}
+                    {cert.issuer}, {cert.date}
                   </Text>
                 </View>
               ))}

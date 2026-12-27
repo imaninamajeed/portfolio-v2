@@ -14,10 +14,10 @@ export function PdfOptions() {
         <FileText /> ATS-friendly
       </a>
       <a className="btn btn-ghost btn-sm" href={resumePdfHref("dark")} {...external}>
-        <Moon /> Portfolio · Dark
+        <Moon /> Portfolio (Dark)
       </a>
       <a className="btn btn-ghost btn-sm" href={resumePdfHref("light")} {...external}>
-        <Sun /> Portfolio · Light
+        <Sun /> Portfolio (Light)
       </a>
     </div>
   );

@@ -147,7 +147,7 @@ export function CaseDialog() {
         <span className={styles.crumb}>
           {study && (
             <>
-              <b>{pad(index + 1)}</b> / {pad(CASES.length)} &nbsp;·&nbsp; {study.title}
+              <b>{pad(index + 1)}</b> / {pad(CASES.length)}: {study.title}
             </>
           )}
         </span>
@@ -176,7 +176,7 @@ export function CaseDialog() {
             <header>
               <p className={styles.domain}>
                 <Icon name={study.icon} />
-                {study.domain} · {study.year}
+                {study.domain}, {study.year}
               </p>
               <h2 className={styles.title} id="case-title">
                 {study.title}

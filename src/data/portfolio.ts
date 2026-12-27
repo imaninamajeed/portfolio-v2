@@ -16,6 +16,7 @@ export type IconName =
   | "train-front"
   | "scan-eye"
   | "cctv"
+  | "siren"
   | "layout-template"
   | "chart-line"
   | "server"
@@ -37,6 +38,7 @@ export type CaseId =
   | "analytics-presentation"
   | "mrt-operations-monitor"
   | "roadops"
+  | "tvas"
   | "arm-vino-anpr-webview";
 
 export interface Metric {
@@ -203,7 +205,7 @@ export const CASES: CaseStudy[] = [
     year: 2026,
     status: "Prototype",
     line: "One home for Malaysia’s traffic and transit operations data.",
-    role: "Frontend engineering · UI/UX direction · Dashboard design",
+    role: "Frontend engineering, UI/UX direction, dashboard design",
     image: "/images/projects/kkr-nitmc-dashboard.png",
     sketch: "map",
     links: [
@@ -233,7 +235,7 @@ export const CASES: CaseStudy[] = [
     year: 2026,
     status: "Prototype",
     line: "Clear maintenance operations, with live enterprise data kept safely read-only.",
-    role: "Frontend engineering · UX architecture · Integration design",
+    role: "Frontend engineering, UX architecture, integration design",
     sketch: "table",
     metrics: [
       { v: "5", l: "role-based views" },
@@ -260,7 +262,7 @@ export const CASES: CaseStudy[] = [
     year: 2026,
     status: "Prototype",
     line: "Executive reports where the headline always agrees with the chart.",
-    role: "Dashboard UX · Data storytelling · Frontend prototyping",
+    role: "Dashboard UX, data storytelling, frontend prototyping",
     sketch: "periods",
     metrics: [
       { v: "4", l: "periods, daily to quarterly" },
@@ -287,7 +289,7 @@ export const CASES: CaseStudy[] = [
     year: 2026,
     status: "Prototype",
     line: "Crowding, fleet and service risk for the MRT Kajang Line, from control room to boardroom.",
-    role: "Frontend engineering · Information design · Dashboard UX",
+    role: "Frontend engineering, information design, dashboard UX",
     sketch: "line",
     metrics: [
       { v: "2", l: "audiences: ops & execs" },
@@ -310,11 +312,11 @@ export const CASES: CaseStudy[] = [
     title: "RoadOps",
     short: "RoadOps",
     icon: "scan-eye",
-    domain: "Road maintenance · AI",
+    domain: "AI road maintenance",
     year: 2026,
     status: "Prototype",
     line: "From AI-detected road defect to scheduled repair, without losing the evidence.",
-    role: "Product naming · UX direction · Dashboard design",
+    role: "Product naming, UX direction, dashboard design",
     sketch: "pipeline",
     metrics: [
       { v: "3", l: "stages: detect, rank, fix" },
@@ -332,15 +334,42 @@ export const CASES: CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "Computer vision", "Maps"],
   },
   {
+    id: "tvas",
+    title: "Traffic Violation Alert System",
+    short: "TVAS",
+    icon: "siren",
+    domain: "Traffic enforcement",
+    year: 2023,
+    status: "Completed",
+    line: "Camera-detected U-turns, illegal parking and zone breaches, alerted live and easy to look up later.",
+    role: "Frontend engineering, dashboard design, settings UX",
+    sketch: "line",
+    metrics: [
+      { v: "3", l: "violation types: U-turn, parking, zone" },
+      { v: "6", l: "dashboard charts" },
+      { v: "446", l: "of 587 frontend commits" },
+    ],
+    problem:
+      "Detecting a violation is only half the job. Operators need to see it as it happens, find it again later, and adjust the system without waiting for a developer.",
+    did: [
+      "Dashboard of today’s counts, types and trend, top cameras and monthly comparison",
+      "Camera feed page with violation alerts pushed live over MQTT",
+      "History searchable by plate number, with date range and type filters",
+      "Settings page generated from a JSON Schema, plus light and dark themes",
+    ],
+    result: "One web app to watch live alerts, review past violations and change settings.",
+    stack: ["React", "React Admin", "Material UI", "Recharts", "MQTT", "JSON Schema", "Grafana", "FastAPI", "PostgreSQL", "Docker"],
+  },
+  {
     id: "arm-vino-anpr-webview",
     title: "ARM VINO ANPR Webview",
     short: "ARM VINO",
     icon: "cctv",
-    domain: "Plate recognition · Edge AI",
+    domain: "Edge AI plate recognition",
     year: 2022,
     status: "Completed",
     line: "Set up a plate-recognition camera from the browser, not the terminal.",
-    role: "Frontend development · UI design · 2026 rebuild",
+    role: "Frontend development, UI design, 2026 rebuild",
     sketch: "anpr",
     links: [
       { label: "Live demo", href: "https://arm-vino.vercel.app", icon: "external-link", primary: true },
@@ -364,23 +393,24 @@ export const CASES: CaseStudy[] = [
 ];
 
 export const ARCHIVE: ArchiveEntry[] = [
-  { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js · TS · Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
-  { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js · TS · FastAPI", status: "Prototype", caseId: "cmms-plus" },
-  { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js · FastAPI · REST", status: "Prototype", caseId: "cmms-plus" },
-  { year: 2026, title: "Jalur", desc: "Highway network, assets and operations", domain: "Operations", stack: "Next.js · TS · Docker", status: "In progress" },
-  { year: 2026, title: "RoadOps", desc: "AI road inspection to repair queue", domain: "Operations", stack: "Next.js · TS · CV", status: "Prototype", caseId: "roadops" },
-  { year: 2026, title: "RoadMaster Maintenance", desc: "Work orders, inspections and assets", domain: "Operations", stack: "Next.js · TS · REST", status: "Concept" },
-  { year: 2026, title: "Analytics Presentation", desc: "Executive reports that stay consistent", domain: "Analytics", stack: "React · TS · Chart.js", status: "Prototype", caseId: "analytics-presentation" },
-  { year: 2026, title: "MRT Operations Monitor", desc: "Rail crowding, fleet & forecasts", domain: "Transport", stack: "Next.js · TS · Chart.js", status: "Prototype", caseId: "mrt-operations-monitor" },
-  { year: 2026, title: "Image Analysis Builder", desc: "Guided setup for image-analysis jobs", domain: "Computer vision", stack: "React · TS · AI", status: "Prototype" },
-  { year: 2026, title: "Visual Analytics Interfaces", desc: "Camera output turned into evidence", domain: "Computer vision", stack: "React · TS · CV", status: "Prototype" },
-  { year: 2026, title: "ANPR Vision", desc: "Plate-recognition monitoring and search", domain: "Computer vision", stack: "Next.js · TS · MQTT", status: "Prototype" },
-  { year: 2026, title: "Developer Source Viewer", desc: "Inspect API responses in-product", domain: "Dev tools", stack: "Next.js · TS · JSON", status: "Concept" },
-  { year: 2026, title: "Recogine Company Site", desc: "Products and capabilities, clearly told", domain: "Web", stack: "HTML · CSS · JS", status: "In progress" },
-  { year: 2022, title: "ARM VINO ANPR Webview", desc: "Plate-recognition camera setup in the browser", domain: "Computer vision", stack: "Flask · jQuery · Next.js", status: "Completed", caseId: "arm-vino-anpr-webview" },
-  { year: 2021, title: "Traffic Vehicle Analytics", desc: "Public traffic data dashboard", domain: "Analytics", stack: "React · JS", status: "Completed" },
-  { year: 2021, title: "Train Load Indicator", desc: "Train crowding at a glance", domain: "Transport", stack: "React · Chart.js", status: "Completed" },
-  { year: 2021, title: "React Weather Search", desc: "Weather search with live API data", domain: "Web", stack: "React · Axios", status: "Completed" },
+  { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
+  { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
+  { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js, FastAPI, REST", status: "Prototype", caseId: "cmms-plus" },
+  { year: 2026, title: "Jalur", desc: "Highway network, assets and operations", domain: "Operations", stack: "Next.js, TS, Docker", status: "In progress" },
+  { year: 2026, title: "RoadOps", desc: "AI road inspection to repair queue", domain: "Operations", stack: "Next.js, TS, CV", status: "Prototype", caseId: "roadops" },
+  { year: 2026, title: "RoadMaster Maintenance", desc: "Work orders, inspections and assets", domain: "Operations", stack: "Next.js, TS, REST", status: "Concept" },
+  { year: 2026, title: "Analytics Presentation", desc: "Executive reports that stay consistent", domain: "Analytics", stack: "React, TS, Chart.js", status: "Prototype", caseId: "analytics-presentation" },
+  { year: 2026, title: "MRT Operations Monitor", desc: "Rail crowding, fleet & forecasts", domain: "Transport", stack: "Next.js, TS, Chart.js", status: "Prototype", caseId: "mrt-operations-monitor" },
+  { year: 2026, title: "Image Analysis Builder", desc: "Guided setup for image-analysis jobs", domain: "Computer vision", stack: "React, TS, AI", status: "Prototype" },
+  { year: 2026, title: "Visual Analytics Interfaces", desc: "Camera output turned into evidence", domain: "Computer vision", stack: "React, TS, CV", status: "Prototype" },
+  { year: 2026, title: "ANPR Vision", desc: "Plate-recognition monitoring and search", domain: "Computer vision", stack: "Next.js, TS, MQTT", status: "Prototype" },
+  { year: 2026, title: "Developer Source Viewer", desc: "Inspect API responses in-product", domain: "Dev tools", stack: "Next.js, TS, JSON", status: "Concept" },
+  { year: 2026, title: "Recogine Company Site", desc: "Products and capabilities, clearly told", domain: "Web", stack: "HTML, CSS, JS", status: "In progress" },
+  { year: 2024, title: "Train Load Indicator", desc: "Train crowding at a glance", domain: "Transport", stack: "React, Chart.js", status: "Completed" },
+  { year: 2024, title: "React Weather Search", desc: "Weather search with live API data", domain: "Web", stack: "React, Axios", status: "Completed" },
+  { year: 2023, title: "Traffic Violation Alert System", desc: "Live alerts for camera-detected violations", domain: "Computer vision", stack: "React, React Admin, MQTT", status: "Completed", caseId: "tvas" },
+  { year: 2022, title: "ARM VINO ANPR Webview", desc: "Plate-recognition camera setup in the browser", domain: "Computer vision", stack: "Flask, jQuery, Next.js", status: "Completed", caseId: "arm-vino-anpr-webview" },
+  { year: 2021, title: "Traffic Vehicle Analytics", desc: "Public traffic data dashboard", domain: "Analytics", stack: "React, JS", status: "Completed" },
 ];
 
 export const SKILL_LEVELS: Record<SkillLevel, string> = {
@@ -494,14 +524,14 @@ export const TIMELINE: TimelineEntry[] = [
     date: "2018 — 2021",
     title: "B.Sc. Computer Science (Hons.)",
     org: "Universiti Teknologi MARA",
-    desc: "First Class Honours · CGPA 3.51",
+    desc: "First Class Honours, CGPA 3.51",
   },
   {
     icon: "graduation-cap",
     date: "2015 — 2018",
     title: "Diploma in Computer Science",
     org: "Universiti Teknologi MARA, Kelantan",
-    desc: "CGPA 3.62 · Mentor, C++ Peer Mentoring",
+    desc: "CGPA 3.62, mentor in the C++ Peer Mentoring programme",
   },
 ];
 

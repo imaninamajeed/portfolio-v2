@@ -91,7 +91,7 @@ export function Experience() {
                 <div>
                   <p className={styles.certTitle}>{cert.title}</p>
                   <p className={styles.certMeta}>
-                    {cert.issuer} · {cert.date}
+                    {cert.issuer}, {cert.date}
                   </p>
                 </div>
               </li>

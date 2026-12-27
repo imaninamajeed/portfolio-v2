@@ -15,13 +15,13 @@ const OPTIONS = [
   },
   {
     key: "dark",
-    title: "Portfolio · Dark",
+    title: "Portfolio (Dark)",
     text: "Looks like this site, in dark. Great for sharing by email or chat.",
     page: styles.pageDark,
   },
   {
     key: "light",
-    title: "Portfolio · Light",
+    title: "Portfolio (Light)",
     text: "Looks like this site, in light. Reads well on screen and on paper.",
     page: styles.pageLight,
   },

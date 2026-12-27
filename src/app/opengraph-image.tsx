@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
           <div>Complex work,</div>
           <div style={{ color: "#C8FF3D" }}>made simple.</div>
         </div>
-        <div style={{ fontSize: 30, color: "#7CE7FF" }}>Frontend Developer · Product Engineer (Software) · UI/UX Developer</div>
+        <div style={{ fontSize: 30, color: "#7CE7FF" }}>Frontend Developer, Product Engineer (Software), UI/UX Developer</div>
       </div>
     ),
     { ...size },

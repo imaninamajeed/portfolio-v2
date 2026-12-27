@@ -76,7 +76,7 @@ export function Hero() {
           </div>
         </HoloCard>
         <div className={`${styles.chip} ${styles.chipA}`} aria-hidden="true">
-          <CodeXml /> React · Next.js · TS
+          <CodeXml /> React, Next.js, TS
         </div>
         <div className={`${styles.chip} ${styles.chipB}`} aria-hidden="true">
           <LayoutDashboard /> {KKR_MODULES} modules, one product
