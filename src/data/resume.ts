@@ -171,7 +171,7 @@ export const RESUME = {
       subtitle: "AI road inspection & maintenance platform",
       year: 2026,
       status: "In development",
-      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "MapLibre", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zod", "MapLibre", "Recharts", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
       bullets: [
         "Named and shaped the product, first prototyped as RoadOps, around a detect, prioritise, act workflow.",
         "Designed KPI dashboards, detection review, hotspot maps, a severity-ranked priority queue and mobile-capture flows.",
