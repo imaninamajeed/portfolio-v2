@@ -8,6 +8,7 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { NAV, SITE } from "@/data/portfolio";
 
 import { Clock } from "./clock";
+import { CommandMenu } from "./command-menu";
 import { SECTION_ICONS } from "./section-icons";
 import { ThemeToggle } from "./theme-toggle";
 import { LinkButton } from "./ui";
@@ -90,9 +91,10 @@ export function Header() {
             <LinkButton href="/#contact" size="sm" magnetic className={styles.cta}>
               Let’s talk <ArrowUpRight />
             </LinkButton>
-            {/* Tools: local time, résumé, theme */}
+            {/* Tools: local time, search, résumé, theme */}
             <div className={styles.tools}>
               <Clock className={styles.clock} />
+              <CommandMenu />
               <a
                 className="icon-btn"
                 href={SITE.resume}

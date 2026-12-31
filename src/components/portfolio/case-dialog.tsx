@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from "react";
 
-import { CASES, CASE_BY_ID, SITE, isCaseId, pad, type CaseId } from "@/data/portfolio";
+import { CASES, CASE_BY_ID, SITE, caseHref, isCaseId, pad, type CaseId } from "@/data/portfolio";
 
 import { Icon } from "./icon";
 import { ProjectVisual } from "./project-visual";
@@ -48,6 +48,13 @@ function parseCaseId(hash: string): CaseId | null {
 
 /** history.pushState / replaceState don't fire hashchange, so announce the change ourselves. */
 const notifyHashChange = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+
+/** Opens a case. A pushed entry means Back closes the dialog; an already open case is swapped in place. */
+export function openCase(id: CaseId) {
+  if (parseCaseId(window.location.hash)) window.history.replaceState(window.history.state, "", caseHref(id));
+  else window.history.pushState({ case: true }, "", caseHref(id));
+  notifyHashChange();
+}
 
 export function CaseDialog() {
   const hash = useSyncExternalStore(subscribeHash, readHash, serverHash);
