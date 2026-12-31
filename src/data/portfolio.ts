@@ -227,7 +227,7 @@ export const CASES: CaseStudy[] = [
       "Pothole severity estimated from the detection box, since the model gives none",
     ],
     result: "Recogine’s road-maintenance platform, from the executive overview to the field inspector’s phone.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "MapLibre", "deck.gl", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zod", "MapLibre", "deck.gl", "Recharts", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
   },
   {
     id: "kkr-nitmc-dashboard",
