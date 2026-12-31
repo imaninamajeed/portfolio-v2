@@ -117,7 +117,7 @@
   }
 }
 
-/* ---------- Labelled scenes (ARM VINO, KKR NITMC). Unlike the other sketches (always a dark
+/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect). Unlike the other sketches (always a dark
    screen) they follow the theme: night scene in dark, day scene in light. */
 .scene {
   --a-bg: var(--screen);
@@ -414,7 +414,8 @@
 /* The global .lucide rule sizes icons at 1em */
 .navIcon,
 .navIconOn,
-.busIcon {
+.busIcon,
+.stepIcon {
   font-size: 7px;
 }
 .navIcon {
@@ -472,4 +473,30 @@
   to {
     offset-distance: 82%;
   }
+}
+
+/* ---------- RoadPerfect: the defect in the camera frame, its place on the map, severity bars */
+.laneFill {
+  fill: var(--a-lane);
+}
+.hole {
+  fill: #07090d;
+  stroke: var(--a-lane);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.puddle {
+  fill: #7f93ad;
+  opacity: 0.7;
+}
+.mapInset {
+  fill: var(--a-ground);
+  stroke: var(--a-casing);
+  stroke-width: 1.6;
+}
+.barOff {
+  fill: var(--a-line);
+}
+.stepIcon {
+  color: var(--volt-ink);
 }

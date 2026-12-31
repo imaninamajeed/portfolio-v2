@@ -31,7 +31,7 @@ export type IconName =
 export type ProjectStatus = "Prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
-export type SketchKind = "map" | "table" | "periods" | "line" | "pipeline" | "anpr" | "nitmc";
+export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect";
 
 export type CaseId =
   | "kkr-nitmc-dashboard"
@@ -208,7 +208,7 @@ export const CASES: CaseStudy[] = [
     status: "In progress",
     line: "From AI-detected road defect to verified repair, without losing the evidence.",
     role: "Product naming, UX direction, frontend engineering, backend features",
-    sketch: "pipeline",
+    sketch: "roadperfect",
     links: [
       { label: "Live demo", href: "https://cloud.recogine.com:11443/roadperfect/jalur", icon: "external-link", primary: true },
     ],

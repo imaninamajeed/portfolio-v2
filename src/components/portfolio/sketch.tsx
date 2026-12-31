@@ -2,18 +2,30 @@ import clsx from "clsx";
 import {
   BrainCircuit,
   Bus,
+  Camera,
+  Check,
+  ClipboardList,
   Command,
+  Cpu,
   DatabaseZap,
+  FileText,
+  Gauge,
   House,
   LandPlot,
+  LayoutGrid,
   Leaf,
+  List,
   Map as MapIcon,
   Navigation,
   RadioTower,
+  Route,
   Search,
   ShieldAlert,
+  ShieldCheck,
+  Siren,
   Sparkles,
   TrendingDown,
+  Truck,
   UserCog,
   Waypoints,
   type LucideIcon,
@@ -149,41 +161,6 @@ function LineSketch() {
             opacity=".85"
           />
           <rect className={s.mute} x="330" y={70 + i * 34} width="36" height="4" rx="2" />
-        </g>
-      ))}
-    </Shell>
-  );
-}
-
-function PipelineSketch() {
-  const pins: [number, number, Tone][] = [
-    [110, 170, "volt"],
-    [168, 136, "ice"],
-    [206, 198, "volt"],
-    [142, 222, "violet"],
-    [236, 150, "ice"],
-  ];
-  const queue: Tone[] = ["volt", "volt", "ice", "ice", "violet"];
-  return (
-    <Shell>
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i}>
-          <rect className={i === 2 ? s.volt : s.mute2} x={44 + i * 70} y="64" width="60" height="20" rx="10" />
-          {i < 3 && <path className={clsx(s.line, s.flow)} d={`M${104 + i * 70} 74h10`} />}
-        </g>
-      ))}
-      <rect className={s.mute2} x="44" y="98" width="230" height="162" rx="8" />
-      <path className={s.line} strokeWidth="7" strokeLinecap="round" d="M60 240 Q 120 160 180 190 T 262 112 M70 122 L 262 246" />
-      {pins.map(([x, y, tone], i) => (
-        <circle key={i} className={clsx(s[tone], s.pop)} style={delay(i * 0.12)} cx={x} cy={y} r="6" />
-      ))}
-      <circle className={clsx(s.volt, s.ping)} cx="206" cy="198" r="6" />
-      <rect className={s.panel} x="288" y="98" width="148" height="162" rx="8" />
-      {queue.map((tone, i) => (
-        <g key={i} className={s.pop} style={delay(0.2 + i * 0.08)}>
-          <rect className={s[tone]} x="300" y={112 + i * 28} width="4" height="18" rx="2" />
-          <rect className={s.mute} x="312" y={113 + i * 28} width={92 - i * 8} height="6" rx="3" />
-          <rect className={s.mute2} x="312" y={123 + i * 28} width="56" height="5" rx="2.5" />
         </g>
       ))}
     </Shell>
@@ -477,7 +454,8 @@ function AnprSketch() {
 type Level = "smooth" | "moderate" | "heavy";
 
 // The app's real sidebar: [group, [icon, label][]], 15 modules in all
-const NITMC_NAV: [string | null, [LucideIcon, string][]][] = [
+type NavGroups = [string | null, [LucideIcon, string][]][];
+const NITMC_NAV: NavGroups = [
   [null, [[House, "Executive"]]],
   [
     "Operation",
@@ -509,26 +487,59 @@ const NITMC_NAV: [string | null, [LucideIcon, string][]][] = [
     ],
   ],
 ];
-const NITMC_ACTIVE = "Operation";
-const NITMC_ROW = 11.8;
-const NITMC_GROUP = 15;
+const NAV_GROUP = 15;
 
 /** Sidebar rows with their baseline y worked out once, from the group sizes. */
-const NITMC_ROWS = (() => {
+function navRows(nav: NavGroups, rowHeight: number) {
   const rows: { y: number; label: string; icon?: LucideIcon }[] = [];
   let y = 58;
-  for (const [group, items] of NITMC_NAV) {
+  for (const [group, items] of nav) {
     if (group) {
       rows.push({ y: y + 3, label: group });
-      y += NITMC_GROUP;
+      y += NAV_GROUP;
     }
     for (const [icon, label] of items) {
       rows.push({ y, label, icon });
-      y += NITMC_ROW;
+      y += rowHeight;
     }
   }
   return rows;
-})();
+}
+
+/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect). */
+function Sidebar({ rows, active }: { rows: ReturnType<typeof navRows>; active: string }) {
+  return (
+    <>
+      <rect className={s.aPanel} x="12" y="42" width="92" height="244" rx="8" />
+      {rows.map(({ y, label, icon: PageIcon }) => {
+        if (!PageIcon) {
+          return (
+            <text key={`group-${label}`} className={s.dim} x="20" y={y} fontSize="5.4" fontWeight="600">
+              {label}
+            </text>
+          );
+        }
+        const on = label === active;
+        return (
+          <g key={label}>
+            {on && (
+              <>
+                <rect className={s.volt} x="16" y={y - 7.8} width="84" height="11.4" rx="3.5" opacity=".16" />
+                <rect className={s.accent} x="16" y={y - 5.4} width="1.6" height="6.6" rx=".8" />
+              </>
+            )}
+            <PageIcon className={on ? s.navIconOn : s.navIcon} x={21} y={y - 5.6} width={7} height={7} />
+            <text className={on ? s.strong : s.label} x="32" y={y} fontSize="6.2" fontWeight={on ? 600 : 400}>
+              {label}
+            </text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+const NITMC_ROWS = navRows(NITMC_NAV, 11.8);
 
 const NITMC_KPIS: { label: string; value: string; note: string; level?: Level }[] = [
   { label: "Live congestion", value: "31%", note: "Moderate", level: "moderate" },
@@ -589,31 +600,7 @@ function NitmcSketch() {
       </text>
 
       {/* Shared sidebar: every module, Operation open */}
-      <rect className={s.aPanel} x="12" y="42" width="92" height="244" rx="8" />
-      {NITMC_ROWS.map(({ y, label, icon: ModuleIcon }) => {
-        if (!ModuleIcon) {
-          return (
-            <text key={`group-${label}`} className={s.dim} x="20" y={y} fontSize="5.4" fontWeight="600">
-              {label}
-            </text>
-          );
-        }
-        const active = label === NITMC_ACTIVE;
-        return (
-          <g key={label}>
-            {active && (
-              <>
-                <rect className={s.volt} x="16" y={y - 7.8} width="84" height="11.4" rx="3.5" opacity=".16" />
-                <rect className={s.accent} x="16" y={y - 5.4} width="1.6" height="6.6" rx=".8" />
-              </>
-            )}
-            <ModuleIcon className={active ? s.navIconOn : s.navIcon} x={21} y={y - 5.6} width={7} height={7} />
-            <text className={active ? s.strong : s.label} x="32" y={y} fontSize="6.2" fontWeight={active ? 600 : 400}>
-              {label}
-            </text>
-          </g>
-        );
-      })}
+      <Sidebar rows={NITMC_ROWS} active="Operation" />
 
       {/* Headline figures */}
       {NITMC_KPIS.map(({ label, value, note, level }, i) => {
@@ -741,17 +728,242 @@ function NitmcSketch() {
   );
 }
 
+const ROAD_NAV: NavGroups = [
+  [
+    "Monitor",
+    [
+      [Gauge, "Overview"],
+      [MapIcon, "Map"],
+      [List, "Detections"],
+      [Route, "Corridors"],
+    ],
+  ],
+  [
+    "Operate",
+    [
+      [Siren, "Alert Management"],
+      [ClipboardList, "Work Orders"],
+      [FileText, "Reports"],
+    ],
+  ],
+  [
+    "Fleet",
+    [
+      [Truck, "Vehicles"],
+      [Cpu, "Devices"],
+      [Camera, "Capture"],
+    ],
+  ],
+  [
+    "Configure",
+    [
+      [LayoutGrid, "Modules"],
+      [ShieldCheck, "Administration"],
+    ],
+  ],
+];
+const ROAD_ROWS = navRows(ROAD_NAV, 13.2);
+
+const ROAD_KPIS: { label: string; value: string; note: string; good?: boolean }[] = [
+  { label: "Defects / 100 km", value: "9.0", note: "5,504 open" },
+  { label: "Critical open", value: "482", note: "42 fewer", good: true },
+  { label: "Within SLA", value: "87%", note: "Target 80%", good: true },
+  { label: "Median repair", value: "4.2 days", note: "Was 4.8 days" },
+];
+/** `bars` fills the app's severity glyph: signal bars, so severity never rests on colour alone. */
+const ROAD_ALERTS: { kind: string; road: string; severity: string; bars: number; tone: string; sla: string }[] = [
+  { kind: "Pothole", road: "Jalan Cheras", severity: "Critical", bars: 4, tone: s.heavy, sla: "At Risk" },
+  { kind: "Pothole", road: "Jalan Ipoh", severity: "High", bars: 3, tone: s.moderate, sla: "On Track" },
+  { kind: "Damaged guardrail", road: "Jalan Kuching", severity: "Medium", bars: 2, tone: s.data, sla: "On Track" },
+];
+const ROAD_STEPS = ["Dispatched", "In Progress", "Repaired", "Verified"];
+/** Steps the job on screen has reached; the next one is being waited on. */
+const ROAD_REACHED = 2;
+
+/**
+ * RoadPerfect's Alert Management: the app's sidebar, headline figures, the photo evidence with its
+ * AI detection box, alerts ranked by severity, and the repair followed through to a verified fix.
+ * Labels are the app's own and the headline figures come from its sample data; the road scene and
+ * the three alerts are illustrative. Follows the theme like the two sketches above.
+ */
+function RoadPerfectSketch() {
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar */}
+      <rect className={s.volt} x="14" y="14" width="18" height="18" rx="5" />
+      <path className={s.inkS} strokeWidth="1.4" strokeLinecap="round" d="M17.5 19.5H28.5M20.5 19.5L18 27.5M25.5 19.5L28 27.5M23 21.5v1.2M23 25.2v1.8" />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        RoadPerfect
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        Road Intelligence Platform
+      </text>
+      <rect className={s.field} x="176" y="15" width="118" height="16" rx="8" />
+      <Search className={s.navIcon} x={182} y={19.5} width={7} height={7} />
+      <text className={s.label} x="193" y="25.2" fontSize="6">
+        Road, area or ID
+      </text>
+      <text className={s.dim} x="287" y="25.2" fontSize="5.8" textAnchor="end">
+        ⌘K
+      </text>
+      <rect className={s.volt} x="300" y="15" width="88" height="16" rx="8" />
+      <text className={s.ink} x="344" y="25.3" fontSize="6.4" textAnchor="middle">
+        Detect, rank, fix
+      </text>
+
+      <Sidebar rows={ROAD_ROWS} active="Alert Management" />
+
+      {/* Headline figures */}
+      {ROAD_KPIS.map(({ label, value, note, good }, i) => {
+        const x = 112 + i * 70;
+        return (
+          <g key={label}>
+            <rect className={s.aPanel} x={x} y="42" width="66" height="44" rx="7" />
+            <text className={s.label} x={x + 8} y="53" fontSize="5.8">
+              {label}
+            </text>
+            <text className={s.title} x={x + 8} y="67.5" fontSize="12.5">
+              {value}
+            </text>
+            {good && <circle className={s.smooth} cx={x + 10} cy="77" r="2" />}
+            <text className={good ? s.strong : s.dim} x={x + (good ? 15 : 8)} y="79" fontSize="5.6">
+              {note}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Photo evidence: the road as the patrol vehicle's camera saw it */}
+      <rect className={s.sky} x="112" y="92" width="176" height="142" rx="8" />
+      <path className={s.city} d="M112 144V131Q128 117 146 127T186 125T232 128T288 121V144Z" />
+      <path className={s.ground} d="M112 143H288V226a8 8 0 0 1-8 8H120a8 8 0 0 1-8-8Z" />
+      <path className={s.road} d="M190 143H206L272 234H124Z" />
+      <path className={s.lane} strokeWidth="1.4" d="M191 143L130 234M205 143L266 234" />
+      <path className={s.laneFill} d="M197.6 149h.8l.2 5h-1.2zM197.2 161h1.6l.3 8h-2.2zM196.7 178h2.6l.4 13h-3.4zM196 203h4l.6 20h-5.2z" />
+      <path className={s.hole} d="M162 199.5L164.5 195.5L170 194L175 192.4L182 193.4L187.5 196L189 200L185.5 203.6L179 205.2L173.5 206L166.5 204.4Z" />
+      <path className={s.puddle} d="M171 202.4Q174 199.6 180 200.2T185 201.6Q180 204 175.5 204T171 202.4Z" />
+
+      {/* What the model found in it */}
+      <rect className={s.zone} x="157" y="186" width="36" height="26" rx="2" />
+      <path className={s.scan} stroke="var(--volt)" strokeWidth="1" d="M158 187.5H192" />
+      <path className={clsx(s.voltS, s.glow)} strokeWidth="1.8" strokeLinecap="round" d="M157 193V186H164M186 186H193V193M193 205V212H186M164 212H157V205" />
+      <rect className={s.volt} x="156" y="173" width="46" height="10.5" rx="3" />
+      <text className={s.ink} x="179" y="180.4" fontSize="6" textAnchor="middle">
+        Pothole 94%
+      </text>
+
+      <rect className={s.osdBg} x="118" y="98" width="70" height="13" rx="4" />
+      <text className={s.osd} x="124" y="106.8" fontSize="6">
+        Evidence, frame 2 of 3
+      </text>
+      <rect className={s.osdBg} x="231" y="98" width="51" height="13" rx="4" />
+      <rect className={s.volt} x="235" y="101.5" width="10" height="6" rx="3" />
+      <circle className={s.tyre} cx="242" cy="104.5" r="2.2" />
+      <text className={s.osd} x="248.5" y="106.8" fontSize="6">
+        AI overlay
+      </text>
+
+      {/* The same defect on the map */}
+      <rect className={s.mapInset} x="230" y="186" width="52" height="42" rx="5" />
+      <path className={s.street} strokeWidth="2.2" d="M234 218L278 208M242 190L250 224M268 190L262 224" />
+      <path className={s.casing} strokeWidth="4.4" d="M234 199C246 200 258 204 278 196" />
+      <path className={clsx(s.corridor, s.smoothS)} strokeWidth="2.4" d="M234 199C246 200 258 204 278 196" />
+      <circle className={clsx(s.heavy, s.ping)} cx="256" cy="201" r="3" />
+      <circle className={clsx(s.heavy, s.dot)} cx="256" cy="201" r="3.6" />
+
+      <g className={s.read}>
+        <rect className={s.chip} x="210" y="150" width="72" height="22" rx="4" />
+        <text className={s.strong} x="216" y="159" fontSize="6.2" fontWeight="600">
+          Jalan Cheras
+        </text>
+        <text className={s.heavyText} x="216" y="167.4" fontSize="5.8">
+          Critical, SLA At Risk
+        </text>
+      </g>
+
+      {/* Alerts, most severe first; the top one is the one in the frame */}
+      <rect className={s.aPanel} x="294" y="92" width="94" height="142" rx="8" />
+      <text className={s.strong} x="302" y="105" fontSize="6.6" fontWeight="600">
+        Alerts by severity
+      </text>
+      <circle className={clsx(s.rec, s.blink)} cx="379" cy="102.8" r="2" />
+      {ROAD_ALERTS.map(({ kind, road, severity, bars, tone, sla }, i) => {
+        const y = 112 + i * 39.5;
+        return (
+          <g key={road}>
+            <rect className={s.field} x="300" y={y} width="82" height="35" rx="5" />
+            {i === 0 && <rect className={clsx(s.accentS, s.glow)} x="300" y={y} width="82" height="35" rx="5" />}
+            <text className={s.strong} x="307" y={y + 11} fontSize="6.4" fontWeight="600">
+              {kind}
+            </text>
+            <text className={s.label} x="307" y={y + 19.5} fontSize="5.8">
+              {road}
+            </text>
+            {[2.6, 3.8, 5, 6.2].map((h, b) => (
+              <rect key={h} className={b < bars ? tone : s.barOff} x={307 + b * 2.4} y={y + 29.4 - h} width="1.7" height={h} rx=".5" />
+            ))}
+            <text className={s.strong} x="318.5" y={y + 29} fontSize="5.6">
+              {severity}
+            </text>
+            <text className={s.label} x="377" y={y + 29} fontSize="5.4" textAnchor="end">
+              {sla}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* The repair, closed only by a clear re-scan */}
+      <rect className={s.aPanel} x="112" y="240" width="276" height="46" rx="8" />
+      <text className={s.strong} x="120" y="252.5" fontSize="6.6" fontWeight="600">
+        Repair progress
+      </text>
+      <text className={s.label} x="380" y="252.5" fontSize="5.8" textAnchor="end">
+        Verified by a clear re-scan
+      </text>
+      {ROAD_STEPS.map((step, i) => {
+        const x = 149.5 + i * 67;
+        const done = i < ROAD_REACHED;
+        const next = i === ROAD_REACHED;
+        return (
+          <g key={step}>
+            {i < ROAD_STEPS.length - 1 && (
+              <path
+                className={clsx(i < ROAD_REACHED ? s.accentS : s.aLine, i === ROAD_REACHED - 1 && s.flow)}
+                strokeWidth="1.3"
+                strokeDasharray={i < ROAD_REACHED ? undefined : "2 2"}
+                d={`M${x + 8} 264H${x + 59}`}
+              />
+            )}
+            {done && <circle className={s.volt} cx={x} cy="264" r="5.6" />}
+            {done && <Check className={s.stepIcon} x={x - 3.5} y={260.5} width={7} height={7} strokeWidth={3} />}
+            {!done && <circle className={next ? clsx(s.accentS, s.glow) : s.aLine} strokeWidth={next ? 1.6 : 1} strokeDasharray={next ? undefined : "2 2"} cx={x} cy="264" r="5" />}
+            {next && <circle className={clsx(s.accent, s.blink)} cx={x} cy="264" r="1.8" />}
+            <text className={i === ROAD_REACHED - 1 ? s.strong : s.label} x={x} y="279.5" fontSize="6.2" fontWeight={i === ROAD_REACHED - 1 ? 600 : 400} textAnchor="middle">
+              {step}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** Sketches that follow the site theme; the rest always draw a dark screen. */
-export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc"]);
+export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect"]);
 
 const SKETCHES: Record<SketchKind, () => ReactNode> = {
   table: TableSketch,
   periods: PeriodsSketch,
   line: LineSketch,
-  pipeline: PipelineSketch,
   map: MapSketch,
   anpr: AnprSketch,
   nitmc: NitmcSketch,
+  roadperfect: RoadPerfectSketch,
 };
 
 /** Animated stand-in for a project screenshot. */
