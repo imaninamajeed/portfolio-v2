@@ -207,7 +207,7 @@ export const CASES: CaseStudy[] = [
     year: 2026,
     status: "In progress",
     line: "From AI-detected road defect to verified repair, without losing the evidence.",
-    role: "Product naming, UX direction, frontend engineering",
+    role: "Product naming, UX direction, frontend engineering, backend features",
     sketch: "pipeline",
     links: [
       { label: "Live demo", href: "https://cloud.recogine.com:11443/roadperfect/jalur", icon: "external-link", primary: true },
@@ -223,9 +223,11 @@ export const CASES: CaseStudy[] = [
       "Map, alerts and work orders as views of one queue, with the photo evidence attached",
       "A repair is verified only when a later capture at the same spot comes back clear",
       "Every page switches between live and sample data, and never falls back silently",
+      "Backend features in FastAPI: agency-scoped roles, highway tagging, alert triage, work orders, field reports",
+      "Pothole severity estimated from the detection box, since the model gives none",
     ],
     result: "Recogine’s road-maintenance platform, from the executive overview to the field inspector’s phone.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "MapLibre", "deck.gl", "Docker", "Traefik"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "MapLibre", "deck.gl", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
   },
   {
     id: "kkr-nitmc-dashboard",
@@ -429,7 +431,7 @@ export const CASES: CaseStudy[] = [
 ];
 
 export const ARCHIVE: ArchiveEntry[] = [
-  { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, TS, MapLibre", status: "In progress", caseId: "roadperfect" },
+  { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, FastAPI, MapLibre", status: "In progress", caseId: "roadperfect" },
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
   { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js, FastAPI, REST", status: "Prototype", caseId: "cmms-plus" },

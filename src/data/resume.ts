@@ -95,7 +95,7 @@ export const RESUME = {
     {
       icon: "server",
       title: "Backend & integration",
-      items: ["Python", "REST APIs", "FastAPI", "Flask", "Node.js", "Express.js", "Axios", "MQTT", "JWT authentication", "Postman"],
+      items: ["Python", "REST APIs", "FastAPI", "SQLAlchemy", "Alembic", "Flask", "Node.js", "Express.js", "Axios", "MQTT", "JWT authentication", "pytest", "Postman"],
     },
     {
       icon: "git-branch",
@@ -119,6 +119,7 @@ export const RESUME = {
         "Build and maintain responsive web dashboards and operational interfaces for transportation, traffic-intelligence, road-inspection and maintenance products using React, Next.js, TypeScript and Tailwind CSS.",
         "Rebuilt the KKR NITMC traffic and transit dashboard from a static Vite prototype into a Next.js App Router application: 15 modules sharing one layout shell and a typed data layer, deployed on Vercel.",
         "Designed the frontend integration for a read-only HxGN EAM workspace, using a same-origin API proxy to keep backend hosts and credentials server-side, with clearly labelled mock and live data modes.",
+        "Built agency-scoped roles, alert triage and work-order history into the RoadPerfect FastAPI and PostgreSQL backend, with migrations and tests.",
         "Standardised reusable UI patterns for tables, filters, exports, statuses and priorities across maintenance (CMMS) and highway-operations interfaces.",
         "Translate stakeholder requirements into user flows, information architecture, wireframes and interactive prototypes for client demonstrations.",
         "Integrate interfaces with REST APIs and FastAPI services; query and present operational data with SQL, PostgreSQL and Grafana.",
@@ -170,11 +171,12 @@ export const RESUME = {
       subtitle: "AI road inspection & maintenance platform",
       year: 2026,
       status: "In development",
-      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "MapLibre", "Docker", "Traefik"],
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "MapLibre", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
       bullets: [
         "Named and shaped the product, first prototyped as RoadOps, around a detect, prioritise, act workflow.",
-        "Designed KPI dashboards, detection review, hotspot maps, a severity-ranked priority queue and mobile-capture flows for AI-detected road defects.",
+        "Designed KPI dashboards, detection review, hotspot maps, a severity-ranked priority queue and mobile-capture flows.",
         "Worked on Live/Sample data modes, health checks, API connectivity validation and reverse-proxy deployment.",
+        "Added OpenStreetMap highway tagging, field-report intake and pothole severity estimation to the FastAPI backend.",
       ],
       caseId: "roadperfect",
     },
