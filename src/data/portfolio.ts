@@ -546,7 +546,7 @@ export const TIMELINE: TimelineEntry[] = [
     date: "Jan 2022 — Present",
     current: true,
     title: "Engineer, Analytics / R&D",
-    org: "Recogine Technology Sdn Bhd",
+    org: "Recogine Digital Sdn Bhd",
     desc: "I build dashboards and product UI for traffic, transit, maintenance and computer-vision products, from first idea to working prototype.",
   },
   {

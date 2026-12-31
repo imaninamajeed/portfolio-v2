@@ -112,7 +112,7 @@ export const RESUME = {
   experience: [
     {
       title: "Engineer, Analytics / Research & Development",
-      org: "Recogine Technology Sdn Bhd (Recovision)",
+      org: "Recogine Digital Sdn Bhd (Recovision)",
       place: "Putra Heights, Subang Jaya, Selangor",
       dates: "Jan 2022 – Present",
       bullets: [
