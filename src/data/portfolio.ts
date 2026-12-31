@@ -38,7 +38,7 @@ export type CaseId =
   | "cmms-plus"
   | "analytics-presentation"
   | "mrt-operations-monitor"
-  | "roadops"
+  | "roadperfect"
   | "isobar"
   | "tvas"
   | "arm-vino-anpr-webview";
@@ -185,7 +185,7 @@ export const ROLES: Role[] = [
     qualifier: "Software",
     line: "Shaping what gets built, not only how.",
     skills: ["Product structure", "API integration", "Prototyping", "FastAPI"],
-    proof: ["roadops", "cmms-plus"],
+    proof: ["roadperfect", "cmms-plus"],
   },
   {
     icon: "pen-tool",
@@ -309,30 +309,30 @@ export const CASES: CaseStudy[] = [
     stack: ["Next.js", "React", "TypeScript", "Chart.js", "shadcn/ui"],
   },
   {
-    id: "roadops",
-    title: "RoadOps",
-    short: "RoadOps",
+    id: "roadperfect",
+    title: "RoadPerfect",
+    short: "RoadPerfect",
     icon: "scan-eye",
     domain: "AI road maintenance",
     year: 2026,
-    status: "Prototype",
-    line: "From AI-detected road defect to scheduled repair, without losing the evidence.",
-    role: "Product naming, UX direction, dashboard design",
+    status: "In progress",
+    line: "From AI-detected road defect to verified repair, without losing the evidence.",
+    role: "Product naming, UX direction, frontend engineering",
     sketch: "pipeline",
     metrics: [
       { v: "3", l: "stages: detect, rank, fix" },
-      { v: "2", l: "synced views: map & list" },
-      { v: "1", l: "priority queue" },
+      { v: "7", l: "roles, executive to field inspector" },
+      { v: "2", l: "data sources: live & sample" },
     ],
     problem: "Defect location, photos and severity got lost between detection and repair planning.",
     did: [
-      "Named the product and shaped its story",
-      "Navigation follows the real flow: detect, prioritise, act",
-      "Map and priority list as two views of one queue",
-      "Return on investment framed for Malaysian road maintenance",
+      "Started as RoadOps, a prototype I named and shaped around detect, prioritise, act",
+      "Map, alerts and work orders as views of one queue, with the photo evidence attached",
+      "A repair is verified only when a later capture at the same spot comes back clear",
+      "Every page switches between live and sample data, and never falls back silently",
     ],
-    result: "A clear product direction for computer vision in road maintenance.",
-    stack: ["Next.js", "TypeScript", "Computer vision", "Maps"],
+    result: "Recogine’s road-maintenance platform, from the executive overview to the field inspector’s phone.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "MapLibre", "deck.gl", "Docker", "Traefik"],
   },
   {
     id: "isobar",
@@ -429,8 +429,7 @@ export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
   { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js, FastAPI, REST", status: "Prototype", caseId: "cmms-plus" },
-  { year: 2026, title: "Jalur", desc: "Highway network, assets and operations", domain: "Operations", stack: "Next.js, TS, Docker", status: "In progress" },
-  { year: 2026, title: "RoadOps", desc: "AI road inspection to repair queue", domain: "Operations", stack: "Next.js, TS, CV", status: "Prototype", caseId: "roadops" },
+  { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, TS, MapLibre", status: "In progress", caseId: "roadperfect" },
   { year: 2026, title: "RoadMaster Maintenance", desc: "Work orders, inspections and assets", domain: "Operations", stack: "Next.js, TS, REST", status: "Concept" },
   { year: 2026, title: "Analytics Presentation", desc: "Executive reports that stay consistent", domain: "Analytics", stack: "React, TS, Chart.js", status: "Prototype", caseId: "analytics-presentation" },
   { year: 2026, title: "MRT Operations Monitor", desc: "Rail crowding, fleet & forecasts", domain: "Transport", stack: "Next.js, TS, Chart.js", status: "Prototype", caseId: "mrt-operations-monitor" },
@@ -582,7 +581,16 @@ export const STATS: Stat[] = [
 
 export const CASE_BY_ID = Object.fromEntries(CASES.map((c) => [c.id, c])) as Record<CaseId, CaseStudy>;
 
-export const isCaseId = (id: string): id is CaseId => id in CASE_BY_ID;
+export const isCaseId = (id: string): id is CaseId => Object.hasOwn(CASE_BY_ID, id);
+
+/** Former case ids, so links shared before a rename still open the case. */
+const CASE_ALIASES: Partial<Record<string, CaseId>> = { roadops: "roadperfect" };
+
+/** The case a `#case/<id>` hash names, following former ids; null if none. */
+export const resolveCaseId = (id: string): CaseId | null => {
+  const current = Object.hasOwn(CASE_ALIASES, id) ? CASE_ALIASES[id]! : id;
+  return isCaseId(current) ? current : null;
+};
 
 export const caseHref = (id: CaseId) => `#case/${id}`;
 

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from "react";
 
-import { CASES, CASE_BY_ID, SITE, caseHref, isCaseId, pad, type CaseId } from "@/data/portfolio";
+import { CASES, CASE_BY_ID, SITE, caseHref, pad, resolveCaseId, type CaseId } from "@/data/portfolio";
 
 import { Icon } from "./icon";
 import { ProjectVisual } from "./project-visual";
@@ -42,8 +42,7 @@ const serverHash = () => "";
 
 function parseCaseId(hash: string): CaseId | null {
   if (!hash.startsWith(HASH_PREFIX)) return null;
-  const id = decodeURIComponent(hash.slice(HASH_PREFIX.length));
-  return isCaseId(id) ? id : null;
+  return resolveCaseId(decodeURIComponent(hash.slice(HASH_PREFIX.length)));
 }
 
 /** history.pushState / replaceState don't fire hashchange, so announce the change ourselves. */
