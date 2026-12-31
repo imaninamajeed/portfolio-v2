@@ -17,6 +17,7 @@ export type IconName =
   | "scan-eye"
   | "cctv"
   | "siren"
+  | "cloud-sun"
   | "layout-template"
   | "chart-line"
   | "server"
@@ -38,6 +39,7 @@ export type CaseId =
   | "analytics-presentation"
   | "mrt-operations-monitor"
   | "roadops"
+  | "isobar"
   | "tvas"
   | "arm-vino-anpr-webview";
 
@@ -334,6 +336,38 @@ export const CASES: CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "Computer vision", "Maps"],
   },
   {
+    id: "isobar",
+    title: "Isobar",
+    short: "Isobar",
+    icon: "cloud-sun",
+    domain: "Weather",
+    year: 2024,
+    status: "Completed",
+    line: "Weather for the places you follow: forecasts, official alerts, and how far to trust them.",
+    role: "Product design, frontend engineering, 2026 rebuild",
+    image: "/images/projects/isobar.jpg",
+    sketch: "map",
+    links: [
+      { label: "Live demo", href: "https://isobarwx.vercel.app", icon: "external-link", primary: true },
+      { label: "Source", href: "https://github.com/imaninamajeed/react-weather-search", icon: "github" },
+    ],
+    metrics: [
+      { v: "3", l: "weather models compared" },
+      { v: "254", l: "unit and component tests" },
+      { v: "0", l: "accounts or API keys needed" },
+    ],
+    problem:
+      "A forecast looks just as sure on day seven as on day one, and official warnings live on other sites.",
+    did: [
+      "Began as a bootcamp search app; rebuilt in 2026 as an installable PWA that works offline",
+      "Daily confidence rating that flags when ECMWF, GFS and ICON disagree",
+      "Official MET Malaysia and US warnings first, forecast signals clearly labelled",
+      "End-to-end tests with axe accessibility checks on every page, light and dark",
+    ],
+    result: "A live weather app in English and Malay. Saved places stay on the device, and opened ones work offline.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Recharts", "MapLibre", "Serwist", "Zod", "Vitest", "Playwright"],
+  },
+  {
     id: "tvas",
     title: "Traffic Violation Alert System",
     short: "TVAS",
@@ -406,8 +440,8 @@ export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "ANPR Vision", desc: "Plate-recognition monitoring and search", domain: "Computer vision", stack: "Next.js, TS, MQTT", status: "Prototype" },
   { year: 2026, title: "Developer Source Viewer", desc: "Inspect API responses in-product", domain: "Dev tools", stack: "Next.js, TS, JSON", status: "Concept" },
   { year: 2026, title: "Recogine Company Site", desc: "Products and capabilities, clearly told", domain: "Web", stack: "HTML, CSS, JS", status: "In progress" },
+  { year: 2024, title: "Isobar", desc: "Weather, alerts and forecast confidence", domain: "Web", stack: "Next.js, TS, MapLibre", status: "Completed", caseId: "isobar" },
   { year: 2024, title: "Train Load Indicator", desc: "Train crowding at a glance", domain: "Transport", stack: "React, Chart.js", status: "Completed" },
-  { year: 2024, title: "React Weather Search", desc: "Weather search with live API data", domain: "Web", stack: "React, Axios", status: "Completed" },
   { year: 2023, title: "Traffic Violation Alert System", desc: "Live alerts for camera-detected violations", domain: "Computer vision", stack: "React, React Admin, MQTT", status: "Completed", caseId: "tvas" },
   { year: 2022, title: "ARM VINO ANPR Webview", desc: "Plate-recognition camera setup in the browser", domain: "Computer vision", stack: "Flask, jQuery, Next.js", status: "Completed", caseId: "arm-vino-anpr-webview" },
   { year: 2021, title: "Traffic Vehicle Analytics", desc: "Public traffic data dashboard", domain: "Analytics", stack: "React, JS", status: "Completed" },

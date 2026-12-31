@@ -9,7 +9,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Dark is the default; light is opt-in via :root[data-theme="light"] */
+/* Dark is the base; the theme script sets data-theme="light" from the saved choice or the system */
 @custom-variant dark (&:is(:root:not([data-theme="light"]) *));
 
 @theme inline {
@@ -229,6 +229,11 @@ html {
 /* Lock page scroll while the case dialog is open */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* The stable gutter already holds the scrollbar's space, so drop the margin Radix adds when it locks scroll */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
 }
 
 body {

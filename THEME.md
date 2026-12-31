@@ -1,11 +1,11 @@
 # Portfolio Theme Specification
 
 Visual identity for **imanina.vercel.app**: a futuristic, operations-console look that fits work on dashboards for traffic, transit and maintenance teams.
-Dark is the default theme. Light is opt-in through the header toggle, and the choice is saved in `localStorage` under the key `theme`.
+The theme follows the system setting by default. Visitors can pick Light, Dark or System in the header menu or the command menu, or press `D` to flip light and dark. The choice is saved in `localStorage` under the key `theme`.
 
 All values below match `src/app/globals.css`. Tokens are CSS custom properties on `:root`, and the light theme overrides them under `:root[data-theme="light"]`. Section styles live in CSS Modules beside each component in `src/components/portfolio/`; they use these tokens and never hard-code a theme colour.
 
-**Theme mechanics.** An inline script in `<head>` (`THEME_INIT_SCRIPT` in `src/lib/theme.ts`) reads `localStorage.theme` and sets `data-theme` before first paint, so a saved light theme never flashes dark. The toggle updates the attribute, storage and `<meta name="theme-color">`, and crossfades the page with the View Transitions API where supported (skipped for reduced motion).
+**Theme mechanics.** An inline script in `<head>` (`THEME_INIT_SCRIPT` in `src/lib/theme.ts`) reads `localStorage.theme` (`light`, `dark` or `system`; nothing saved means `system`) and sets `data-theme` (the theme on screen) and `data-theme-preference` (the choice) before first paint, so the wrong theme never flashes. Without JavaScript the page is dark. On System, the page follows OS changes live. Choosing a theme updates the attributes, storage and `<meta name="theme-color">`, and crossfades the page with the View Transitions API where supported (skipped for reduced motion).
 
 ---
 
@@ -59,7 +59,7 @@ Use `--volt` and `--ice` as **backgrounds and fills**. For **text and icons**, u
 
 ### Surfaces and text
 
-| Token | Dark (default) | Light |
+| Token | Dark | Light |
 |---|---|---|
 | `--bg` | `#06070A` | `#F3F4EF` |
 | `--bg-2` | `#0B0D12` | `#EBECE6` |
@@ -148,7 +148,7 @@ The logo mark is a hexagon (`clip-path` polygon) in volt with the `IM` monogram 
 | **Primary button** | volt background, volt-ink text, 48px tall, glow on hover | Same |
 | **Ghost button** | glass background, `--line-2` border; volt border and text on hover | Same tokens |
 | **Glass panel** | glass background, 1px line border, volt glow on the border that follows the cursor | White glass panel with the same glow |
-| **Header** | Flush at the top; after 10px of scroll the bar floats as a frosted capsule (8px inset, `--header-bg`, `--line` border, `--shadow-chip`) and the logo mark shrinks to 34px. Right side: "Let's talk", then one glass tools pill holding the MYT clock (hidden below 1120px), the Résumé PDF and the theme toggle. Below 1080px the wordmark hides and links tighten so the bar stays on one line | Same |
+| **Header** | Flush at the top; after 10px of scroll the bar floats as a frosted capsule (8px inset, `--header-bg`, `--line` border, `--shadow-chip`) and the logo mark shrinks to 34px. Right side: "Let's talk", then one glass tools pill holding the MYT clock (hidden below 1120px), search (the command menu), the Résumé link and the theme menu. Below 1080px the wordmark hides and links tighten so the bar stays on one line | Same |
 | **Nav** | Glass pill; each link has its section icon (15px, the same icons as the mobile tab bar, from `section-icons.ts`) before its label; a volt indicator slides to the active section (0.45s `--ease`) and clears on the hero and contact. Active section is position-based: the last section whose top has passed 45% of the viewport, or the last section at the page bottom | Same |
 | **Mobile tab bar** (≤900px) | Replaces the header links. Fixed frosted capsule 8px above the safe area, five tabs (Roles, Projects, Archive, Experience, Contact) with a 20px icon over an 11px label; the active tab gets a volt pill behind its icon and a `--volt-fg` label. Always visible (sticky); it never hides on scroll. `body` gets matching bottom padding so it never covers content. Header keeps the logo plus the Résumé/theme tools pill | Same |
 | **Project card** | Sticky stack (top offset `72 + 16 + i×14px`); earlier cards shrink to 95% and dim to 65%. Stacking only turns on when every card fits the viewport below its offset, so no card's lower half is ever trapped under the next; otherwise the cards scroll normally | Same, with a softer shadow |
@@ -158,7 +158,8 @@ The logo mark is a hexagon (`clip-path` polygon) in volt with the `IM` monogram 
 | **Footer** | Four columns (brand + bio + availability, Navigate, Elsewhere, Based in + live MYT clock) over a bottom bar (© and Back to top). Volt hairline fading from the top-left edge | Same |
 | **Metric cell** | Oxanium 700 number with a muted 12.5px label | Same |
 | **Dialog** | `--surface`, 26px radius, blurred backdrop | Same |
-| **Theme toggle** | 40px icon button: moon in dark, sun in light (icon chosen by CSS, so it is right before hydration) | — |
+| **Theme menu** | 40px icon button: moon in dark, sun in light (icon chosen by CSS, so it is right before hydration). Opens a Light / Dark / System menu on `--menu-bg` with a volt check on the current choice | Same |
+| **Command menu** | Opens with ⌘K / Ctrl+K or the header search button. shadcn `Command` on `--surface` over `--backdrop`; the selected row uses `--row-hover` with a `--volt-fg` icon. Lists pages, projects, theme and links | Same |
 | **Archive row** | Year, title and summary, stack, status, arrow. Rows with a case study are links to `#case/<id>`. On tablet and phone the stack is dropped but the status stays under the title | Same |
 | **Case dialog** | Native `<dialog>`; deep link `#case/<id>`; arrow keys step between cases; copy-link button; Back closes it | Same |
 
@@ -209,5 +210,5 @@ When `prefers-reduced-motion: reduce` is set, all loops stop, scroll reveals sho
 - Case links in work cards have one tab stop (the "Case study" button); the image link is a mouse shortcut and hidden from assistive tech.
 - The animated role line is `aria-hidden`; the full list of roles is available to screen readers.
 - The case dialog uses the native modal `<dialog>`: focus is trapped, Esc closes, focus returns to the opener, and the tab title changes to the open case.
-- The theme button label always names the action ("Switch to light mode" / "Switch to dark mode").
+- The theme menu is a radio group, so the current choice is announced. The `D` shortcut is ignored while typing, in menus and with modifier keys.
 - The mobile tab bar is a labelled `<nav aria-label="Sections">`; the current tab carries `aria-current="location"`, and every tab is at least 52px tall.

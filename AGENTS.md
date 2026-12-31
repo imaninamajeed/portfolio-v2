@@ -15,4 +15,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Interactive pieces are client components; everything else is server-rendered. Keep it that way.
 - The résumé is a page at `/resume` (content in [`src/data/resume.ts`](src/data/resume.ts), components in `src/components/resume/`). Its three PDF buttons link to real PDF files rendered at build time with `@react-pdf/renderer` (`src/lib/resume-pdf/`, served by `app/resume/[file]/route.ts`): ATS-friendly and Portfolio style in dark or light. A "Get the résumé" section under the header offers them with previews. The phone number appears only in the PDFs; `PrintPhone` adds it to Ctrl+P prints of the page. All Résumé buttons link there via `SITE.resume`; the original PDF is still in `public/documents/`.
 - Links to home-page sections use `/#id` so they also work from `/resume`.
-- shadcn/ui primitives remain in `src/components/ui/` but the current design does not use them.
+- shadcn/ui primitives remain in `src/components/ui/` but the current design uses only `command` and `dialog`, for the ⌘K / Ctrl+K menu (`command-menu.tsx`). Its entries derive from the data files.
