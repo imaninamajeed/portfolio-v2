@@ -3,7 +3,7 @@ import path from "node:path";
 // Renamed so jsx-a11y doesn't treat it as an <img>: react-pdf images have no alt text.
 import { Document, Image as PdfImage, Link, Page, Path, StyleSheet, Svg, Text, View } from "@react-pdf/renderer";
 
-import { RESUME, type ResumeProjectStatus } from "@/data/resume";
+import { RESUME, type ResumeProject, type ResumeProjectStatus } from "@/data/resume";
 
 import { registerFonts } from "./fonts";
 import type { PdfIconName } from "./icons";
@@ -81,7 +81,7 @@ const BRAND = {
 
 // Shown as an even 3×2 grid that keeps this PDF to two pages; concepts and projects marked
 // `portfolioPdf: false` stay on the web page and the ATS PDF.
-const PROJECTS = RESUME.projects.filter((p) => p.status !== "Concept" && p.portfolioPdf !== false);
+const PROJECTS = RESUME.projects.filter((p: ResumeProject) => p.status !== "Concept" && p.portfolioPdf !== false);
 const PROJECT_ROWS = Array.from({ length: Math.ceil(PROJECTS.length / 2) }, (_, i) => PROJECTS.slice(i * 2, i * 2 + 2));
 
 const hexAlpha = (hex: string, a: number) => {
