@@ -117,9 +117,9 @@
   }
 }
 
-/* ---------- ARM VINO sketch: a labelled config page over a camera scene. Unlike the other
-   sketches (always a dark screen) it follows the theme: night scene in dark, day scene in light. */
-.anpr {
+/* ---------- Labelled scenes (ARM VINO, KKR NITMC). Unlike the other sketches (always a dark
+   screen) they follow the theme: night scene in dark, day scene in light. */
+.scene {
   --a-bg: var(--screen);
   --a-grid: rgba(255, 255, 255, 0.045);
   --a-panel: rgba(255, 255, 255, 0.03);
@@ -146,9 +146,17 @@
   --a-car: #3b4762;
   --a-cabin: #2c3650;
   --a-plate: #eef1f5;
+  --a-street: #2a3448;
+  --a-casing: #0f141e;
+  --a-park: #17302b;
+  --a-river: #1b2f4b;
+  --a-smooth: #3ecf8e;
+  --a-moderate: #ffb020;
+  --a-heavy: #ff5f57;
+  --a-heavy-text: #ff8a84;
   font-family: var(--font-body);
 }
-:global(:root[data-theme="light"]) .anpr {
+:global(:root[data-theme="light"]) .scene {
   --a-bg: #f6f7f2;
   --a-grid: rgba(12, 14, 18, 0.05);
   --a-panel: #ffffff;
@@ -175,6 +183,14 @@
   --a-car: #3f4b63;
   --a-cabin: #323c52;
   --a-plate: #ffffff;
+  --a-street: #f6f7f8;
+  --a-casing: #ffffff;
+  --a-park: #c5dfc9;
+  --a-river: #b3d3e8;
+  --a-smooth: #1f9d63;
+  --a-moderate: #e08600;
+  --a-heavy: #dc3a32;
+  --a-heavy-text: #b3261e;
 }
 .aBg {
   fill: var(--a-bg);
@@ -350,5 +366,110 @@
 @keyframes skDrag {
   50% {
     transform: translate(-1px, 3px);
+  }
+}
+
+/* ---------- KKR NITMC: congestion levels, the city map and the bus */
+.smooth {
+  fill: var(--a-smooth);
+}
+.moderate {
+  fill: var(--a-moderate);
+}
+.heavy {
+  fill: var(--a-heavy);
+}
+.heavyText {
+  fill: var(--a-heavy-text);
+}
+.smoothS {
+  stroke: var(--a-smooth);
+}
+.moderateS {
+  stroke: var(--a-moderate);
+}
+.heavyS {
+  stroke: var(--a-heavy);
+}
+.corridor,
+.casing,
+.street,
+.river {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.casing {
+  stroke: var(--a-casing);
+}
+.street {
+  stroke: var(--a-street);
+}
+.river {
+  stroke: var(--a-river);
+}
+.park {
+  fill: var(--a-park);
+}
+/* The global .lucide rule sizes icons at 1em */
+.navIcon,
+.navIconOn,
+.busIcon {
+  font-size: 7px;
+}
+.navIcon {
+  color: var(--a-label);
+}
+.navIconOn {
+  color: var(--a-accent);
+}
+.pin {
+  fill: var(--a-heavy);
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.pinMark {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.dot {
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+.busBody {
+  fill: var(--volt);
+  stroke: var(--screen);
+  stroke-width: 0.8;
+}
+.busIcon {
+  color: var(--volt-ink);
+}
+
+/* Vehicles stream along each corridor, slower where it is heavy; the bus shuttles its route */
+.traffic {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  animation: skFlow 1.6s linear infinite;
+}
+.slow {
+  stroke-dasharray: 2 4;
+  animation-duration: 6s;
+}
+.bus {
+  offset-path: path("M4 91C24 88 34 86 44 84S58 64 62 46S76 27 88 13");
+  offset-rotate: 0deg;
+  offset-distance: 38%;
+  animation: skBus 9s ease-in-out infinite alternate;
+}
+@keyframes skBus {
+  from {
+    offset-distance: 8%;
+  }
+  to {
+    offset-distance: 82%;
   }
 }

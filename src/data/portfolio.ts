@@ -31,7 +31,7 @@ export type IconName =
 export type ProjectStatus = "Prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
-export type SketchKind = "map" | "table" | "periods" | "line" | "pipeline" | "anpr";
+export type SketchKind = "map" | "table" | "periods" | "line" | "pipeline" | "anpr" | "nitmc";
 
 export type CaseId =
   | "kkr-nitmc-dashboard"
@@ -208,8 +208,7 @@ export const CASES: CaseStudy[] = [
     status: "Prototype",
     line: "One home for Malaysia’s traffic and transit operations data.",
     role: "Frontend engineering, UI/UX direction, dashboard design",
-    image: "/images/projects/kkr-nitmc-dashboard.png",
-    sketch: "map",
+    sketch: "nitmc",
     links: [
       { label: "Live demo", href: "https://kkr-nextjs.vercel.app/", icon: "external-link", primary: true },
     ],

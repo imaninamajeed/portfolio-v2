@@ -1,4 +1,23 @@
 import clsx from "clsx";
+import {
+  BrainCircuit,
+  Bus,
+  Command,
+  DatabaseZap,
+  House,
+  LandPlot,
+  Leaf,
+  Map as MapIcon,
+  Navigation,
+  RadioTower,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  TrendingDown,
+  UserCog,
+  Waypoints,
+  type LucideIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { SketchKind } from "@/data/portfolio";
@@ -235,12 +254,12 @@ const ANPR_WINDOWS = [
  * ARM VINO's Configuration page, labelled so it explains itself: the six config tabs, a camera
  * frame with its crop area and detection zone, the plate being read, the Region settings, and the
  * config.json those boxes write. Unlike the other sketches it follows the theme (night scene in
- * dark, day scene in light; see `.anpr`) and scales to fit ("meet") so no label is ever cropped;
+ * dark, day scene in light; see `.scene`) and scales to fit ("meet") so no label is ever cropped;
  * the backdrop is drawn past the viewBox so any letterboxing stays seamless.
  */
 function AnprSketch() {
   return (
-    <svg className={s.anpr} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
       {Array.from({ length: 31 }, (_, i) => (
         <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
@@ -455,8 +474,275 @@ function AnprSketch() {
   );
 }
 
+type Level = "smooth" | "moderate" | "heavy";
+
+// The app's real sidebar: [group, [icon, label][]], 15 modules in all
+const NITMC_NAV: [string | null, [LucideIcon, string][]][] = [
+  [null, [[House, "Executive"]]],
+  [
+    "Operation",
+    [
+      [Command, "Operation"],
+      [RadioTower, "Traffic Data Collector"],
+      [Waypoints, "Smart Traffic Light"],
+      [Bus, "Bus"],
+      [Navigation, "Journey Planner"],
+      [LandPlot, "City Planner"],
+    ],
+  ],
+  [
+    "Analytics",
+    [
+      [Sparkles, "Social Media"],
+      [MapIcon, "Map Service"],
+      [BrainCircuit, "Predictive"],
+      [Leaf, "Sustainability"],
+      [ShieldAlert, "Road Safety"],
+      [TrendingDown, "Bottleneck"],
+    ],
+  ],
+  [
+    "System",
+    [
+      [DatabaseZap, "Data Quality"],
+      [UserCog, "Admin Area"],
+    ],
+  ],
+];
+const NITMC_ACTIVE = "Operation";
+const NITMC_ROW = 11.8;
+const NITMC_GROUP = 15;
+
+/** Sidebar rows with their baseline y worked out once, from the group sizes. */
+const NITMC_ROWS = (() => {
+  const rows: { y: number; label: string; icon?: LucideIcon }[] = [];
+  let y = 58;
+  for (const [group, items] of NITMC_NAV) {
+    if (group) {
+      rows.push({ y: y + 3, label: group });
+      y += NITMC_GROUP;
+    }
+    for (const [icon, label] of items) {
+      rows.push({ y, label, icon });
+      y += NITMC_ROW;
+    }
+  }
+  return rows;
+})();
+
+const NITMC_KPIS: { label: string; value: string; note: string; level?: Level }[] = [
+  { label: "Live congestion", value: "31%", note: "Moderate", level: "moderate" },
+  { label: "Incident alerts", value: "24", note: "8 critical", level: "heavy" },
+  { label: "Average delay", value: "+18 min", note: "Rush hour" },
+  { label: "Hotspots", value: "17", note: "Active clusters" },
+];
+// Map space is 176×130. Side streets first, then the monitored corridors by congestion level.
+const NITMC_STREETS =
+  "M-4 58L62 46M24 146L44 84L22 -12M44 84L118 74L153 -12M-4 112L36 108L120 118L180 112";
+const NITMC_CORRIDORS: [Level, string][] = [
+  ["smooth", "M-4 92C24 88 34 86 44 84S58 64 62 46S88 14 112 -12"],
+  ["moderate", "M62 46C82 52 100 64 118 74"],
+  ["heavy", "M118 74C116 92 120 110 126 146"],
+  ["smooth", "M118 74C140 78 158 84 180 88"],
+];
+const NITMC_QUEUE: { title: string; place: string; badge: string; level: Level | "info" }[] = [
+  { title: "Accident", place: "Jalan Pudu Lama", badge: "High", level: "heavy" },
+  { title: "Road closure", place: "Jln Chan Sow Lin", badge: "Watch", level: "moderate" },
+  { title: "Tweet signal", place: "Near Imbi", badge: "Verify", level: "info" },
+];
+const NITMC_STEPS = ["Verify", "Dispatch", "Advise", "Clear"];
+
+/**
+ * KKR NITMC's Operation Dashboard: the shared sidebar with all 15 modules, headline figures, a
+ * congestion map, the incident queue and the operator's next steps. Labels and figures are the
+ * app's own (typed mock data); the road layout is illustrative. Follows the theme like the ARM
+ * VINO sketch above.
+ */
+function NitmcSketch() {
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar */}
+      <rect className={s.ice} x="14" y="14" width="18" height="18" rx="5" />
+      <path className={s.inkS} strokeWidth="1.4" strokeLinecap="round" d="M20 28L22 18M26 28L24 18M23 19.5v1.5M23 23v1.5M23 26.5v1.5" />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        KKR NITMC
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        National traffic management centre
+      </text>
+      <rect className={s.field} x="176" y="15" width="118" height="16" rx="8" />
+      <Search className={s.navIcon} x={182} y={19.5} width={7} height={7} />
+      <text className={s.label} x="193" y="25.2" fontSize="6">
+        Search road, incident, bus
+      </text>
+      <text className={s.dim} x="287" y="25.2" fontSize="5.8" textAnchor="end">
+        ⌘K
+      </text>
+      <rect className={s.volt} x="300" y="15" width="88" height="16" rx="8" />
+      <text className={s.ink} x="344" y="25.3" fontSize="6.4" textAnchor="middle">
+        15 modules, one app
+      </text>
+
+      {/* Shared sidebar: every module, Operation open */}
+      <rect className={s.aPanel} x="12" y="42" width="92" height="244" rx="8" />
+      {NITMC_ROWS.map(({ y, label, icon: ModuleIcon }) => {
+        if (!ModuleIcon) {
+          return (
+            <text key={`group-${label}`} className={s.dim} x="20" y={y} fontSize="5.4" fontWeight="600">
+              {label}
+            </text>
+          );
+        }
+        const active = label === NITMC_ACTIVE;
+        return (
+          <g key={label}>
+            {active && (
+              <>
+                <rect className={s.volt} x="16" y={y - 7.8} width="84" height="11.4" rx="3.5" opacity=".16" />
+                <rect className={s.accent} x="16" y={y - 5.4} width="1.6" height="6.6" rx=".8" />
+              </>
+            )}
+            <ModuleIcon className={active ? s.navIconOn : s.navIcon} x={21} y={y - 5.6} width={7} height={7} />
+            <text className={active ? s.strong : s.label} x="32" y={y} fontSize="6.2" fontWeight={active ? 600 : 400}>
+              {label}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Headline figures */}
+      {NITMC_KPIS.map(({ label, value, note, level }, i) => {
+        const x = 112 + i * 70;
+        return (
+          <g key={label}>
+            <rect className={s.aPanel} x={x} y="42" width="66" height="44" rx="7" />
+            <text className={s.label} x={x + 8} y="53" fontSize="5.8">
+              {label}
+            </text>
+            <text className={s.title} x={x + 8} y="67.5" fontSize="12.5">
+              {value}
+            </text>
+            {level && <circle className={s[level]} cx={x + 10} cy="77" r="2" />}
+            <text className={level ? s.strong : s.dim} x={x + (level ? 15 : 8)} y="79" fontSize="5.6">
+              {note}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Congestion map. The nested svg clips the roads to the map. */}
+      <rect className={s.ground} x="112" y="92" width="176" height="142" rx="8" />
+      <svg x="112" y="92" width="176" height="142" viewBox="0 -6 176 142">
+        <path className={s.park} d="M66 -6H96L62 34L48 20Z" />
+        <path className={s.park} d="M132 88L172 96L166 109L132 110Z" />
+        <path className={s.river} strokeWidth="5" d="M-6 72C24 78 70 66 82 88S70 118 80 142" />
+        <path className={s.street} strokeWidth="3" d={NITMC_STREETS} />
+        {NITMC_CORRIDORS.map(([level, d]) => (
+          <g key={d}>
+            <path className={s.casing} strokeWidth="6.5" d={d} />
+            <path className={clsx(s.corridor, s[`${level}S`])} strokeWidth="3.6" d={d} />
+            <path className={clsx(s.traffic, level === "heavy" && s.slow)} strokeWidth="1.2" d={d} />
+          </g>
+        ))}
+
+        {/* Incident, pinned where the heavy corridor starts */}
+        <circle className={clsx(s.heavy, s.ping)} cx="118" cy="74" r="5" />
+        <circle className={s.pin} cx="118" cy="74" r="6.5" />
+        <path className={s.pinMark} d="M118 70.8v3.8M118 77v.2" />
+        {/* Road closure and tweet signal */}
+        <circle className={clsx(s.moderate, s.dot)} cx="119" cy="103" r="3.6" />
+        <circle className={clsx(s.data, s.dot)} cx="152" cy="81" r="3.6" />
+
+        {/* Bus running the smooth corridor */}
+        <g className={s.bus}>
+          <rect className={s.busBody} x="-8" y="-5" width="16" height="10" rx="3" />
+          <Bus className={s.busIcon} x={-3.5} y={-3.5} width={7} height={7} />
+        </g>
+      </svg>
+      <rect className={s.osdBg} x="118" y="98" width="76" height="13" rx="4" />
+      <circle className={clsx(s.rec, s.blink)} cx="125" cy="104.5" r="2.2" />
+      <text className={s.osd} x="131" y="106.8" fontSize="6">
+        Live congestion map
+      </text>
+      <rect className={s.osdBg} x="118" y="217" width="104" height="12" rx="4" />
+      {(["smooth", "moderate", "heavy"] as const).map((level, i) => (
+        <g key={level}>
+          <rect className={s[level]} x={[123, 155, 193][i]} y="221.8" width="6" height="2.4" rx="1.2" />
+          <text className={s.osd} x={[131, 163, 201][i]} y="225" fontSize="5.4">
+            {["Smooth", "Moderate", "Heavy"][i]}
+          </text>
+        </g>
+      ))}
+      <g className={s.read}>
+        <rect className={s.chip} x="204" y="126" width="78" height="22" rx="4" />
+        <text className={s.strong} x="210" y="135" fontSize="6.2" fontWeight="600">
+          Jalan Pudu Lama
+        </text>
+        <text className={s.heavyText} x="210" y="143.4" fontSize="5.8">
+          8 min extra travel time
+        </text>
+      </g>
+
+      {/* Incident queue; the top alert is the one on the map */}
+      <rect className={s.aPanel} x="294" y="92" width="94" height="142" rx="8" />
+      <text className={s.strong} x="302" y="105" fontSize="6.6" fontWeight="600">
+        Incident queue
+      </text>
+      <circle className={clsx(s.rec, s.blink)} cx="379" cy="102.8" r="2" />
+      {NITMC_QUEUE.map(({ title, place, badge, level }, i) => {
+        const y = 112 + i * 39.5;
+        const tone = level === "info" ? s.data : s[level];
+        return (
+          <g key={title}>
+            <rect className={s.field} x="300" y={y} width="82" height="35" rx="5" />
+            {i === 0 && <rect className={clsx(s.accentS, s.glow)} x="300" y={y} width="82" height="35" rx="5" />}
+            <rect className={tone} x="305" y={y + 6} width="2" height="23" rx="1" />
+            <text className={s.strong} x="312" y={y + 11} fontSize="6.4" fontWeight="600">
+              {title}
+            </text>
+            <text className={s.label} x="312" y={y + 19.5} fontSize="5.8">
+              {place}
+            </text>
+            <circle className={tone} cx="314" cy={y + 27} r="1.8" />
+            <text className={s.strong} x="318.5" y={y + 29} fontSize="5.6">
+              {badge}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* What the operator does next */}
+      <rect className={s.aPanel} x="112" y="240" width="276" height="46" rx="8" />
+      <text className={s.strong} x="120" y="252.5" fontSize="6.6" fontWeight="600">
+        Operator actions
+      </text>
+      <text className={s.label} x="380" y="252.5" fontSize="5.8" textAnchor="end">
+        12/18 response tasks
+      </text>
+      {NITMC_STEPS.map((step, i) => {
+        const x = 120 + i * 67;
+        const on = i === 0;
+        return (
+          <g key={step}>
+            <rect className={on ? s.volt : s.field} x={x} y="260" width="59" height="17" rx="5" />
+            <text className={on ? s.ink : s.label} x={x + 29.5} y="270.7" fontSize="6.4" textAnchor="middle">
+              {step}
+            </text>
+            {i < NITMC_STEPS.length - 1 && <path className={s.iconS} d={`M${x + 61.5} 266l2.5 2.5-2.5 2.5`} />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** Sketches that follow the site theme; the rest always draw a dark screen. */
-export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr"]);
+export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc"]);
 
 const SKETCHES: Record<SketchKind, () => ReactNode> = {
   table: TableSketch,
@@ -465,6 +751,7 @@ const SKETCHES: Record<SketchKind, () => ReactNode> = {
   pipeline: PipelineSketch,
   map: MapSketch,
   anpr: AnprSketch,
+  nitmc: NitmcSketch,
 };
 
 /** Animated stand-in for a project screenshot. */
