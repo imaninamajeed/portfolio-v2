@@ -255,7 +255,7 @@ export const CASES: CaseStudy[] = [
     metrics: [
       { v: "12", l: "screens, from line map to yard board" },
       { v: "32", l: "of 35 architecture decisions" },
-      { v: "1,034", l: "of 1,038 commits" },
+      { v: "2", l: "MRT lines in the demo data" },
     ],
     problem: "A generic CMMS can’t say when a train may leave the depot, or when work on live track may start.",
     did: [
@@ -286,7 +286,7 @@ export const CASES: CaseStudy[] = [
     metrics: [
       { v: "3", l: "workspaces: advertiser, media owner, platform" },
       { v: "168", l: "simulated screens at 72 locations" },
-      { v: "136", l: "of 136 commits in the rebuild" },
+      { v: "4", l: "booking steps: pay, review, confirm, go live" },
     ],
     problem: "Booking one billboard involves a buyer, a media owner and a platform team, and each needs a different view of the same order and the same money.",
     did: [
@@ -373,7 +373,7 @@ export const CASES: CaseStudy[] = [
     metrics: [
       { v: "13", l: "modules, from map to contracts" },
       { v: "8", l: "user roles, executive to contractor" },
-      { v: "186", l: "of 187 commits" },
+      { v: "3", l: "dashboards: operations, planning, executive" },
     ],
     problem:
       "Highway teams kept road, ITS and IT assets, stock and contractors in separate tools, and an enterprise EAM suite was too heavy for them.",
@@ -487,7 +487,7 @@ export const CASES: CaseStudy[] = [
     metrics: [
       { v: "3", l: "violation types: U-turn, parking, zone" },
       { v: "6", l: "dashboard charts" },
-      { v: "446", l: "of 587 frontend commits" },
+      { v: "2", l: "themes, light and dark" },
     ],
     problem:
       "Detecting a violation is only half the job. Operators need to see it as it happens, find it again later, and adjust the system without waiting for a developer.",

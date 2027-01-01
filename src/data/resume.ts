@@ -163,7 +163,7 @@ export const RESUME = {
       status: "Working prototype",
       stack: ["React", "TypeScript", "Three.js", "Fastify", "PostgreSQL", "Docker"],
       bullets: [
-        "Built a colleague’s clickable prototype and first screens into a working prototype: 1,034 of 1,038 commits.",
+        "Built a colleague’s clickable prototype and first screens into a working prototype.",
         "Encoded safety rules in TypeScript: who may release a train, and when a track permit goes live.",
         "Built Three.js 3D views, an offline PWA flow for technicians and live updates over Server-Sent Events.",
       ],
@@ -230,7 +230,7 @@ export const RESUME = {
       status: "Working prototype",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Leaflet", "Recharts", "FastAPI", "pytest", "Docker"],
       bullets: [
-        "Rebuilt an existing company product from the ground up as a full-stack prototype, with advertiser, media-owner and platform workspaces: all 136 commits in the new codebase.",
+        "Rebuilt an existing company product from the ground up as a full-stack prototype, with advertiser, media-owner and platform workspaces.",
         "Built the booking flow in FastAPI, from payment and review to going live, with checks for overlapping dates, campaign budgets and expired holds.",
         "Designed the media map, wallet, invoices, payouts and refunds on simulated data, with role-based access and records kept separate for each organisation.",
       ],
