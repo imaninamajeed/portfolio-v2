@@ -117,7 +117,7 @@
   }
 }
 
-/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailMaster, RailCMMS, CMMS Lite). Unlike the other sketches (always a dark
+/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite). Unlike the other sketches (always a dark
    screen) they follow the theme: night scene in dark, day scene in light. */
 .scene {
   --a-bg: var(--screen);
@@ -552,7 +552,7 @@
   }
 }
 
-/* ---------- RailCMMS: the car in 3D, stations on the line, trains on the yard's roads */
+/* ---------- RailMaster CMMSRail: the car in 3D, stations on the line, trains on the yard's roads */
 .carBody {
   fill: var(--a-body);
 }

@@ -533,7 +533,7 @@ function navRows(nav: NavGroups, rowHeight: number) {
   return rows;
 }
 
-/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailCMMS, CMMS Lite, RecoAds). */
+/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds). */
 function Sidebar({ rows, active, height = 244 }: { rows: ReturnType<typeof navRows>; active: string; height?: number }) {
   return (
     <>
@@ -1255,155 +1255,6 @@ function IsobarSketch() {
   );
 }
 
-const PIDS_COACHES = [
-  { position: "Front", load: "Plenty of Space", tone: "smooth" },
-  { position: "Centre", load: "Very Busy", tone: "heavy" },
-  { position: "Centre", load: "Very Busy", tone: "heavy" },
-  { position: "Rear", load: "Filling Up", tone: "moderate" },
-] as const;
-const LOAD_TRAINS: { train: string; at: string; load: string; cars: Level[] }[] = [
-  { train: "Train 101", at: "Kwasa Damansara", load: "520", cars: ["smooth", "moderate", "moderate", "moderate"] },
-  { train: "Train 102", at: "Kajang", load: "310", cars: ["smooth", "smooth", "smooth", "smooth"] },
-  { train: "Train 105", at: "Mutiara Damansara", load: "840", cars: ["heavy", "heavy", "heavy", "heavy"] },
-];
-/** Heads in the camera frame, nearest last: x, y, radius. */
-const CCTV_HEADS: [number, number, number][] = [
-  [296, 236, 3],
-  [309, 234, 3],
-  [335, 235, 3],
-  [350, 237, 3],
-  [288, 248, 4.4],
-  [318, 246, 4.4],
-  [358, 249, 4.4],
-];
-
-/**
- * RailMaster: the platform display with each coach's crowding and where to board, the load monitor
- * by train and car, and a CCTV frame being read. Labels and passenger figures are the prototypes'
- * own (mock data); the camera scene is illustrative. Follows the theme like the sketches above.
- */
-function RailMasterSketch() {
-  return (
-    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
-      {Array.from({ length: 31 }, (_, i) => (
-        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
-      ))}
-
-      {/* App bar */}
-      <rect className={s.ice} x="14" y="14" width="18" height="18" rx="5" />
-      <TrainFront className={s.stepIcon} x={17.5} y={17.5} width={11} height={11} />
-      <text className={s.title} x="38" y="22.5" fontSize="9.5">
-        RailMaster
-      </text>
-      <text className={s.label} x="38" y="32" fontSize="6.2">
-        Passenger information and train load
-      </text>
-      <rect className={s.volt} x="288" y="15" width="100" height="16" rx="8" />
-      <text className={s.ink} x="338" y="25.3" fontSize="6.4" textAnchor="middle">
-        MRT Kajang Line
-      </text>
-
-      {/* Platform display: the next train, coach by coach */}
-      <rect className={s.aPanel} x="12" y="42" width="376" height="146" rx="8" />
-      <text className={s.strong} x="24" y="57" fontSize="7.4" fontWeight="600">
-        Platform 2
-      </text>
-      <text className={s.label} x="376" y="57" fontSize="7.4" textAnchor="end">
-        08:30
-      </text>
-      <path className={s.aLine} d="M12 64H388" />
-      <text className={s.label} x="24" y="77" fontSize="6.4">
-        Next Train
-      </text>
-      <text className={s.title} x="24" y="97" fontSize="20">
-        KAJANG
-      </text>
-      <text className={s.title} x="354" y="97" fontSize="26" textAnchor="end">
-        2
-      </text>
-      <text className={s.label} x="376" y="97" fontSize="8" textAnchor="end">
-        min
-      </text>
-      {PIDS_COACHES.map(({ position, load, tone }, i) => {
-        const x = 24 + i * 89;
-        return (
-          <g key={i}>
-            {i > 0 && <path className={s.aLine} strokeWidth="3" d={`M${x - 4} 137H${x}`} />}
-            <rect className={s.field} x={x} y="106" width="85" height="40" rx="6" />
-            <rect className={s[tone]} x={x} y="106" width="85" height="40" rx="6" opacity=".2" />
-            <rect className={s[tone]} x={x + 6} y="140" width="73" height="2.6" rx="1.3" />
-            <text className={s.label} x={x + 8} y="117" fontSize="6">
-              {`Coach ${i + 1}, ${position}`}
-            </text>
-            <text className={s.strong} x={x + 8} y="131" fontSize="8.4" fontWeight="600">
-              {load}
-            </text>
-          </g>
-        );
-      })}
-      <rect className={clsx(s.accentS, s.glow)} strokeWidth="1.5" x="21.5" y="103.5" width="90" height="45" rx="8" />
-      <rect className={s.field} x="24" y="155" width="352" height="24" rx="6" />
-      <Navigation className={s.navIconOn} x={32} y={162} width={10} height={10} />
-      <text className={s.label} x="49" y="169.6" fontSize="6.4">
-        Travel Guide
-      </text>
-      <text className={s.title} x="94" y="170.8" fontSize="10.5">
-        Head to Coach 1
-      </text>
-
-      {/* Load monitor: passengers by train and car */}
-      <rect className={s.aPanel} x="12" y="194" width="248" height="92" rx="8" />
-      <text className={s.strong} x="24" y="208" fontSize="7" fontWeight="600">
-        Load Monitor
-      </text>
-      <text className={s.label} x="248" y="208" fontSize="5.8" textAnchor="end">
-        Passengers
-      </text>
-      {LOAD_TRAINS.map(({ train, at, load, cars }, i) => {
-        const y = 216 + i * 22.5;
-        return (
-          <g key={train}>
-            <path className={s.aLine} d={`M24 ${y}H248`} />
-            <text className={s.strong} x="24" y={y + 9.6} fontSize="6.4" fontWeight="600">
-              {train}
-            </text>
-            <text className={s.label} x="24" y={y + 17.6} fontSize="5.6">
-              {at}
-            </text>
-            {cars.map((level, car) => (
-              <rect key={car} className={s[level]} x={104 + car * 28} y={y + 6.5} width="25" height="9" rx="2.5" />
-            ))}
-            <text className={s.strong} x="248" y={y + 13.6} fontSize="7.4" fontWeight="600" textAnchor="end">
-              {load}
-            </text>
-          </g>
-        );
-      })}
-
-      {/* The camera frame behind a car's reading */}
-      <rect className={s.aPanel} x="266" y="194" width="122" height="92" rx="8" />
-      <text className={s.strong} x="274" y="208" fontSize="7" fontWeight="600">
-        Image Analysis
-      </text>
-      <rect className={s.glass} x="274" y="214" width="106" height="46" rx="4" />
-      <path className={s.line} d="M274 226H380M300 214V226M327 214V226M354 214V226" />
-      {CCTV_HEADS.map(([x, y, r]) => (
-        <g key={`${x}-${y}`}>
-          <circle className={s.osd} opacity=".55" cx={x} cy={y} r={r} />
-          <path className={s.osd} opacity=".4" d={`M${x - r * 1.7} ${Math.min(y + r * 3.4, 260)}v${-r}q0 ${-r} ${r * 1.7} ${-r}t${r * 1.7} ${r}v${r}z`} />
-        </g>
-      ))}
-      <path className={clsx(s.voltS, s.glow)} strokeWidth="1.2" d="M278 225V218H285M369 218H376V225M376 249V256H369M285 256H278V249" />
-      <circle className={clsx(s.moderate, s.ping)} cx="278" cy="273" r="2.4" />
-      <circle className={s.moderate} cx="278" cy="273" r="2.4" />
-      <text className={s.strong} x="285" y="275.4" fontSize="6.4" fontWeight="600">
-        Moderate load
-      </text>
-    </svg>
-  );
-}
-
 const RAIL_ROWS = navRows(
   [
     [
@@ -1525,7 +1376,7 @@ const RAIL_YARD: { road: string; train: string; note: string; tone: string }[] =
 ];
 
 /**
- * RailCMMS's Fleet page: a car in 3D with each system in its condition's colour, the Kajang Line
+ * RailMaster CMMSRail's Fleet page: a car in 3D with each system in its condition's colour, the Kajang Line
  * by station and the yard board that says which trains may leave. Labels are the app's own and the
  * headline figures come from its demo data; the car, line and yard are cut down to fit. Follows
  * the theme like the sketches above.
@@ -1542,7 +1393,7 @@ function RailCmmsSketch() {
       <rect className={s.ice} x="14" y="14" width="18" height="18" rx="5" />
       <path className={s.inkS} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" d="M20.6 27.4V18.6h3a2.3 2.3 0 0 1 0 4.6h-3m3 0 2.2 4.2" />
       <text className={s.title} x="38" y="22.5" fontSize="9.5">
-        RailCMMS
+        RailMaster CMMSRail
       </text>
       <text className={s.label} x="38" y="32" fontSize="6.2">
         Maintenance for MRT and LRT operators
@@ -2191,7 +2042,7 @@ function RecoAdsSketch() {
 }
 
 /** Sketches that follow the site theme; the rest always draw a dark screen. */
-export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "railmaster", "cmms-rail", "road-cmms-lite", "recoads"]);
+export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite", "recoads"]);
 
 const SKETCHES: Record<SketchKind, () => ReactNode> = {
   table: TableSketch,
@@ -2202,7 +2053,6 @@ const SKETCHES: Record<SketchKind, () => ReactNode> = {
   nitmc: NitmcSketch,
   roadperfect: RoadPerfectSketch,
   isobar: IsobarSketch,
-  railmaster: RailMasterSketch,
   "cmms-rail": RailCmmsSketch,
   "road-cmms-lite": CmmsLiteSketch,
   recoads: RecoAdsSketch,
