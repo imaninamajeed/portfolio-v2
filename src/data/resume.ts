@@ -177,7 +177,7 @@ export const RESUME = {
       stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "FastAPI", "Docker"],
       bullets: [
         "Designed five role-based views (management, technician, control room, asset, incident) with shared table, filter, export and notification patterns.",
-        "Built against a mock FastAPI contract shaped for future HxGN EAM integration, keeping the source system read-only.",
+        "Built a FastAPI proxy for read-only HxGN EAM assets, work orders and maintenance schedules, alongside a mock-data demo.",
       ],
       caseId: "cmms-plus",
     },

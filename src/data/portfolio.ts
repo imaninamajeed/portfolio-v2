@@ -318,7 +318,7 @@ export const CASES: CaseStudy[] = [
       "Backend proxy keeps hosts and credentials out of the browser",
       "Mock/live HxGN EAM switch, with the data source always labelled",
     ],
-    result: "One product that works the same with demo data and live HxGN EAM records.",
+    result: "One interface for demo data and read-only HxGN EAM records, with live assets, work orders and maintenance schedules.",
     stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "FastAPI", "Docker", "HxGN EAM"],
   },
   {
