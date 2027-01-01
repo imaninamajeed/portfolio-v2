@@ -1,32 +1,54 @@
 import clsx from "clsx";
 import {
+  BookOpen,
+  Box,
+  Boxes,
   BrainCircuit,
   Bus,
+  Calendar,
+  CalendarClock,
   Camera,
+  ChartColumn,
   Check,
+  ChevronUp,
+  ChevronsUp,
+  ClipboardCheck,
   ClipboardList,
+  Cloud,
+  CloudRain,
   Command,
   Cpu,
   DatabaseZap,
+  Equal,
+  FileSignature,
   FileText,
   Gauge,
   House,
   LandPlot,
+  LayoutDashboard,
   LayoutGrid,
   Leaf,
   List,
+  ListTree,
   Map as MapIcon,
   Navigation,
+  PlugZap,
   RadioTower,
   Route,
   Search,
+  Settings,
+  Shapes,
   ShieldAlert,
   ShieldCheck,
   Siren,
+  Smartphone,
   Sparkles,
+  TrainFront,
   TrendingDown,
+  TriangleAlert,
   Truck,
   UserCog,
+  Users,
   Waypoints,
   type LucideIcon,
 } from "lucide-react";
@@ -506,11 +528,11 @@ function navRows(nav: NavGroups, rowHeight: number) {
   return rows;
 }
 
-/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect). */
-function Sidebar({ rows, active }: { rows: ReturnType<typeof navRows>; active: string }) {
+/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailCMMS, CMMS Lite). */
+function Sidebar({ rows, active, height = 244 }: { rows: ReturnType<typeof navRows>; active: string; height?: number }) {
   return (
     <>
-      <rect className={s.aPanel} x="12" y="42" width="92" height="244" rx="8" />
+      <rect className={s.aPanel} x="12" y="42" width="92" height={height} rx="8" />
       {rows.map(({ y, label, icon: PageIcon }) => {
         if (!PageIcon) {
           return (
@@ -953,8 +975,858 @@ function RoadPerfectSketch() {
   );
 }
 
+const ISOBAR_ROWS = navRows(
+  [
+    [
+      null,
+      [
+        [LayoutDashboard, "Dashboard"],
+        [TriangleAlert, "Alerts"],
+        [List, "Locations"],
+        [MapIcon, "Map"],
+      ],
+    ],
+    [
+      "Your Locations",
+      [
+        [CloudRain, "Subang Jaya"],
+        [CloudRain, "Mukah"],
+        [Cloud, "Tokyo"],
+      ],
+    ],
+  ],
+  13.2,
+);
+const ISOBAR_TEMPS: Record<string, string> = { "Subang Jaya": "25°", Mukah: "28°", Tokyo: "14°" };
+
+/**
+ * Daily highs in °C as [ECMWF, GFS, ICON]. `level` follows the app's rule: the models are within
+ * 2° of each other for High, within 3.5° for Medium, further apart for Low.
+ */
+const ISOBAR_DAYS: { day: string; highs: [number, number, number]; level: "High" | "Medium" | "Low" }[] = [
+  { day: "Today", highs: [30, 30.7, 29.4], level: "High" },
+  { day: "Wed", highs: [31, 31.6, 30.3], level: "High" },
+  { day: "Thu", highs: [31.2, 32, 30.6], level: "High" },
+  { day: "Fri", highs: [32, 32.8, 31.1], level: "High" },
+  { day: "Sat", highs: [31.5, 33.2, 30.4], level: "Medium" },
+  { day: "Sun", highs: [31.2, 34, 30], level: "Low" },
+  { day: "Mon", highs: [30.8, 34.4, 29.3], level: "Low" },
+];
+const ISOBAR_DOTS = { High: 3, Medium: 2, Low: 1 };
+const ISOBAR_MODELS = [
+  { name: "ECMWF", line: s.dataS, dot: s.data },
+  { name: "GFS", line: s.moderateS, dot: s.moderate },
+  { name: "ICON", line: s.smoothS, dot: s.smooth },
+];
+const dayX = (i: number) => 137 + i * 23;
+const highY = (t: number) => Math.round((248 - (t - 29) * 12.4) * 10) / 10;
+const highsPath = (points: number[]) => points.map((t, i) => `${i ? "L" : "M"}${dayX(i)} ${highY(t)}`).join("");
+/** Between the warmest and coolest model each day: out along the top, back along the bottom. */
+const ISOBAR_SPREAD = `${highsPath(ISOBAR_DAYS.map((d) => Math.max(...d.highs)))}${ISOBAR_DAYS.map(
+  (d, i) => `L${dayX(i)} ${highY(Math.min(...d.highs))}`,
+)
+  .reverse()
+  .join("")}Z`;
+
+const ISOBAR_ALERTS: { title: string; place: string; type: string; source: string; tone: string }[] = [
+  { title: "Thunderstorms", place: "Subang Jaya", type: "Warning", source: "Official: MET Malaysia", tone: s.heavy },
+  { title: "Thunderstorms", place: "Mukah", type: "Advisory", source: "Forecast Signal", tone: s.moderate },
+  { title: "Heavy Rain", place: "Mukah", type: "Advisory", source: "Forecast Signal", tone: s.moderate },
+];
+/** Low-discrepancy steps scatter the drops evenly, right of the summary text. */
+const ISOBAR_RAIN = Array.from({ length: 18 }, (_, i) => [
+  Math.round(158 + ((i * 0.7549) % 1) * 114),
+  Math.round(((i * 0.5698) % 1) * 88),
+]);
+
+/**
+ * Isobar's dashboard: the place and its weather now, the three models drifting apart over the week
+ * with the confidence each day earns, alerts with official ones first, and the rain map under its
+ * isobars. Labels and the confidence rule are the app's own; the readings, alerts and map are
+ * illustrative. Follows the theme like the sketches above.
+ */
+function IsobarSketch() {
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar, with the app's own mark: two isobars around a low */}
+      <rect className={s.tyre} x="14" y="14" width="18" height="18" rx="5" />
+      <path className={s.isoOuter} d="M31 23.4C30.5 26 27.6 28.5 25 29.4S18.6 28.4 16.8 25.4S16.4 19.4 18.6 17.5S25.2 15.9 28 17.3S31.5 21 31 23.4Z" />
+      <path className={s.isoInner} d="M27.3 21C27.3 22.6 25.6 24.3 23.9 24.4S21 22.6 21.1 21S22.8 18.9 24.4 18.9S27.3 19.6 27.3 21Z" />
+      <circle className={s.osd} cx="24.1" cy="21.6" r="1.3" />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        Isobar
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        Weather, alerts and forecast confidence
+      </text>
+      <rect className={s.field} x="176" y="15" width="118" height="16" rx="8" />
+      <Search className={s.navIcon} x={182} y={19.5} width={7} height={7} />
+      <text className={s.label} x="193" y="25.2" fontSize="6">
+        Search Locations
+      </text>
+      <text className={s.dim} x="287" y="25.2" fontSize="5.8" textAnchor="end">
+        /
+      </text>
+      <rect className={s.volt} x="300" y="15" width="88" height="16" rx="8" />
+      <text className={s.ink} x="344" y="25.3" fontSize="6.4" textAnchor="middle">
+        3 models compared
+      </text>
+
+      <Sidebar rows={ISOBAR_ROWS} active="Dashboard" height={120} />
+      {ISOBAR_ROWS.map(({ y, label }) =>
+        ISOBAR_TEMPS[label] ? (
+          <text key={label} className={s.strong} x="97" y={y} fontSize="6.2" textAnchor="end">
+            {ISOBAR_TEMPS[label]}
+          </text>
+        ) : null,
+      )}
+
+      {/* Rain map. The nested svg clips the isobars to it. */}
+      <rect className={s.sky} x="12" y="168" width="92" height="118" rx="8" />
+      <svg x="12" y="168" width="92" height="118" viewBox="0 -5 92 118">
+        <path className={s.park} d="M-4 30C8 34 12 46 20 54S26 76 38 86S50 104 48 122H8V113A8 8 0 0 1 0 105H-4Z" />
+        <path className={s.park} d="M96 62C84 66 80 78 70 84S66 100 74 106S88 108 96 104Z" />
+        <g className={s.rainCells}>
+          <path className={s.smooth} d="M30 40C38 30 56 30 66 40S76 64 62 72S36 74 28 62S24 48 30 40Z" />
+          <path className={s.moderate} d="M38 46C44 38 56 40 61 47S62 62 53 65S38 64 35 57S34 50 38 46Z" />
+          <path className={s.heavy} d="M44 50C48 46 54 48 55 53S51 60 47 59S41 54 44 50Z" />
+        </g>
+        <path className={s.isobar} d="M62 52C62 60 55 66 47 66S34 60 34 52S41 39 49 39S62 44 62 52Z" />
+        <path className={s.isobar} d="M75 53C74 68 60 78 46 77S21 66 22 51S35 28 50 28S76 38 75 53Z" />
+        <path className={s.isobar} d="M89 55C87 76 66 91 44 89S8 72 9 50S30 16 51 16S91 34 89 55Z" />
+        <path className={s.isobar} d="M-4 82C10 98 28 104 46 103S88 92 100 72" />
+        {[
+          ["988", 48, 41],
+          ["992", 48, 79],
+          ["996", 14, 67],
+          ["1000", 62, 102],
+        ].map(([value, x, y]) => (
+          <text key={value} className={s.isobarText} x={x} y={y} fontSize="5" textAnchor="middle">
+            {value}
+          </text>
+        ))}
+        <circle className={clsx(s.osd, s.ping)} cx="48.5" cy="53" r="4" />
+        <circle className={s.pin} cx="48.5" cy="53" r="5" />
+        <text className={s.osd} x="48.5" y="55.4" fontSize="6.6" fontWeight="700" textAnchor="middle">
+          L
+        </text>
+      </svg>
+      <rect className={s.osdBg} x="17" y="173" width="66" height="13" rx="4" />
+      <circle className={clsx(s.rec, s.blink)} cx="23.5" cy="179.5" r="2" />
+      <text className={s.osd} x="28.5" y="181.7" fontSize="5.8">
+        Rain, last two hours
+      </text>
+
+      {/* The place now */}
+      <rect className={s.sky} x="112" y="42" width="276" height="84" rx="8" />
+      <svg x="112" y="42" width="276" height="84" viewBox="0 0 276 84">
+        <path className={s.city} opacity=".55" d="M150 90C132 90 130 66 148 63C150 44 176 38 187 52C196 42 214 48 214 62C232 62 232 90 216 90Z" />
+        <path className={s.city} opacity=".8" d="M206 66C188 66 188 42 205 40C207 18 238 12 248 30C262 24 276 32 274 46C284 50 282 66 272 66Z" />
+        <g className={s.rain}>
+          {ISOBAR_RAIN.map(([x, y]) => (
+            <path key={`${x}-${y}`} d={`M${x} ${y}l-1.6 6M${x} ${y - 88}l-1.6 6`} />
+          ))}
+        </g>
+      </svg>
+      <House className={s.navIcon} x={120} y={49.4} width={7} height={7} />
+      <text className={s.label} x="130" y="55.2" fontSize="5.8">
+        Home, Tuesday 08:15 local time
+      </text>
+      <text className={s.title} x="120" y="73.5" fontSize="17">
+        Subang Jaya
+      </text>
+      <text className={s.label} x="120" y="83.5" fontSize="6.2">
+        Selangor, Malaysia
+      </text>
+      <text className={s.strong} x="120" y="96.5" fontSize="6.8">
+        Hot and humid. Rain now, easing around 10 AM.
+      </text>
+      <rect className={s.volt} x="120" y="104" width="52" height="15" rx="7.5" />
+      <text className={s.ink} x="146" y="113.8" fontSize="6.2" textAnchor="middle">
+        Full Forecast
+      </text>
+      <rect className={s.chip} x="177" y="104" width="56" height="15" rx="7.5" />
+      <text className={s.strong} x="205" y="113.8" fontSize="6.2" textAnchor="middle">
+        14-Day Outlook
+      </text>
+      <text className={s.title} x="380" y="82" fontSize="31" textAnchor="end">
+        25°C
+      </text>
+      <text className={s.strong} x="380" y="97" fontSize="7" textAnchor="end">
+        Light Drizzle
+      </text>
+      <text className={s.label} x="380" y="107" fontSize="6" textAnchor="end">
+        H 30° L 25°
+      </text>
+
+      {/* Forecast confidence: the wider the models spread, the less to trust the day */}
+      <rect className={s.aPanel} x="112" y="132" width="176" height="154" rx="8" />
+      <text className={s.strong} x="120" y="145" fontSize="6.6" fontWeight="600">
+        Forecast Confidence
+      </text>
+      {ISOBAR_MODELS.map(({ name, dot }, i) => (
+        <g key={name}>
+          <rect className={dot} x={[199, 233, 257][i]} y="141.8" width="6" height="2.2" rx="1.1" />
+          <text className={s.label} x={[207, 241, 265][i]} y="145" fontSize="5.4">
+            {name}
+          </text>
+        </g>
+      ))}
+      <text className={s.label} x="120" y="156" fontSize="6">
+        The models agree closely through Fri, then start to diverge.
+      </text>
+      {[30, 32, 34].map((t) => (
+        <g key={t}>
+          <path className={s.aLine} strokeWidth=".6" d={`M133 ${highY(t)}H280`} />
+          <text className={s.dim} x="128" y={highY(t) + 2} fontSize="5.4" textAnchor="end">
+            {t}°
+          </text>
+        </g>
+      ))}
+      <path className={s.spread} d={ISOBAR_SPREAD} />
+      {ISOBAR_MODELS.map(({ name, line, dot }, m) => (
+        <g key={name}>
+          <path className={clsx(s.corridor, line, s.draw)} strokeWidth="1.6" d={highsPath(ISOBAR_DAYS.map((d) => d.highs[m]))} />
+          {ISOBAR_DAYS.map(({ day, highs }, i) => (
+            <circle key={day} className={clsx(dot, s.pop)} style={delay(0.2 + i * 0.12)} cx={dayX(i)} cy={highY(highs[m])} r="1.7" />
+          ))}
+        </g>
+      ))}
+      {ISOBAR_DAYS.map(({ day, level }, i) => (
+        <g key={day}>
+          <text className={s.strong} x={dayX(i)} y="260" fontSize="5.8" textAnchor="middle">
+            {day}
+          </text>
+          {[0, 1, 2].map((d) => (
+            <circle key={d} className={d < ISOBAR_DOTS[level] ? s.accent : s.barOff} cx={dayX(i) - 4.6 + d * 4.6} cy="268" r="1.7" />
+          ))}
+          <text className={s.label} x={dayX(i)} y="278.5" fontSize="5.4" textAnchor="middle">
+            {level}
+          </text>
+        </g>
+      ))}
+      <path className={clsx(s.accentS, s.glow)} strokeWidth="1" strokeDasharray="2 2" d={`M${dayX(5)} ${highY(34) + 4}V${highY(30) - 4}`} />
+      <g className={s.read}>
+        <rect className={s.chip} x="140" y="169" width="78" height="22" rx="4" />
+        <text className={s.strong} x="146" y="178" fontSize="6.2" fontWeight="600">
+          Sun, Low confidence
+        </text>
+        <text className={s.label} x="146" y="186.4" fontSize="5.8">
+          Highs from 30° to 34°
+        </text>
+      </g>
+
+      {/* Alerts: official ones first, the app's own forecast signals labelled as such */}
+      <rect className={s.aPanel} x="294" y="132" width="94" height="154" rx="8" />
+      <text className={s.strong} x="302" y="145" fontSize="6.6" fontWeight="600">
+        Alerts
+      </text>
+      <circle className={clsx(s.rec, s.blink)} cx="379" cy="142.8" r="2" />
+      {ISOBAR_ALERTS.map(({ title, place, type, source, tone }, i) => {
+        const y = 152 + i * 43.5;
+        return (
+          <g key={`${title}-${place}`}>
+            <rect className={s.field} x="300" y={y} width="82" height="39.5" rx="5" />
+            {i === 0 && <rect className={clsx(s.accentS, s.glow)} x="300" y={y} width="82" height="39.5" rx="5" />}
+            <rect className={tone} x="305" y={y + 6} width="2" height="27.5" rx="1" />
+            <text className={s.strong} x="312" y={y + 11.5} fontSize="6.4" fontWeight="600">
+              {title}
+            </text>
+            <text className={s.label} x="312" y={y + 21.5} fontSize="5.8">
+              {type}, {place}
+            </text>
+            <text className={i === 0 ? s.strong : s.label} x="312" y={y + 32} fontSize="5.6">
+              {source}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const RAIL_ROWS = navRows(
+  [
+    [
+      "Assets",
+      [
+        [Route, "Network"],
+        [TrainFront, "Fleet"],
+        [House, "Depots"],
+        [ListTree, "Assets"],
+      ],
+    ],
+    [
+      "Maintenance",
+      [
+        [Smartphone, "My Day"],
+        [ClipboardList, "Work Orders"],
+        [Calendar, "Plan"],
+        [Box, "Stores"],
+      ],
+    ],
+    [
+      "Administration",
+      [
+        [UserCog, "People and Access"],
+        [Shapes, "3D Models"],
+      ],
+    ],
+    ["Help", [[BookOpen, "User Manual"]]],
+  ],
+  14.6,
+);
+
+type Kpi4 = { label: string; value: string; note: string; tone?: string }[];
+/** The row of four headline figures above a scene's main panels. */
+function Figures({ items }: { items: Kpi4 }) {
+  return (
+    <>
+      {items.map(({ label, value, note, tone }, i) => {
+        const x = 112 + i * 70;
+        return (
+          <g key={label}>
+            <rect className={s.aPanel} x={x} y="42" width="66" height="44" rx="7" />
+            <text className={s.label} x={x + 8} y="53" fontSize="5.8">
+              {label}
+            </text>
+            <text className={s.title} x={x + 8} y="67.5" fontSize="12.5">
+              {value}
+            </text>
+            {tone && <circle className={tone} cx={x + 10} cy="77" r="2" />}
+            <text className={tone ? s.strong : s.dim} x={x + (tone ? 15 : 8)} y="79" fontSize="5.6">
+              {note}
+            </text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+const RAIL_KPIS: Kpi4 = [
+  { label: "Fleet available", value: "97/107", note: "81 required", tone: s.smooth },
+  { label: "PM compliance", value: "99.8%", note: "Target 95%", tone: s.smooth },
+  { label: "Open defects", value: "17", note: "4 at P1", tone: s.heavy },
+  { label: "Lifts, escalators", value: "99.6%", note: "Target 98%", tone: s.smooth },
+];
+
+/** A point on the car: `l` along it, `h` up from the floor, `d` back from the near side. */
+const carPoint = (l: number, h: number, d = 0): [number, number] => [
+  Math.round((135 + l + d * 0.5) * 10) / 10,
+  Math.round((176 - l * 0.075 - h - d * 0.42) * 10) / 10,
+];
+const facet = (...points: [number, number, number?][]) => `M${points.map((p) => carPoint(...p).join(" ")).join("L")}Z`;
+/** A panel on the car's near side. */
+const sidePanel = (l1: number, l2: number, h1: number, h2: number) => facet([l1, h1], [l2, h1], [l2, h2], [l1, h2]);
+
+/** A box seen from its near side, lit from above and shaded at the end. */
+function CarBox({ l, h, d, tone }: { l: [number, number]; h: [number, number]; d: [number, number]; tone: string }) {
+  const [l1, l2] = l;
+  const [h1, h2] = h;
+  const [d1, d2] = d;
+  const top = facet([l1, h2, d1], [l2, h2, d1], [l2, h2, d2], [l1, h2, d2]);
+  const end = facet([l2, h1, d1], [l2, h2, d1], [l2, h2, d2], [l2, h1, d2]);
+  return (
+    <>
+      <path className={tone} d={facet([l1, h1, d1], [l2, h1, d1], [l2, h2, d1], [l1, h2, d1])} />
+      <path className={tone} d={top} />
+      <path className={s.lit} d={top} />
+      <path className={tone} d={end} />
+      <path className={s.shade} d={end} />
+    </>
+  );
+}
+
+const CAR_DOORS = [30, 80, 130, 180];
+const CAR_WINDOWS: [number, number][] = [
+  [5, 27],
+  [51, 77],
+  [101, 127],
+  [151, 177],
+  [201, 210],
+];
+const CAR_BOGIES: { l: number; tone: string }[] = [
+  { l: 14, tone: s.heavy },
+  { l: 164, tone: s.smooth },
+];
+
+const RAIL_STATIONS: { code: string; name: string; tone: string }[] = [
+  { code: "KG18A", name: "Bukit Bintang", tone: s.smooth },
+  { code: "KG20", name: "Tun Razak Exchange", tone: s.moderate },
+  { code: "KG21", name: "Cochrane", tone: s.heavy },
+  { code: "KG22", name: "Maluri", tone: s.smooth },
+  { code: "KG23", name: "Taman Pertama", tone: s.smooth },
+  { code: "KG24", name: "Taman Midah", tone: s.smooth },
+];
+const RAIL_YARD: { road: string; train: string; note: string; tone: string }[] = [
+  { road: "Pit road 1", train: "KG-T23", note: "Release blocked", tone: s.heavy },
+  { road: "Stabling S4", train: "KG-T19", note: "Blocked in by KG-T21", tone: s.moderate },
+  { road: "Stabling S1", train: "KG-T02", note: "Ready", tone: s.smooth },
+];
+
+/**
+ * RailCMMS's Fleet page: a car in 3D with each system in its condition's colour, the Kajang Line
+ * by station and the yard board that says which trains may leave. Labels are the app's own and the
+ * headline figures come from its demo data; the car, line and yard are cut down to fit. Follows
+ * the theme like the sketches above.
+ */
+function RailCmmsSketch() {
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar */}
+      <rect className={s.ice} x="14" y="14" width="18" height="18" rx="5" />
+      <path className={s.inkS} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" d="M20.6 27.4V18.6h3a2.3 2.3 0 0 1 0 4.6h-3m3 0 2.2 4.2" />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        RailCMMS
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        Maintenance for MRT and LRT operators
+      </text>
+      <rect className={s.field} x="176" y="15" width="118" height="16" rx="8" />
+      <Search className={s.navIcon} x={182} y={19.5} width={7} height={7} />
+      <text className={s.label} x="193" y="25.2" fontSize="6">
+        Trains, stations, assets
+      </text>
+      <text className={s.dim} x="287" y="25.2" fontSize="5.8" textAnchor="end">
+        Ctrl K
+      </text>
+      <rect className={s.volt} x="300" y="15" width="88" height="16" rx="8" />
+      <text className={s.ink} x="344" y="25.3" fontSize="6.4" textAnchor="middle">
+        Safety rules built in
+      </text>
+
+      <Sidebar rows={RAIL_ROWS} active="Fleet" />
+      <Figures items={RAIL_KPIS} />
+
+      {/* View in 3D: every system on the car in its condition's colour */}
+      <rect className={s.aPanel} x="112" y="92" width="276" height="112" rx="8" />
+      <text className={s.strong} x="120" y="105" fontSize="6.6" fontWeight="600">
+        KG-T23, car 2
+      </text>
+      <text className={s.label} x="120" y="114" fontSize="5.8">
+        View in 3D
+      </text>
+      <ellipse className={s.carShadow} cx="246" cy="184" rx="122" ry="9" transform="rotate(-4.3 246 184)" />
+      <CarBox l={[86, 116]} h={[-8, 0]} d={[4, 18]} tone={s.cabin} />
+      <CarBox l={[136, 154]} h={[-9, 0]} d={[2, 16]} tone={s.smooth} />
+      {CAR_BOGIES.map(({ l, tone }) => (
+        <g key={l} className={tone}>
+          {[l + 5, l + 29].map((w) => {
+            const [bx, by] = carPoint(w, -8, 16);
+            const [x, y] = carPoint(w, -8);
+            return (
+              <g key={w}>
+                <circle cx={bx} cy={by} r="5" />
+                <circle className={s.shade} cx={bx} cy={by} r="5" />
+                <circle cx={x} cy={y} r="6" />
+                <circle className={s.shade} cx={x} cy={y} r="3.6" />
+                <circle cx={x} cy={y} r="1.6" />
+              </g>
+            );
+          })}
+          <path d={sidePanel(l, l + 34, -7, -2.5)} />
+          <path className={s.lit} d={sidePanel(l, l + 34, -3.6, -2.5)} />
+        </g>
+      ))}
+      <CarBox l={[0, 212]} h={[0, 34]} d={[0, 22]} tone={s.carBody} />
+      <path className={s.glass} d={facet([212, 13, 3], [212, 28, 3], [212, 28, 19], [212, 13, 19])} />
+      <path className={s.glass} opacity=".55" d={sidePanel(0, 212, 4, 6.5)} />
+      {CAR_WINDOWS.map(([a, b]) => (
+        <path key={a} className={s.glass} d={sidePanel(a, b, 13, 26)} />
+      ))}
+      {CAR_DOORS.map((l) => (
+        <g key={l}>
+          <path className={s.smooth} d={sidePanel(l, l + 18, 0, 30)} />
+          <path className={s.lit} d={sidePanel(l - 1, l + 19, 29, 31.5)} />
+          <path className={s.shade} d={`${sidePanel(l + 2, l + 8, 13, 26)}${sidePanel(l + 10, l + 16, 13, 26)}${sidePanel(l + 8.7, l + 9.3, 0, 29)}`} />
+        </g>
+      ))}
+      <CarBox l={[36, 80]} h={[34, 40]} d={[5, 17]} tone={s.smooth} />
+      <CarBox l={[134, 178]} h={[34, 40]} d={[5, 17]} tone={s.moderate} />
+      {[47, 69, 145, 167].map((l) => {
+        const [x, y] = carPoint(l, 40, 11);
+        return <ellipse key={l} className={s.shade} cx={x} cy={y} rx="7" ry="1.9" transform={`rotate(-4.3 ${x} ${y})`} />;
+      })}
+
+      {/* The bogie that keeps the train in the depot */}
+      <path className={clsx(s.accentS, s.glow)} strokeWidth="1.4" strokeDasharray="3 2" d={sidePanel(9, 53, -16, 1)} />
+      <g className={s.read}>
+        <path className={s.accentS} strokeWidth="1" d="M188 187H199" />
+        <rect className={s.chip} x="199" y="177" width="88" height="22" rx="4" />
+        <text className={s.strong} x="205" y="186" fontSize="6.2" fontWeight="600">
+          Bogie 1, Fault
+        </text>
+        <text className={s.heavyText} x="205" y="194.4" fontSize="5.8">
+          Wheel flat, 1 open work order
+        </text>
+      </g>
+      {(["OK", "Due", "Fault"] as const).map((label, i) => (
+        <g key={label}>
+          <circle className={[s.smooth, s.moderate, s.heavy][i]} cx={[320, 340, 362][i]} cy="194" r="2" />
+          <text className={s.label} x={[324, 344, 366][i]} y="196" fontSize="5.4">
+            {label}
+          </text>
+        </g>
+      ))}
+
+      {/* The line by station */}
+      <rect className={s.aPanel} x="112" y="210" width="154" height="76" rx="8" />
+      <text className={s.strong} x="120" y="222" fontSize="6.6" fontWeight="600">
+        MRT Kajang Line
+      </text>
+      <text className={s.label} x="258" y="222" fontSize="5.6" textAnchor="end">
+        29 stations
+      </text>
+      <rect className={s.field} x="117" y="227" width="84" height="25" rx="4" />
+      <text className={s.dim} x="121" y="233" fontSize="4.8">
+        Underground
+      </text>
+      <path className={clsx(s.corridor, s.smoothS)} strokeWidth="2.6" d="M114 240H264" />
+      <path className={s.traffic} strokeWidth="1" d="M114 240H264" />
+      {RAIL_STATIONS.map(({ code, name, tone }, i) => {
+        const x = 127 + i * 22;
+        return (
+          <g key={code}>
+            <circle className={s.station} cx={x} cy="240" r="4" />
+            {tone === s.heavy && <circle className={clsx(tone, s.ping)} cx={x} cy="240" r="2.2" />}
+            <circle className={tone} cx={x} cy="240" r="2.2" />
+            <text className={s.label} x={x} y="250" fontSize="4.8" textAnchor="middle">
+              {code}
+            </text>
+            <text className={s.strong} x={x - 4} y="258" fontSize="5.2" transform={`rotate(32 ${x - 4} 258)`}>
+              {name}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Yard board: a train leaves only when released, with nothing in its way */}
+      <rect className={s.aPanel} x="272" y="210" width="116" height="76" rx="8" />
+      <text className={s.strong} x="280" y="222" fontSize="6.6" fontWeight="600">
+        Trains ready
+      </text>
+      <text className={s.label} x="380" y="222" fontSize="5.6" textAnchor="end">
+        23/29 at 06:00
+      </text>
+      {RAIL_YARD.map(({ road, train, note, tone }, i) => {
+        const y = 227 + i * 18.6;
+        return (
+          <g key={train}>
+            <text className={s.label} x="280" y={y + 9.6} fontSize="5.2">
+              {road}
+            </text>
+            <path className={s.aLine} strokeWidth="13" strokeDasharray="1.4 3" d={`M312 ${y + 8}H384`} />
+            <rect className={s.trainTile} x="315" y={y} width="65" height="16" rx="3" />
+            <rect className={tone} x="315" y={y} width="2.4" height="16" rx="1.2" />
+            <text className={s.strong} x="321" y={y + 6.8} fontSize="5.6" fontWeight="600">
+              {train}
+            </text>
+            <text className={s.label} x="321" y={y + 13.2} fontSize="5">
+              {note}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const LITE_ROWS = navRows(
+  [
+    [
+      "Overview",
+      [
+        [LayoutDashboard, "Dashboard"],
+        [MapIcon, "Network Map"],
+      ],
+    ],
+    [
+      "Assets",
+      [
+        [Route, "Asset Register"],
+        [Boxes, "Inventory"],
+      ],
+    ],
+    [
+      "Work",
+      [
+        [ClipboardList, "Work Orders"],
+        [ClipboardCheck, "Inspections"],
+        [CalendarClock, "Scheduled Servicing"],
+      ],
+    ],
+    [
+      "People & Contracts",
+      [
+        [Users, "Workforce"],
+        [FileSignature, "Contracts"],
+      ],
+    ],
+    [
+      "Insights",
+      [
+        [ChartColumn, "Analysis"],
+        [FileText, "Reports"],
+        [PlugZap, "Integrations"],
+      ],
+    ],
+    ["System", [[Settings, "Administration"]]],
+  ],
+  10.6,
+);
+const LITE_KPIS: Kpi4 = [
+  { label: "Assets", value: "42", note: "On the E2" },
+  { label: "Need Care", value: "6", note: "Poor condition", tone: s.moderate },
+  { label: "Open Jobs", value: "5", note: "In progress", tone: s.data },
+  { label: "Running Late", value: "2", note: "Past due date", tone: s.heavy },
+];
+
+/** Latitude and longitude to the map panel's own space (120×194). */
+const geo = (lat: number, lon: number): [number, number] => [
+  Math.round(((lon - 100.1) * 27 + 3) * 10) / 10,
+  Math.round(((6.75 - lat) * 27 + 24) * 10) / 10,
+];
+const geoPath = (points: [number, number][]) => `M${points.map((p) => geo(...p).join(" ")).join("L")}`;
+// Peninsular Malaysia, simplified: down the west coast, up the east, back along the Thai border
+const LITE_LAND = `${geoPath([
+  [6.45, 100.13], [6.1, 100.3], [5.65, 100.36], [5.1, 100.38], [4.75, 100.6], [4.2, 100.6], [3.95, 100.75], [3.35, 101.2],
+  [3, 101.3], [2.75, 101.48], [2.48, 101.82], [2.2, 102.2], [2, 102.55], [1.75, 102.95], [1.3, 103.45], [1.45, 103.8],
+  [1.35, 104.2], [1.8, 104.1], [2.4, 103.86], [2.8, 103.52], [3.4, 103.46], [3.8, 103.4], [4.25, 103.5], [4.8, 103.46],
+  [5.38, 103.2], [5.8, 102.62], [6.2, 102.12], [5.78, 101.95], [5.72, 101.6], [5.95, 101.1], [6.25, 100.86], [6.5, 100.72], [6.68, 100.3],
+])}Z`;
+// Expressways through the places in the app's own demo network
+const LITE_E1 = geoPath([[6.48, 100.42], [6.15, 100.38], [5.82, 100.47], [5.31, 100.46], [4.85, 100.76], [4.54, 101.11], [4, 101.34], [3.68, 101.52], [3.32, 101.58], [3.21, 101.57]]);
+const LITE_E2 = geoPath([[3.065, 101.706], [2.818, 101.798], [2.725, 101.938], [2.548, 102.048], [2.27, 102.283], [2.15, 102.73], [2.016, 103.066], [1.917, 103.183], [1.66, 103.6], [1.537, 103.657]]);
+const LITE_E8 = geoPath([[3.232, 101.716], [3.41, 102.034], [3.448, 102.416], [3.585, 102.77], [3.807, 103.326], [4.233, 103.42], [4.8, 103.36], [5.33, 103.14]]);
+const LITE_SHIELDS: [string, number, number][] = [
+  ["E1", 5.05, 100.62],
+  ["E8", 3.52, 102.6],
+  ["E2", 1.98, 103.12],
+];
+const LITE_CITIES: [string, number, number][] = [
+  ["Ipoh", 4.62, 101.24],
+  ["Kuala Terengganu", 5.02, 101.6],
+  ["Johor Bahru", 1.05, 103],
+];
+
+/** Stretches of the E2 in road order, as [length in km, state]. */
+const LITE_ROUTE: { name: string; status: string; tone: string; stretches: [number, string][] }[] = [
+  {
+    name: "Northbound",
+    status: "Work open on Seremban, Nilai",
+    tone: s.moderate,
+    stretches: [[30, s.smooth], [30, s.moderate], [25, s.smooth], [30, s.smooth], [22, s.smooth]],
+  },
+  {
+    name: "Southbound",
+    status: "Critical on Ayer Keroh, Jasin",
+    tone: s.heavy,
+    stretches: [[30, s.smooth], [30, s.smooth], [30, s.heavy], [30, s.moderate], [37, s.smooth]],
+  },
+];
+/** Bar pieces laid end to end across the panel, 134 units wide with a 1.6 gap. */
+const LITE_BARS = LITE_ROUTE.map(({ stretches }) => {
+  const total = stretches.reduce((sum, [km]) => sum + km, 0);
+  const unit = (134 - 1.6 * (stretches.length - 1)) / total;
+  return stretches.map(([km, tone], i) => ({
+    tone,
+    x: 246 + stretches.slice(0, i).reduce((sum, [k]) => sum + k * unit + 1.6, 0),
+    w: km * unit,
+  }));
+});
+const LITE_WORK: { title: string; status: string; icon: LucideIcon; tone: string }[] = [
+  { title: "Pavement breakup, Ayer Keroh", status: "In progress", icon: ChevronsUp, tone: s.heavyIcon },
+  { title: "CCTV offline after storm", status: "Pending parts", icon: ChevronUp, tone: s.moderateIcon },
+  { title: "Clear silted drainage inlet", status: "Assigned", icon: Equal, tone: s.navIcon },
+];
+
+/**
+ * RoadMaster CMMS Lite's Network Map: the expressways with open work pinned to them, one highway
+ * drawn as a route diagram by direction and stretch, and the work orders behind the colours. The
+ * labels, places and jobs are the app's own demo network; the headline figures are illustrative
+ * and the coast is simplified. Follows the theme like the sketches above.
+ */
+function CmmsLiteSketch() {
+  const [px, py] = geo(2.27, 102.283);
+  const [cx, cy] = geo(3.12, 101.65);
+  const [ax, ay] = geo(3.807, 103.326);
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar */}
+      <rect className={s.volt} x="14" y="14" width="18" height="18" rx="5" />
+      <path className={s.inkS} strokeWidth="1.5" strokeLinecap="round" d="M20.8 18.4L18.6 27.6M25.2 18.4L27.4 27.6M23 18.8v1.6M23 22.2v1.6M23 25.8v1.6" />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        RoadMaster
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        CMMS Lite for highway operators
+      </text>
+      <rect className={s.field} x="176" y="15" width="118" height="16" rx="8" />
+      <Search className={s.navIcon} x={182} y={19.5} width={7} height={7} />
+      <text className={s.label} x="193" y="25.2" fontSize="6">
+        Road, asset or work order
+      </text>
+      <rect className={s.volt} x="300" y="15" width="88" height="16" rx="8" />
+      <text className={s.ink} x="344" y="25.3" fontSize="6.4" textAnchor="middle">
+        13 modules, one app
+      </text>
+
+      <Sidebar rows={LITE_ROWS} active="Network Map" />
+      <Figures items={LITE_KPIS} />
+
+      {/* Live map. The nested svg clips the land and roads to it. */}
+      <rect className={s.sky} x="112" y="92" width="120" height="194" rx="8" />
+      <svg x="112" y="92" width="120" height="194" viewBox="0 0 120 194">
+        <path className={s.land} d={LITE_LAND} />
+        {[LITE_E1, LITE_E8, LITE_E2].map((d) => (
+          <g key={d}>
+            <path className={s.casing} strokeWidth="4.6" d={d} />
+            <path className={clsx(s.corridor, d === LITE_E2 ? s.accentS : s.dataS)} strokeWidth="2.4" d={d} />
+            <path className={s.traffic} strokeWidth=".9" d={d} />
+          </g>
+        ))}
+        {LITE_CITIES.map(([name, lat, lon]) => {
+          const [x, y] = geo(lat, lon);
+          return (
+            <text key={name} className={s.label} x={x} y={y} fontSize="5">
+              {name}
+            </text>
+          );
+        })}
+        {LITE_SHIELDS.map(([code, lat, lon]) => {
+          const [x, y] = geo(lat, lon);
+          return (
+            <g key={code}>
+              <rect className={s.shield} x={x - 6} y={y - 4} width="12" height="8" rx="2" />
+              <text className={s.strong} x={x} y={y + 2} fontSize="5.4" fontWeight="600" textAnchor="middle">
+                {code}
+              </text>
+            </g>
+          );
+        })}
+        {/* A group of nearby items, an asset and the lane closure */}
+        <circle className={s.cluster} cx={cx} cy={cy} r="7" />
+        <text className={s.strong} x={cx} y={cy + 2.2} fontSize="6.4" fontWeight="600" textAnchor="middle">
+          8
+        </text>
+        <rect className={clsx(s.moderate, s.dot)} x={ax - 3.4} y={ay - 3.4} width="6.8" height="6.8" rx="1.8" />
+        <circle className={clsx(s.heavy, s.ping)} cx={px} cy={py} r="4" />
+        <circle className={s.pin} cx={px} cy={py} r="5.4" />
+        <path className={s.pinMark} strokeLinejoin="round" d={`M${px - 2} ${py - 0.2}l2 -2 2 2M${px - 2} ${py + 2.6}l2 -2 2 2`} />
+        <g className={s.read}>
+          <rect className={s.chip} x="5" y="154" width="66" height="22" rx="4" />
+          <text className={s.strong} x="10" y="163" fontSize="6" fontWeight="600">
+            Ayer Keroh
+          </text>
+          <text className={s.heavyText} x="10" y="171.4" fontSize="5.6">
+            Lane closure, KM 149
+          </text>
+        </g>
+      </svg>
+      <rect className={s.osdBg} x="118" y="98" width="44" height="13" rx="4" />
+      <circle className={clsx(s.rec, s.blink)} cx="125" cy="104.5" r="2.2" />
+      <text className={s.osd} x="131" y="106.8" fontSize="6">
+        Live Map
+      </text>
+      <circle className={s.markWork} cx="121" cy="279" r="2.2" />
+      <text className={s.label} x="125.5" y="281" fontSize="5.4">
+        Work
+      </text>
+      <rect className={s.markWork} x="143" y="276.8" width="4.4" height="4.4" rx="1.2" />
+      <text className={s.label} x="150" y="281" fontSize="5.4">
+        Asset
+      </text>
+
+      {/* Route diagram: each direction as a bar, one piece per stretch */}
+      <rect className={s.aPanel} x="238" y="92" width="150" height="112" rx="8" />
+      <text className={s.strong} x="246" y="105" fontSize="6.6" fontWeight="600">
+        Route Overview
+      </text>
+      <text className={s.label} x="246" y="114" fontSize="5.8">
+        E2, North-South Expressway Southern
+      </text>
+      {LITE_ROUTE.map(({ name, status, tone }, row) => {
+        const y = 128 + row * 30;
+        return (
+          <g key={name}>
+            <text className={s.strong} x="246" y={y} fontSize="6" fontWeight="600">
+              {name}
+            </text>
+            <circle className={tone} cx={299} cy={y - 2} r="1.8" />
+            <text className={s.label} x="303" y={y} fontSize="5.4">
+              {status}
+            </text>
+            {LITE_BARS[row].map((bar, i) => (
+              <g key={bar.x}>
+                <rect className={clsx(bar.tone, s.barx)} style={delay(0.1 + i * 0.1)} x={bar.x} y={y + 5} width={bar.w} height="10" rx="2.5" />
+                {bar.tone === s.heavy && <rect className={clsx(s.accentS, s.glow)} strokeWidth="1.2" x={bar.x - 1.2} y={y + 3.8} width={bar.w + 2.4} height="12.4" rx="3.4" />}
+                <text className={s.plateText} x={bar.x + bar.w / 2} y={y + 12.2} fontSize="6" fontWeight="600" textAnchor="middle">
+                  {i + 1}
+                </text>
+              </g>
+            ))}
+          </g>
+        );
+      })}
+      <text className={s.dim} x="246" y="183" fontSize="5.2">
+        KM 0, Sungai Besi
+      </text>
+      <text className={s.dim} x="380" y="183" fontSize="5.2" textAnchor="end">
+        KM 312, Johor Bahru
+      </text>
+      {(["Clear", "Work open", "Critical"] as const).map((label, i) => (
+        <g key={label}>
+          <rect className={[s.smooth, s.moderate, s.heavy][i]} x={[246, 273, 312][i]} y="193" width="6" height="3" rx="1.5" />
+          <text className={s.label} x={[254, 281, 320][i]} y="196.6" fontSize="5.4">
+            {label}
+          </text>
+        </g>
+      ))}
+
+      {/* The jobs behind the colours, most urgent first */}
+      <rect className={s.aPanel} x="238" y="210" width="150" height="76" rx="8" />
+      <text className={s.strong} x="246" y="222" fontSize="6.6" fontWeight="600">
+        Work Orders
+      </text>
+      <circle className={clsx(s.rec, s.blink)} cx="379" cy="219.8" r="2" />
+      {LITE_WORK.map(({ title, status, icon: PriorityIcon, tone }, i) => {
+        const y = 227 + i * 18.4;
+        return (
+          <g key={title}>
+            <rect className={s.field} x="243" y={y} width="140" height="15.6" rx="4" />
+            {i === 0 && <rect className={clsx(s.accentS, s.glow)} x="243" y={y} width="140" height="15.6" rx="4" />}
+            <PriorityIcon className={tone} x={246.5} y={y + 4.3} width={7} height={7} strokeWidth={3} />
+            <text className={s.strong} x="256.5" y={y + 9.9} fontSize="5.8">
+              {title}
+            </text>
+            <text className={s.label} x="379" y={y + 9.9} fontSize="5.2" textAnchor="end">
+              {status}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** Sketches that follow the site theme; the rest always draw a dark screen. */
-export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect"]);
+export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite"]);
 
 const SKETCHES: Record<SketchKind, () => ReactNode> = {
   table: TableSketch,
@@ -964,6 +1836,9 @@ const SKETCHES: Record<SketchKind, () => ReactNode> = {
   anpr: AnprSketch,
   nitmc: NitmcSketch,
   roadperfect: RoadPerfectSketch,
+  isobar: IsobarSketch,
+  "cmms-rail": RailCmmsSketch,
+  "road-cmms-lite": CmmsLiteSketch,
 };
 
 /** Animated stand-in for a project screenshot. */

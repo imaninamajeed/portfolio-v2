@@ -16,7 +16,9 @@ import {
   ScanEye,
   Server,
   Siren,
+  TrafficCone,
   TrainFront,
+  TrainTrack,
   Wrench,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -58,6 +60,8 @@ const ICONS: Record<IconName, ComponentType<IconProps>> = {
   wrench: Wrench,
   "chart-column": ChartColumn,
   "train-front": TrainFront,
+  "train-track": TrainTrack,
+  "traffic-cone": TrafficCone,
   "scan-eye": ScanEye,
   cctv: Cctv,
   siren: Siren,

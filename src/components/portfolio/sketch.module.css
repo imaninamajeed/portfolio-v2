@@ -117,7 +117,7 @@
   }
 }
 
-/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect). Unlike the other sketches (always a dark
+/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailCMMS, CMMS Lite). Unlike the other sketches (always a dark
    screen) they follow the theme: night scene in dark, day scene in light. */
 .scene {
   --a-bg: var(--screen);
@@ -154,6 +154,8 @@
   --a-moderate: #ffb020;
   --a-heavy: #ff5f57;
   --a-heavy-text: #ff8a84;
+  --a-body: #cdd3db;
+  --a-land: #223050;
   font-family: var(--font-body);
 }
 :global(:root[data-theme="light"]) .scene {
@@ -191,6 +193,8 @@
   --a-moderate: #e08600;
   --a-heavy: #dc3a32;
   --a-heavy-text: #b3261e;
+  --a-body: #d3d8df;
+  --a-land: #eef3e6;
 }
 .aBg {
   fill: var(--a-bg);
@@ -414,6 +418,8 @@
 /* The global .lucide rule sizes icons at 1em */
 .navIcon,
 .navIconOn,
+.heavyIcon,
+.moderateIcon,
 .busIcon,
 .stepIcon {
   font-size: 7px;
@@ -499,4 +505,102 @@
 }
 .stepIcon {
   color: var(--volt-ink);
+}
+
+/* ---------- Isobar: the app's mark, falling rain, isobars over the rain map, the model spread */
+.isoOuter,
+.isoInner {
+  fill: none;
+  stroke-width: 1.7;
+}
+.isoOuter {
+  stroke: #2de2c8;
+}
+.isoInner {
+  stroke: #ff2d95;
+}
+.isobar {
+  fill: none;
+  stroke: var(--a-label);
+  stroke-width: 0.8;
+}
+.isobarText {
+  fill: var(--a-strong);
+  stroke: var(--a-sky);
+  stroke-width: 2;
+  paint-order: stroke;
+}
+.rainCells {
+  opacity: 0.6;
+}
+.spread {
+  fill: var(--a-title);
+  opacity: 0.1;
+}
+/* Each drop is drawn twice, 88 units apart, so the fall loops without a seam */
+.rain {
+  fill: none;
+  stroke: var(--a-data);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.4;
+  animation: skRain 2.8s linear infinite;
+}
+@keyframes skRain {
+  to {
+    transform: translateY(88px);
+  }
+}
+
+/* ---------- RailCMMS: the car in 3D, stations on the line, trains on the yard's roads */
+.carBody {
+  fill: var(--a-body);
+}
+.lit {
+  fill: #fff;
+  opacity: 0.28;
+}
+.glass {
+  fill: #20262f;
+}
+.carShadow {
+  fill: #000;
+  opacity: 0.12;
+}
+.station {
+  fill: var(--a-knob);
+  stroke: var(--screen);
+  stroke-width: 1;
+}
+.trainTile {
+  fill: var(--a-chip);
+  stroke: var(--a-field-line);
+}
+
+/* ---------- CMMS Lite: the peninsula, route shields and priority marks */
+.land {
+  fill: var(--a-land);
+  stroke: var(--a-field-line);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.shield {
+  fill: var(--a-chip);
+  stroke: var(--a-line);
+}
+.cluster {
+  fill: var(--a-chip);
+  stroke: var(--a-moderate);
+  stroke-width: 1.8;
+}
+.markWork {
+  fill: none;
+  stroke: var(--a-label);
+  stroke-width: 1;
+}
+.heavyIcon {
+  color: var(--a-heavy);
+}
+.moderateIcon {
+  color: var(--a-moderate);
 }

@@ -14,6 +14,8 @@ export type IconName =
   | "wrench"
   | "chart-column"
   | "train-front"
+  | "train-track"
+  | "traffic-cone"
   | "scan-eye"
   | "cctv"
   | "siren"
@@ -31,11 +33,13 @@ export type IconName =
 export type ProjectStatus = "Prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
-export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect";
+export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite";
 
 export type CaseId =
   | "kkr-nitmc-dashboard"
   | "cmms-plus"
+  | "cmms-rail"
+  | "road-cmms-lite"
   | "analytics-presentation"
   | "mrt-operations-monitor"
   | "roadperfect"
@@ -230,6 +234,34 @@ export const CASES: CaseStudy[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zod", "MapLibre", "deck.gl", "Recharts", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
   },
   {
+    id: "cmms-rail",
+    title: "RailCMMS",
+    short: "RailCMMS",
+    icon: "train-track",
+    domain: "Rail maintenance",
+    year: 2026,
+    status: "In progress",
+    line: "Maintenance for MRT and LRT operators, with the railway’s safety rules built in.",
+    role: "Full-stack engineering, UX design, architecture decisions",
+    sketch: "cmms-rail",
+    metrics: [
+      { v: "12", l: "screens, from line map to yard board" },
+      { v: "32", l: "of 35 architecture decisions" },
+      { v: "1,034", l: "of 1,038 commits" },
+    ],
+    problem: "A generic CMMS can’t say when a train may leave the depot, or when work on live track may start.",
+    did: [
+      "Took over a colleague’s clickable prototype and first app screens, and built them out into the product",
+      "Safety rules in the domain code: who may release a train, and a permit live only once a second person proves each isolation",
+      "View in 3D: each car’s systems in their condition’s colour and linked to their open work, and each depot drawn from its track plan",
+      "My Day for technicians works offline: sign-off, photos and defect reports wait on the device until the network is back",
+      "Changes reach every open screen over Server-Sent Events, so the yard board and the bell update without a refresh",
+      "Every page checked with axe and for text contrast, in both themes, at phone and desktop widths",
+    ],
+    result: "A working CMMS on demo data for the MRT Kajang and Putrajaya lines, built to run in the operator’s own data centre.",
+    stack: ["React", "TypeScript", "Fastify", "PostgreSQL", "Three.js", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zod", "Kysely", "NATS", "Keycloak", "Docker", "Playwright"],
+  },
+  {
     id: "kkr-nitmc-dashboard",
     title: "KKR NITMC Dashboard",
     short: "KKR NITMC",
@@ -284,6 +316,35 @@ export const CASES: CaseStudy[] = [
     ],
     result: "One product that works the same with demo data and live HxGN EAM records.",
     stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "FastAPI", "Docker", "HxGN EAM"],
+  },
+  {
+    id: "road-cmms-lite",
+    title: "RoadMaster CMMS Lite",
+    short: "CMMS Lite",
+    icon: "traffic-cone",
+    domain: "Highway maintenance",
+    year: 2026,
+    status: "Prototype",
+    line: "A light CMMS for highway operators: road and ITS assets, work, stock and contractors in one place.",
+    role: "UI/UX redesign, frontend engineering, API endpoints and demo data",
+    sketch: "road-cmms-lite",
+    metrics: [
+      { v: "13", l: "modules, from map to contracts" },
+      { v: "8", l: "user roles, executive to contractor" },
+      { v: "186", l: "of 187 commits" },
+    ],
+    problem:
+      "Highway teams kept road, ITS and IT assets, stock and contractors in separate tools, and an enterprise EAM suite was too heavy for them.",
+    did: [
+      "Took over a colleague’s first full-stack build and redesigned the interface on shadcn/ui",
+      "Dashboards for operations, planning and executives, with a route diagram of each highway by chainage",
+      "Highway map with layer controls, clustered assets, faceted filters and a detail panel",
+      "Asset register and inventory with quick-view panels, stock levels, stores, suppliers and movements",
+      "Sortable tables, filters and exports shared by every module",
+      "FastAPI endpoints for map, network and inventory summaries, and realistic demo data for every module",
+    ],
+    result: "A lightweight CMMS that a small team runs with Docker Compose on one server, with demo data in every module.",
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "PostGIS", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "React Hook Form", "Zod", "Leaflet", "ECharts", "SQLAlchemy", "Docker"],
   },
   {
     id: "analytics-presentation",
@@ -349,8 +410,7 @@ export const CASES: CaseStudy[] = [
     status: "Completed",
     line: "Weather for the places you follow: forecasts, official alerts, and how far to trust them.",
     role: "Product design, frontend engineering, 2026 rebuild",
-    image: "/images/projects/isobar.jpg",
-    sketch: "map",
+    sketch: "isobar",
     links: [
       { label: "Live demo", href: "https://isobarwx.vercel.app", icon: "external-link", primary: true },
       { label: "Source", href: "https://github.com/imaninamajeed/react-weather-search", icon: "github" },
@@ -432,10 +492,11 @@ export const CASES: CaseStudy[] = [
 
 export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, FastAPI, MapLibre", status: "In progress", caseId: "roadperfect" },
+  { year: 2026, title: "RailCMMS", desc: "Rail maintenance with safety rules built in", domain: "Operations", stack: "React, Fastify, PostgreSQL", status: "In progress", caseId: "cmms-rail" },
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
   { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js, FastAPI, REST", status: "Prototype", caseId: "cmms-plus" },
-  { year: 2026, title: "RoadMaster Maintenance", desc: "Work orders, inspections and assets", domain: "Operations", stack: "Next.js, TS, REST", status: "Concept" },
+  { year: 2026, title: "RoadMaster CMMS Lite", desc: "Highway assets, work and stock in one place", domain: "Operations", stack: "React, FastAPI, Leaflet", status: "Prototype", caseId: "road-cmms-lite" },
   { year: 2026, title: "Analytics Presentation", desc: "Executive reports that stay consistent", domain: "Analytics", stack: "React, TS, Chart.js", status: "Prototype", caseId: "analytics-presentation" },
   { year: 2026, title: "MRT Operations Monitor", desc: "Rail crowding, fleet & forecasts", domain: "Transport", stack: "Next.js, TS, Chart.js", status: "Prototype", caseId: "mrt-operations-monitor" },
   { year: 2026, title: "Image Analysis Builder", desc: "Guided setup for image-analysis jobs", domain: "Computer vision", stack: "React, TS, AI", status: "Prototype" },
