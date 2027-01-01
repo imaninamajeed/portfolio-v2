@@ -225,6 +225,8 @@
   font-weight: 300;
   line-height: 1.65;
   color: var(--text-2);
+  text-align: justify;
+  hyphens: auto; /* keeps the justified word gaps small */
 }
 
 /* Skills: tech-stack cards, as in the portfolio's Experience section */
@@ -518,6 +520,12 @@
 }
 
 @media (max-width: 700px) {
+  /* Too narrow to justify without wide word gaps */
+  .summary {
+    text-align: left;
+    hyphens: manual;
+  }
+
   .projects {
     grid-template-columns: minmax(0, 1fr);
   }
