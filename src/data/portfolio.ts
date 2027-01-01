@@ -30,7 +30,7 @@ export type IconName =
   | "external-link"
   | "github";
 
-export type ProjectStatus = "Prototype" | "Completed" | "In progress" | "Concept";
+export type ProjectStatus = "Prototype" | "Working prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
 export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite";
@@ -170,6 +170,7 @@ export const NAV = [
 
 export const STATUS_COLOR: Record<ProjectStatus, string> = {
   Prototype: "var(--volt)",
+  "Working prototype": "var(--volt)",
   Completed: "var(--ice)",
   "In progress": "var(--violet)",
   Concept: "var(--mute)",
@@ -240,7 +241,7 @@ export const CASES: CaseStudy[] = [
     icon: "train-track",
     domain: "Rail maintenance",
     year: 2026,
-    status: "In progress",
+    status: "Working prototype",
     line: "Maintenance for MRT and LRT operators, with the railway’s safety rules built in.",
     role: "Full-stack engineering, UX design, architecture decisions",
     sketch: "cmms-rail",
@@ -251,14 +252,14 @@ export const CASES: CaseStudy[] = [
     ],
     problem: "A generic CMMS can’t say when a train may leave the depot, or when work on live track may start.",
     did: [
-      "Took over a colleague’s clickable prototype and first app screens, and built them out into the product",
+      "Took over a colleague’s clickable prototype and first app screens, and built them out into a working prototype",
       "Safety rules in the domain code: who may release a train, and a permit live only once a second person proves each isolation",
       "View in 3D: each car’s systems in their condition’s colour and linked to their open work, and each depot drawn from its track plan",
       "My Day for technicians works offline: sign-off, photos and defect reports wait on the device until the network is back",
       "Changes reach every open screen over Server-Sent Events, so the yard board and the bell update without a refresh",
       "Every page checked with axe and for text contrast, in both themes, at phone and desktop widths",
     ],
-    result: "A working CMMS on demo data for the MRT Kajang and Putrajaya lines, built to run in the operator’s own data centre.",
+    result: "A working prototype on demo data for the MRT Kajang and Putrajaya lines, built to run in the operator’s own data centre.",
     stack: ["React", "TypeScript", "Fastify", "PostgreSQL", "Three.js", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zod", "Kysely", "NATS", "Keycloak", "Docker", "Playwright"],
   },
   {
@@ -324,7 +325,7 @@ export const CASES: CaseStudy[] = [
     icon: "traffic-cone",
     domain: "Highway maintenance",
     year: 2026,
-    status: "Prototype",
+    status: "Working prototype",
     line: "A light CMMS for highway operators: road and ITS assets, work, stock and contractors in one place.",
     role: "UI/UX redesign, frontend engineering, API endpoints and demo data",
     sketch: "road-cmms-lite",
@@ -343,7 +344,7 @@ export const CASES: CaseStudy[] = [
       "Sortable tables, filters and exports shared by every module",
       "FastAPI endpoints for map, network and inventory summaries, and realistic demo data for every module",
     ],
-    result: "A lightweight CMMS that a small team runs with Docker Compose on one server, with demo data in every module.",
+    result: "A working prototype that a small team can run with Docker Compose on one server, with demo data in every module.",
     stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "PostGIS", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "React Hook Form", "Zod", "Leaflet", "ECharts", "SQLAlchemy", "Docker"],
   },
   {
@@ -492,11 +493,11 @@ export const CASES: CaseStudy[] = [
 
 export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, FastAPI, MapLibre", status: "In progress", caseId: "roadperfect" },
-  { year: 2026, title: "RailCMMS", desc: "Rail maintenance with safety rules built in", domain: "Operations", stack: "React, Fastify, PostgreSQL", status: "In progress", caseId: "cmms-rail" },
+  { year: 2026, title: "RailCMMS", desc: "Rail maintenance with safety rules built in", domain: "Operations", stack: "React, Fastify, PostgreSQL", status: "Working prototype", caseId: "cmms-rail" },
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
   { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js, FastAPI, REST", status: "Prototype", caseId: "cmms-plus" },
-  { year: 2026, title: "RoadMaster CMMS Lite", desc: "Highway assets, work and stock in one place", domain: "Operations", stack: "React, FastAPI, Leaflet", status: "Prototype", caseId: "road-cmms-lite" },
+  { year: 2026, title: "RoadMaster CMMS Lite", desc: "Highway assets, work and stock in one place", domain: "Operations", stack: "React, FastAPI, Leaflet", status: "Working prototype", caseId: "road-cmms-lite" },
   { year: 2026, title: "Analytics Presentation", desc: "Executive reports that stay consistent", domain: "Analytics", stack: "React, TS, Chart.js", status: "Prototype", caseId: "analytics-presentation" },
   { year: 2026, title: "MRT Operations Monitor", desc: "Rail crowding, fleet & forecasts", domain: "Transport", stack: "Next.js, TS, Chart.js", status: "Prototype", caseId: "mrt-operations-monitor" },
   { year: 2026, title: "Image Analysis Builder", desc: "Guided setup for image-analysis jobs", domain: "Computer vision", stack: "React, TS, AI", status: "Prototype" },

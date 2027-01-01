@@ -6,7 +6,7 @@
 
 import { ARCHIVE, KKR_MODULES, SITE, YEARS_EXPERIENCE, type CaseId, type IconName } from "./portfolio";
 
-export type ResumeProjectStatus = "Live demo" | "Prototype" | "In development" | "Concept";
+export type ResumeProjectStatus = "Live demo" | "Prototype" | "Working prototype" | "In development" | "Concept";
 
 export interface ResumeRole {
   title: string;
@@ -155,6 +155,20 @@ export const RESUME = {
       caseId: "kkr-nitmc-dashboard",
     },
     {
+      title: "RailCMMS",
+      subtitle: "Rail maintenance management for MRT/LRT operators",
+      year: 2026,
+      status: "Working prototype",
+      stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Three.js", "Fastify", "Zod", "Kysely", "PostgreSQL", "NATS", "Keycloak", "Docker", "Playwright"],
+      bullets: [
+        "Took over a clickable prototype and first app screens started by a colleague and built them into a working prototype: 1,034 of 1,038 commits and 32 of 35 architecture decision records.",
+        "Encoded railway safety rules in the TypeScript domain layer: train release into service, permits that go live only once a second person proves each isolation, fault deferrals and engineering concessions.",
+        "Built Three.js 3D views of cars and depots, an offline PWA flow for technician checklists, photos and sign-off, and live updates over Server-Sent Events.",
+        "Added axe (WCAG 2.1 AA) and text-contrast checks on every page, in both themes, at phone and desktop widths.",
+      ],
+      caseId: "cmms-rail",
+    },
+    {
       title: "CMMS Plus & HxGN EAM Workspace",
       subtitle: "Maintenance operations",
       year: 2026,
@@ -193,23 +207,27 @@ export const RESUME = {
       caseId: "mrt-operations-monitor",
     },
     {
+      title: "RoadMaster CMMS Lite",
+      subtitle: "Highway maintenance management",
+      year: 2026,
+      status: "Working prototype",
+      stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "React Hook Form", "Zod", "Leaflet", "ECharts", "FastAPI", "SQLAlchemy", "PostgreSQL", "PostGIS", "Docker"],
+      bullets: [
+        "Redesigned the interface of a first full-stack build by a colleague on shadcn/ui, including operations, planning and executive dashboards with a route diagram of each highway by chainage.",
+        "Built a highway map with layer controls, asset clustering and faceted filters, and an asset register and inventory (stock levels, stores, suppliers, movements) on shared sortable tables, filters and exports.",
+        "Added FastAPI endpoints for map, network and inventory summaries, and realistic demo data for every module.",
+      ],
+      caseId: "road-cmms-lite",
+      portfolioPdf: false,
+    },
+    {
       title: "ANPR Vision",
       subtitle: "Plate-recognition interfaces",
       year: 2026,
       status: "Prototype",
       stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "MQTT", "Docker"],
       bullets: ["Designed ANPR/LPR interfaces for camera monitoring, evidence search, traffic flow and journey analytics."],
-    },
-    {
-      title: "RoadMaster Maintenance",
-      subtitle: "CMMS concepts",
-      year: 2026,
-      status: "Concept",
-      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "REST APIs"],
-      bullets: [
-        "Developed concepts for asset registers, work orders, inspections, preventive maintenance, inventory and reporting.",
-        "Designed role-based workflows for field inspectors, mechanics and operations teams, with standard patterns for statuses, priorities, filters and forms.",
-      ],
+      portfolioPdf: false,
     },
     {
       title: "ARM VINO ANPR Webview",

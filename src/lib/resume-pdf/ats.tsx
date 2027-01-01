@@ -16,19 +16,19 @@ const ACCENT = "#2c4a00";
 
 const s = StyleSheet.create({
   page: {
-    paddingVertical: 30,
-    paddingHorizontal: 38,
+    paddingVertical: 40,
+    paddingHorizontal: 45,
     fontFamily: "Outfit",
-    fontSize: 9.2,
-    lineHeight: 1.34,
+    fontSize: 10,
+    lineHeight: 1.4,
     color: INK_2,
   },
   name: { fontFamily: "Oxanium", fontWeight: 700, fontSize: 20, color: INK, lineHeight: 1.1 },
   title: { marginTop: 3, fontFamily: "Oxanium", fontWeight: 600, fontSize: 11, color: ACCENT },
-  contact: { marginTop: 6, fontSize: 9, color: INK_2 },
+  contact: { marginTop: 6, fontSize: 9.5, color: INK_2 },
   link: { color: INK_2, textDecoration: "none" },
 
-  section: { marginTop: 9 },
+  section: { marginTop: 13 },
   h2: {
     marginBottom: 5,
     paddingBottom: 2.5,
@@ -36,28 +36,28 @@ const s = StyleSheet.create({
     borderBottomColor: ACCENT,
     fontFamily: "Oxanium",
     fontWeight: 700,
-    fontSize: 10,
-    letterSpacing: 1.2,
+    fontSize: 11,
+    letterSpacing: 0.3,
     textTransform: "uppercase",
     color: ACCENT,
   },
 
-  skill: { marginTop: 1.5 },
+  skill: { marginTop: 3 },
   label: { fontWeight: 600, color: INK },
 
-  entry: { marginTop: 5 },
+  entry: { marginTop: 8 },
   entryHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end" },
-  entryTitle: { fontFamily: "Oxanium", fontWeight: 600, fontSize: 10, color: INK, flexShrink: 1, paddingRight: 8 },
-  entrySub: { fontFamily: "Outfit", fontWeight: 400, fontSize: 9, color: INK_3 },
-  date: { fontSize: 9, color: INK_3 },
-  org: { marginTop: 1, fontSize: 9, color: INK_3 },
+  entryTitle: { fontFamily: "Oxanium", fontWeight: 600, fontSize: 10.5, color: INK, flexShrink: 1, paddingRight: 8 },
+  entrySub: { fontFamily: "Outfit", fontWeight: 400, fontSize: 9.5, color: INK_3 },
+  date: { fontSize: 9.5, color: INK_3 },
+  org: { marginTop: 1, fontSize: 9.5, color: INK_3 },
 
   bullets: { marginTop: 2.5 },
-  bullet: { flexDirection: "row", marginTop: 1 },
+  bullet: { flexDirection: "row", marginTop: 2 },
   dot: { width: 10, color: INK },
   bulletText: { flex: 1 },
 
-  meta: { marginTop: 2, fontSize: 8.8, color: INK_3 },
+  meta: { marginTop: 2, fontSize: 9.5, color: INK_3 },
 });
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -176,7 +176,7 @@ export function AtsResume() {
 
         <Section title="Certifications">
           {RESUME.certifications.map((c) => (
-            <View key={c.title} style={[s.entryHead, { marginTop: 4 }]} wrap={false}>
+            <View key={c.title} style={[s.entryHead, { marginTop: 5 }]} wrap={false}>
               <Text style={s.entryTitle}>
                 {c.title}
                 <Text style={s.entrySub}> — {c.issuer}</Text>

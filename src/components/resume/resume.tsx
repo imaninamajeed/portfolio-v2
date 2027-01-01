@@ -16,6 +16,7 @@ import styles from "./resume.module.css";
 const STATUS_TONE: Record<ResumeProjectStatus, string> = {
   "Live demo": "var(--volt)",
   Prototype: "var(--ice)",
+  "Working prototype": "var(--ice)",
   "In development": "var(--violet)",
   Concept: "var(--mute)",
 };

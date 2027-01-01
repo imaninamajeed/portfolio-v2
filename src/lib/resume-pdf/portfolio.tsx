@@ -29,7 +29,7 @@ const PALETTES = {
     accentSoft: "rgba(200,255,61,0.10)",
     data: "#7CE7FF", // ice
     photoLine: "transparent", // the white photo already stands out on dark
-    status: { "Live demo": "#C8FF3D", Prototype: "#7CE7FF", "In development": "#B6A4FF", Concept: "#8C94A3" },
+    status: { "Live demo": "#C8FF3D", Prototype: "#7CE7FF", "Working prototype": "#7CE7FF", "In development": "#B6A4FF", Concept: "#8C94A3" },
   },
   light: {
     bg: "#F3F4EF",
@@ -43,7 +43,7 @@ const PALETTES = {
     accentSoft: "rgba(76,122,0,0.10)",
     data: "#0A6E8F", // ice-fg
     photoLine: "#CDD0C8", // keeps the white photo from melting into the page
-    status: { "Live demo": "#4C7A00", Prototype: "#0A6E8F", "In development": "#6D55E0", Concept: "#646A75" },
+    status: { "Live demo": "#4C7A00", Prototype: "#0A6E8F", "Working prototype": "#0A6E8F", "In development": "#6D55E0", Concept: "#646A75" },
   },
 } satisfies Record<PortfolioMode, { status: Record<ResumeProjectStatus, string> } & Record<string, string | object>>;
 
@@ -58,6 +58,7 @@ const PHOTO_H = 90;
 const STATUS_ICON: Record<ResumeProjectStatus, PdfIconName> = {
   "Live demo": "circle-play",
   Prototype: "flask-conical",
+  "Working prototype": "flask-conical",
   "In development": "hammer",
   Concept: "lightbulb",
 };
