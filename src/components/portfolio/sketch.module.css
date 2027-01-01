@@ -117,7 +117,7 @@
   }
 }
 
-/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite). Unlike the other sketches (always a dark
+/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds, CMMS Plus). Unlike the other sketches (always a dark
    screen) they follow the theme: night scene in dark, day scene in light. */
 .scene {
   --a-bg: var(--screen);
@@ -420,6 +420,7 @@
 .navIconOn,
 .heavyIcon,
 .moderateIcon,
+.smoothIcon,
 .busIcon,
 .stepIcon {
   font-size: 7px;
@@ -603,4 +604,13 @@
 }
 .moderateIcon {
   color: var(--a-moderate);
+}
+
+/* ---------- CMMS Plus: sites on the network line, coloured by their worst detection */
+.site {
+  fill: var(--a-chip);
+  stroke-width: 1.4;
+}
+.smoothIcon {
+  color: var(--a-smooth);
 }

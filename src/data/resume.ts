@@ -120,7 +120,7 @@ export const RESUME = {
       bullets: [
         "Build and maintain responsive web dashboards and operational interfaces for transportation, traffic-intelligence, road-inspection and maintenance products using React, Next.js, TypeScript and Tailwind CSS.",
         "Rebuilt the KKR NITMC traffic and transit dashboard from a static Vite prototype into a Next.js App Router application: 15 modules sharing one layout shell and a typed data layer, deployed on Vercel.",
-        "Designed the frontend integration for a read-only HxGN EAM workspace, using a same-origin API proxy to keep backend hosts and credentials server-side, with clearly labelled mock and live data modes.",
+        "Designed the frontend integration for CMMS Plus’s read-only HxGN EAM workspace, using a same-origin API proxy to keep backend hosts and credentials server-side, with clearly labelled mock and live data modes.",
         "Built agency-scoped roles, alert triage and work-order history into the RoadPerfect FastAPI and PostgreSQL backend, with migrations and tests.",
         "Standardised reusable UI patterns for tables, filters, exports, statuses and priorities across maintenance (CMMS) and highway-operations interfaces.",
         "Translate stakeholder requirements into user flows, information architecture, wireframes and interactive prototypes for client demonstrations.",
@@ -170,8 +170,8 @@ export const RESUME = {
       caseId: "cmms-rail",
     },
     {
-      title: "CMMS Plus & HxGN EAM Workspace",
-      subtitle: "Maintenance operations",
+      title: "CMMS Plus",
+      subtitle: "Maintenance operations, with a read-only HxGN EAM workspace",
       year: 2026,
       status: "Prototype",
       stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "FastAPI", "Docker"],

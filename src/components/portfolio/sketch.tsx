@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import {
+  Activity,
   BookOpen,
   Box,
   Boxes,
@@ -10,8 +11,8 @@ import {
   Camera,
   ChartColumn,
   Check,
-  ChevronUp,
   ChevronsUp,
+  ChevronUp,
   ClipboardCheck,
   ClipboardList,
   Cloud,
@@ -20,6 +21,7 @@ import {
   Cpu,
   DatabaseZap,
   Equal,
+  FileChartColumn,
   FileSignature,
   FileText,
   Gauge,
@@ -29,18 +31,24 @@ import {
   LayoutDashboard,
   LayoutGrid,
   Leaf,
+  LibraryBig,
   List,
+  ListChecks,
   ListTree,
   Map as MapIcon,
   Megaphone,
+  MessagesSquare,
+  Minus,
   MonitorPlay,
   Navigation,
   Palette,
   PlugZap,
+  Radar,
   RadioTower,
   Route,
   Search,
   Settings,
+  Settings2,
   Shapes,
   ShieldAlert,
   ShieldCheck,
@@ -49,6 +57,7 @@ import {
   Sparkles,
   TrainFront,
   TrendingDown,
+  TrendingUp,
   TriangleAlert,
   Truck,
   UserCog,
@@ -533,7 +542,7 @@ function navRows(nav: NavGroups, rowHeight: number) {
   return rows;
 }
 
-/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds). */
+/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds, CMMS Plus). */
 function Sidebar({ rows, active, height = 244 }: { rows: ReturnType<typeof navRows>; active: string; height?: number }) {
   return (
     <>
@@ -2041,8 +2050,220 @@ function RecoAdsSketch() {
   );
 }
 
+const PLUS_ROWS = navRows(
+  [
+    ["Overview", [[LayoutDashboard, "Executive Overview"]]],
+    [
+      "Intelligence",
+      [
+        [Boxes, "Asset Intelligence"],
+        [Radar, "Monitoring"],
+        [TrendingUp, "Predictive"],
+        [CalendarClock, "PM Intelligence"],
+      ],
+    ],
+    [
+      "Decision Support",
+      [
+        [MessagesSquare, "AI Advisor"],
+        [LibraryBig, "Knowledge Base"],
+        [ListChecks, "Action Centre"],
+      ],
+    ],
+    ["Analytics", [[FileChartColumn, "Reports"]]],
+    ["Administration", [[Settings2, "Integration & Config"]]],
+  ],
+  14.6,
+);
+const PLUS_KPIS: Kpi4 = [
+  { label: "SLA compliance", value: "82%", note: "Target 90%", tone: s.moderate },
+  { label: "Downtime", value: "2,238 h", note: "Up 3.6 times", tone: s.heavy },
+  { label: "Maintenance cost", value: "RM 652K", note: "Up 56%", tone: s.moderate },
+  { label: "Asset health", value: "88/100", note: "Good", tone: s.smooth },
+];
+/** Stations along the line. A bigger node means more downtime; `down` marks a critical detection. */
+const PLUS_STATIONS: { name: string; r: number; down?: string }[] = [
+  { name: "Tech Park", r: 4 },
+  { name: "University", r: 4.6 },
+  { name: "Garden City", r: 3.8 },
+  { name: "Hospital", r: 8.4, down: "439 h down" },
+  { name: "Central Station", r: 4.2 },
+  { name: "Riverside", r: 6, down: "171 h down" },
+  { name: "Market Square", r: 5.6 },
+  { name: "Stadium", r: 4.6 },
+  { name: "Harbour Gate", r: 9.4, down: "573 h down" },
+  { name: "Airport Link", r: 4.6 },
+  { name: "Industrial Park", r: 5.4 },
+];
+const stationX = (i: number) => 128 + i * 24.4;
+/** Regions, centred over the stations they hold. */
+const PLUS_REGIONS: [string, number][] = [
+  ["North", stationX(1.5)],
+  ["Central", stationX(5.5)],
+  ["South", stationX(9)],
+];
+const PLUS_FACILITIES: { name: string; x: number; clear?: boolean }[] = [
+  { name: "Northfield Depot", x: 124 },
+  { name: "Control Centre", x: 196, clear: true },
+  { name: "Data Centre", x: 262, clear: true },
+  { name: "Southgate Depot", x: 321 },
+];
+/** Days of downtime per month, January to December. */
+const PLUS_DOWNTIME = [14.1, 9.2, 10.5, 17.5, 12, 14.9, 14.1, 5.5, 11.3, 17.7, 14.5, 61.4];
+const PLUS_DECISIONS: { title: string; why: string; cost: string }[] = [
+  { title: "Restore RVS-TC-02", why: "Down 92 h in 30 days", cost: "RM 2,560" },
+  { title: "Restore HBG-SWA-01", why: "6 devices failed within 26 h", cost: "RM 1,840" },
+  { title: "Restore HSP-LFT-02", why: "Down 220 h in 30 days", cost: "RM 1,050" },
+];
+
+/**
+ * CMMS Plus Intelligence's Executive Overview: the metro line with the sites in trouble, the month
+ * downtime jumped, and the approvals waiting on the manager. Labels and figures come from the app
+ * and its synthetic data (last 90 days to 31 December 2026). Follows the theme like the sketches above.
+ */
+function CmmsPlusSketch() {
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar */}
+      <rect className={s.volt} x="14" y="14" width="18" height="18" rx="5" />
+      <Activity className={s.stepIcon} x={18} y={18} width={10} height={10} />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        CMMS Plus Intelligence
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        Metro Line 3, demo data
+      </text>
+      <rect className={s.field} x="206" y="15" width="112" height="16" rx="8" />
+      <Search className={s.navIcon} x={212} y={19.5} width={7} height={7} />
+      <text className={s.label} x="223" y="25.2" fontSize="6">
+        Assets, detections, actions
+      </text>
+      <rect className={s.volt} x="324" y="15" width="64" height="16" rx="8" />
+      <text className={s.ink} x="356" y="25.3" fontSize="6.4" textAnchor="middle">
+        Last 90 days
+      </text>
+
+      <Sidebar rows={PLUS_ROWS} active="Executive Overview" />
+      <Figures items={PLUS_KPIS} />
+
+      {/* Network status: stations on the line, depots and control sites below it */}
+      <rect className={s.aPanel} x="112" y="92" width="276" height="92" rx="8" />
+      <text className={s.strong} x="120" y="105" fontSize="6.6" fontWeight="600">
+        Network status
+      </text>
+      <text className={s.heavyText} x="380" y="105" fontSize="6" fontWeight="600" textAnchor="end">
+        3 sites need attention
+      </text>
+      {PLUS_REGIONS.map(([name, x]) => (
+        <text key={name} className={s.dim} x={x} y="117" fontSize="5.4" textAnchor="middle">
+          {name}
+        </text>
+      ))}
+      <path className={s.aLine} strokeWidth="2.4" strokeLinecap="round" d={`M${stationX(0)} 134H${stationX(10)}`} />
+      <path className={clsx(s.accentS, s.flow)} strokeWidth="1.2" strokeLinecap="round" d={`M${stationX(0)} 134H${stationX(10)}`} />
+      {PLUS_STATIONS.map(({ name, r, down }, i) => {
+        const x = stationX(i);
+        return (
+          <g key={name}>
+            {down && <circle className={clsx(s.heavyS, s.glow)} fill="none" strokeWidth="1" cx={x} cy="134" r={r + 2.4} />}
+            <g className={s.pop} style={delay(0.1 + i * 0.06)}>
+              <circle className={clsx(s.site, down ? s.heavyS : s.moderateS)} cx={x} cy="134" r={r} />
+              {down ? (
+                <TriangleAlert className={s.heavyIcon} x={x - r * 0.55} y={134 - r * 0.6} width={r * 1.1} height={r * 1.1} />
+              ) : (
+                <Minus className={s.moderateIcon} x={x - 2.5} y={131.5} width={5} height={5} strokeWidth={4} />
+              )}
+            </g>
+            {down && (
+              <>
+                <text className={s.strong} x={x} y="153" fontSize="5.8" fontWeight="600" textAnchor="middle">
+                  {name}
+                </text>
+                <text className={s.label} x={x} y="160.4" fontSize="5.4" textAnchor="middle">
+                  {down}
+                </text>
+              </>
+            )}
+          </g>
+        );
+      })}
+      {PLUS_FACILITIES.map(({ name, x, clear }) => {
+        const FacilityIcon = clear ? Check : Minus;
+        return (
+          <g key={name}>
+            <circle className={clsx(s.site, clear ? s.smoothS : s.moderateS)} cx={x} cy="174" r="3.8" />
+            <FacilityIcon className={clear ? s.smoothIcon : s.moderateIcon} x={x - 2.3} y={171.7} width={4.6} height={4.6} strokeWidth={4} />
+            <text className={s.label} x={x + 7} y="176" fontSize="5.6">
+              {name}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Downtime by month, with the 90-day window picked out */}
+      <rect className={s.aPanel} x="112" y="190" width="108" height="96" rx="8" />
+      <text className={s.strong} x="120" y="203" fontSize="6.6" fontWeight="600">
+        Downtime by month
+      </text>
+      {PLUS_DOWNTIME.map((days, i) => {
+        const h = days * 0.82;
+        const inWindow = i > 8;
+        return <rect key={i} className={clsx(inWindow ? s.data : s.barOff, s.bar)} style={delay(0.1 + i * 0.05)} x={120 + i * 7.8} y={272 - h} width="6" height={h} rx="1.4" />;
+      })}
+      <text className={s.strong} x="202" y="226" fontSize="6" fontWeight="600" textAnchor="end">
+        61 days
+      </text>
+      <text className={s.label} x="202" y="233.6" fontSize="5.4" textAnchor="end">
+        in December
+      </text>
+      <text className={s.dim} x="120" y="280.4" fontSize="5.4">
+        Jan
+      </text>
+      <text className={s.dim} x="212" y="280.4" fontSize="5.4" textAnchor="end">
+        Dec
+      </text>
+
+      {/* Approvals waiting on the manager */}
+      <rect className={s.aPanel} x="226" y="190" width="162" height="96" rx="8" />
+      <text className={s.strong} x="234" y="203" fontSize="6.6" fontWeight="600">
+        Decisions waiting on you
+      </text>
+      {PLUS_DECISIONS.map(({ title, why, cost }, i) => {
+        const y = 215 + i * 18;
+        return (
+          <g key={title}>
+            {i > 0 && <path className={s.aLine} strokeWidth=".6" d={`M234 ${y - 8}H380`} />}
+            <TriangleAlert className={s.heavyIcon} x={234} y={y - 4} width={8} height={8} />
+            <text className={s.strong} x="247" y={y} fontSize="6" fontWeight="600">
+              {title}
+            </text>
+            <text className={s.label} x="247" y={y + 7} fontSize="5.4">
+              {why}
+            </text>
+            <text className={s.strong} x="380" y={y + 2.6} fontSize="6" fontWeight="600" textAnchor="end">
+              {cost}
+            </text>
+          </g>
+        );
+      })}
+      <text className={s.label} x="234" y="276" fontSize="5.6">
+        14 approvals worth RM 135,830
+      </text>
+      <rect className={s.volt} x="336" y="267.4" width="44" height="12.6" rx="4" />
+      <text className={s.ink} x="358" y="275.8" fontSize="6" textAnchor="middle">
+        Review all
+      </text>
+    </svg>
+  );
+}
+
 /** Sketches that follow the site theme; the rest always draw a dark screen. */
-export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite", "recoads"]);
+export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite", "recoads", "cmms-plus"]);
 
 const SKETCHES: Record<SketchKind, () => ReactNode> = {
   table: TableSketch,
@@ -2056,6 +2277,7 @@ const SKETCHES: Record<SketchKind, () => ReactNode> = {
   "cmms-rail": RailCmmsSketch,
   "road-cmms-lite": CmmsLiteSketch,
   recoads: RecoAdsSketch,
+  "cmms-plus": CmmsPlusSketch,
 };
 
 /** Animated stand-in for a project screenshot. */
