@@ -88,7 +88,7 @@ Use `--volt` and `--ice` as **backgrounds and fills**. For **text and icons**, u
 | `--shadow-dialog` | `0 40px 140px -20px rgba(0,0,0,.9)` | `0 40px 120px -30px rgba(20,24,30,.4)` |
 | Background grid dots (`--field-dot`, `--field-dot-a`) | white at .07 | ink at .09 |
 
-**Screens always stay dark.** Project visuals and interface sketches use dark "device screen" colours in both themes, so they read as screens on a desk. They are tokens: `--screen` (`#0C0F15`) and `--screen-ink` (`#090B10`). The exceptions are the labelled scenes for ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailCMMS, CMMS Lite and RecoAds (`THEMED_SKETCHES` in `sketch.tsx`), which follow the theme through the `--a-*` variables in `sketch.module.css`.
+**Screens always stay dark.** Project visuals and interface sketches use dark "device screen" colours in both themes, so they read as screens on a desk. They are tokens: `--screen` (`#0C0F15`) and `--screen-ink` (`#090B10`). The exceptions are the labelled scenes for ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailMaster, RailCMMS, CMMS Lite and RecoAds (`THEMED_SKETCHES` in `sketch.tsx`), which follow the theme through the `--a-*` variables in `sketch.module.css`.
 
 **The portrait follows the theme.** In dark it is a night scene (moon, lit windows, screen glow). In light it is a day scene: blue sky with sun and clouds, a sunbeam across the room, warm walls, a light desk, no window lights and a softer screen glow. The scene colours are `--pt-*` variables in `hero-portrait.module.css`, overridden under `:root[data-theme="light"]`, and cross-fade in 0.5s. Only the scene changes; the subject and the volt laptop mark stay the same.
 
