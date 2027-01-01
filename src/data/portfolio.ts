@@ -34,7 +34,7 @@ export type IconName =
 export type ProjectStatus = "Prototype" | "Working prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
-export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite" | "recoads";
+export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite" | "recoads" | "cmms-plus";
 
 export type CaseId =
   | "kkr-nitmc-dashboard"
@@ -339,24 +339,29 @@ export const CASES: CaseStudy[] = [
     domain: "Maintenance operations",
     year: 2026,
     status: "Prototype",
-    line: "Clear maintenance operations, with live enterprise data kept safely read-only.",
+    line: "Live enterprise maintenance records, kept safely read-only, and an intelligence layer that shows what needs attention next.",
     role: "Frontend engineering, UX architecture, integration design",
-    sketch: "table",
+    sketch: "cmms-plus",
+    links: [
+      { label: "Live demo", href: "https://cmms-plus-intelligence.vercel.app/", icon: "external-link", primary: true },
+    ],
     metrics: [
       { v: "5", l: "role-based views" },
-      { v: "2", l: "workspaces: mock & live" },
+      { v: "2", l: "prototypes: HxGN EAM & intelligence" },
       { v: "0", l: "write actions to source" },
     ],
     problem:
-      "Maintenance data was buried in dense enterprise screens, and live records had to stay safe from accidental changes.",
+      "Maintenance data was buried in dense enterprise screens, live records had to stay safe from accidental changes, and nothing showed which assets or sites to deal with first.",
     did: [
-      "Views built around five roles, from technician to control room",
-      "One set of tables, filters and exports, reused everywhere",
-      "Backend proxy keeps hosts and credentials out of the browser",
-      "Mock/live HxGN EAM switch, with the data source always labelled",
+      "HxGN EAM workspace: live assets, work orders and maintenance schedules, with views for five roles",
+      "Backend proxy that keeps hosts and credentials out of the browser, and a mock/live switch that always labels the source",
+      "Intelligence layer: health scores, failure risk and anomaly detection, demonstrated on a synthetic metro line of 15 sites and 600 assets",
+      "Executive overview with a network line, the trends behind it and the approvals waiting on a manager",
+      "Recommendations to assign, approve or reject, each with its evidence and an audit trail",
+      "Every intelligence figure labelled as actual, rule-based, estimated or simulated",
     ],
-    result: "One interface for demo data and read-only HxGN EAM records, with live assets, work orders and maintenance schedules.",
-    stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "FastAPI", "Docker", "HxGN EAM"],
+    result: "Two working prototypes: a read-only view of HxGN EAM records, and a decision-support layer you can try in the live demo, which runs on synthetic data.",
+    stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "Recharts", "Zod", "FastAPI", "Docker", "HxGN EAM"],
   },
   {
     id: "road-cmms-lite",
