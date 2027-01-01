@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { ArrowUpRight } from "lucide-react";
 
-import { CASES, caseHref, pad } from "@/data/portfolio";
+import { FEATURED, caseHref, pad } from "@/data/portfolio";
 import { cssVars } from "@/lib/dom";
 
 import { Icon } from "./icon";
@@ -26,12 +26,12 @@ export function Work() {
         }
       >
         <p className="sec-note">
-          Scroll through {CASES.length} case studies. Open any one for the problem, my decisions, and the result.
+          Scroll through {FEATURED.length} case studies. Open any one for the problem, my decisions, and the result.
         </p>
       </SectionHead>
 
       <div className={styles.stack} data-stack="off">
-        {CASES.map((study, i) => (
+        {FEATURED.map((study, i) => (
           <article
             key={study.id}
             className={styles.card}
@@ -42,7 +42,7 @@ export function Work() {
             <div className={styles.info}>
               <div className={styles.top}>
                 <span className={styles.num}>
-                  <b>{pad(i + 1)}</b> / {pad(CASES.length)}
+                  <b>{pad(i + 1)}</b> / {pad(FEATURED.length)}
                 </span>
                 <Status status={study.status} />
               </div>
