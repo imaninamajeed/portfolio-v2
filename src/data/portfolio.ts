@@ -245,6 +245,9 @@ export const CASES: CaseStudy[] = [
     line: "Maintenance for MRT and LRT operators, with the railway’s safety rules built in.",
     role: "Full-stack engineering, UX design, architecture decisions",
     sketch: "cmms-rail",
+    links: [
+      { label: "Live demo", href: "https://demo.recogine.com:9443/cmms-rail/", icon: "external-link", primary: true },
+    ],
     metrics: [
       { v: "12", l: "screens, from line map to yard board" },
       { v: "32", l: "of 35 architecture decisions" },
@@ -329,6 +332,9 @@ export const CASES: CaseStudy[] = [
     line: "A light CMMS for highway operators: road and ITS assets, work, stock and contractors in one place.",
     role: "UI/UX redesign, frontend engineering, API endpoints and demo data",
     sketch: "road-cmms-lite",
+    links: [
+      { label: "Live demo", href: "https://demo.recogine.com:9443/road-cmms-lite/sign-in", icon: "external-link", primary: true },
+    ],
     metrics: [
       { v: "13", l: "modules, from map to contracts" },
       { v: "8", l: "user roles, executive to contractor" },
