@@ -28,7 +28,7 @@ const s = StyleSheet.create({
   contact: { marginTop: 6, fontSize: 9.5, color: INK_2 },
   link: { color: INK_2, textDecoration: "none" },
 
-  section: { marginTop: 13 },
+  section: { marginTop: 20 },
   h2: {
     marginBottom: 5,
     paddingBottom: 2.5,
