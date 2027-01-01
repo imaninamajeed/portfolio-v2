@@ -101,6 +101,8 @@ export interface ArchiveEntry {
   status: ProjectStatus;
   /** When set, the row opens that case study. */
   caseId?: CaseId;
+  /** Live demo for a project without a case study; opens in a new tab. Ignored when `caseId` is set. */
+  demo?: string;
 }
 
 export interface TimelineEntry {
@@ -508,7 +510,7 @@ export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "MRT Operations Monitor", desc: "Rail crowding, fleet & forecasts", domain: "Transport", stack: "Next.js, TS, Chart.js", status: "Prototype", caseId: "mrt-operations-monitor" },
   { year: 2026, title: "Image Analysis Builder", desc: "Guided setup for image-analysis jobs", domain: "Computer vision", stack: "React, TS, AI", status: "Prototype" },
   { year: 2026, title: "Visual Analytics Interfaces", desc: "Camera output turned into evidence", domain: "Computer vision", stack: "React, TS, CV", status: "Prototype" },
-  { year: 2026, title: "ANPR Vision", desc: "Plate-recognition monitoring and search", domain: "Computer vision", stack: "Next.js, TS, MQTT", status: "Prototype" },
+  { year: 2026, title: "ANPR Vision", desc: "Plate-recognition monitoring and search", domain: "Computer vision", stack: "Next.js, TS, MQTT", status: "Prototype", demo: "https://demo.recogine.com:9443/anpr/login" },
   { year: 2026, title: "Developer Source Viewer", desc: "Inspect API responses in-product", domain: "Dev tools", stack: "Next.js, TS, JSON", status: "Concept" },
   { year: 2026, title: "Recogine Company Site", desc: "Products and capabilities, clearly told", domain: "Web", stack: "HTML, CSS, JS", status: "In progress" },
   { year: 2024, title: "Isobar", desc: "Weather, alerts and forecast confidence", domain: "Web", stack: "Next.js, TS, MapLibre", status: "Completed", caseId: "isobar" },

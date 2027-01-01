@@ -230,6 +230,7 @@ export const RESUME = {
       status: "Prototype",
       stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "MQTT", "Docker"],
       bullets: ["Designed ANPR/LPR interfaces for camera monitoring, evidence search, traffic flow and journey analytics."],
+      link: { label: "demo.recogine.com", href: "https://demo.recogine.com:9443/anpr/login" },
       portfolioPdf: false,
       atsPdf: false,
     },

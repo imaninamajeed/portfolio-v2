@@ -27,10 +27,10 @@ function Row({ entry, index, enter }: { entry: ArchiveEntry; index: number; ente
         <Status status={entry.status} />
       </span>
       <span className={styles.go}>
-        {entry.caseId && (
+        {(entry.caseId || entry.demo) && (
           <>
             <ArrowUpRight />
-            <span className="sr-only">Open case study</span>
+            <span className="sr-only">{entry.caseId ? "Open case study" : "Open live demo in a new tab"}</span>
           </>
         )}
       </span>
@@ -45,6 +45,10 @@ function Row({ entry, index, enter }: { entry: ArchiveEntry; index: number; ente
     >
       {entry.caseId ? (
         <a className={styles.rowInner} href={caseHref(entry.caseId)}>
+          {inner}
+        </a>
+      ) : entry.demo ? (
+        <a className={styles.rowInner} href={entry.demo} target="_blank" rel="noopener noreferrer">
           {inner}
         </a>
       ) : (
