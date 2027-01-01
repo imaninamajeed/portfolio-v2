@@ -195,8 +195,8 @@ function createStyles(c: Palette) {
     },
 
     /* Project cards */
-    row: { flexDirection: "row", marginBottom: 11 },
-    card: { flex: 1, padding: 12, borderRadius: 9, backgroundColor: c.panel, borderWidth: 0.75, borderColor: c.line },
+    row: { flexDirection: "row", marginBottom: 8 },
+    card: { flex: 1, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 9, backgroundColor: c.panel, borderWidth: 0.75, borderColor: c.line },
     cardGap: { width: 11 },
     cardTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
     cardTitle: { flex: 1, paddingRight: 6, fontFamily: "Oxanium", fontWeight: 600, fontSize: 9.8, color: c.text },
@@ -209,7 +209,7 @@ function createStyles(c: Palette) {
     cardLinkText: { marginLeft: 4, fontSize: 7.6, color: c.data, textDecoration: "none" },
 
     /* Education / certifications / languages */
-    strip: { flexDirection: "row", marginTop: 8, paddingTop: 16, borderTopWidth: 0.75, borderTopColor: c.line2 },
+    strip: { flexDirection: "row", marginTop: 4, paddingTop: 13, borderTopWidth: 0.75, borderTopColor: c.line2 },
     stripCol: { paddingRight: 18 },
     entry: { marginBottom: 8 },
     entryTitle: { fontFamily: "Oxanium", fontWeight: 600, fontSize: 8.6, lineHeight: 1.3, color: c.text },
