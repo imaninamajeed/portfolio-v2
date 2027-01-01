@@ -157,7 +157,7 @@ export const RESUME = {
       caseId: "kkr-nitmc-dashboard",
     },
     {
-      title: "RailCMMS",
+      title: "RailMaster CMMSRail",
       subtitle: "Rail maintenance management for MRT/LRT operators",
       year: 2026,
       status: "Working prototype",

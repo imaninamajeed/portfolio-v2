@@ -34,12 +34,11 @@ export type IconName =
 export type ProjectStatus = "Prototype" | "Working prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
-export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "railmaster" | "cmms-rail" | "road-cmms-lite" | "recoads";
+export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite" | "recoads";
 
 export type CaseId =
   | "kkr-nitmc-dashboard"
   | "cmms-plus"
-  | "railmaster"
   | "cmms-rail"
   | "road-cmms-lite"
   | "recoads"
@@ -242,37 +241,9 @@ export const CASES: CaseStudy[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zod", "MapLibre", "deck.gl", "Recharts", "FastAPI", "PostgreSQL", "Docker", "Traefik"],
   },
   {
-    id: "railmaster",
-    title: "RailMaster",
-    short: "RailMaster",
-    icon: "train-front",
-    domain: "Passenger information",
-    year: 2026,
-    status: "Prototype",
-    line: "How full the next train is, shown to passengers on the platform and to staff in the control room.",
-    role: "Frontend engineering, UI/UX design",
-    sketch: "railmaster",
-    metrics: [
-      { v: "3", l: "prototypes: displays, load monitor, CCTV analysis" },
-      { v: "4", l: "coaches rated on each train" },
-      { v: "29", l: "Kajang Line stations in the load monitor" },
-    ],
-    problem: "Station screens say when the next train arrives, not how full it is or where to stand.",
-    did: [
-      "Three prototypes for RailMaster, Recogine’s railway suite, set on the MRT Kajang Line",
-      "Concourse displays with the next train, its crowd level and a short travel guide",
-      "Platform displays that rate all four coaches, then give one instruction, such as “Head to Coach 1”",
-      "Every display has its own URL, so a station screen can be pinned to one view",
-      "A load monitor that goes from a train to its cars, then to each car’s cameras",
-      "Screens for AI analysis of CCTV frames: daily to quarterly summaries, anomalies and predictions",
-    ],
-    result: "Prototypes on mock data that show crowding in plain words to passengers, and in detail to operators.",
-    stack: ["React", "TypeScript", "Vite", "PWA", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Recharts", "FastAPI", "Docker"],
-  },
-  {
     id: "cmms-rail",
-    title: "RailCMMS",
-    short: "RailCMMS",
+    title: "RailMaster CMMSRail",
+    short: "RailMaster CMMSRail",
     icon: "train-track",
     domain: "Rail maintenance",
     year: 2026,
@@ -566,8 +537,7 @@ export const CASES: CaseStudy[] = [
 
 export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, FastAPI, MapLibre", status: "In progress", caseId: "roadperfect" },
-  { year: 2026, title: "RailMaster", desc: "Train crowding for passengers and operators", domain: "Transport", stack: "React, TS, FastAPI", status: "Prototype", caseId: "railmaster" },
-  { year: 2026, title: "RailCMMS", desc: "Rail maintenance with safety rules built in", domain: "Operations", stack: "React, Fastify, PostgreSQL", status: "Working prototype", caseId: "cmms-rail" },
+  { year: 2026, title: "RailMaster CMMSRail", desc: "Rail maintenance with safety rules built in", domain: "Operations", stack: "React, Fastify, PostgreSQL", status: "Working prototype", caseId: "cmms-rail" },
   { year: 2026, title: "RecoAds", desc: "Digital billboards, booked and settled", domain: "Marketplace", stack: "Next.js, FastAPI, Leaflet", status: "Working prototype", caseId: "recoads" },
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
