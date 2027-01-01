@@ -5,7 +5,7 @@ import { Experience } from "@/components/portfolio/experience";
 import { Roles } from "@/components/portfolio/roles";
 import { Stats } from "@/components/portfolio/stats";
 import { Work } from "@/components/portfolio/work";
-import { CASES, SITE, SKILLS, TIMELINE, caseHref } from "@/data/portfolio";
+import { FEATURED, SITE, SKILLS, TIMELINE, caseHref } from "@/data/portfolio";
 
 const personId = `${SITE.url}/#person`;
 
@@ -50,7 +50,7 @@ const jsonLd = {
     {
       "@type": "ItemList",
       name: "Selected projects",
-      itemListElement: CASES.map((c, i) => ({
+      itemListElement: FEATURED.map((c, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {

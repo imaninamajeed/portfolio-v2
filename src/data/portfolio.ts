@@ -81,6 +81,8 @@ export interface CaseStudy {
   domain: string;
   year: number;
   status: ProjectStatus;
+  /** No card in "Selected projects"; the case still opens from the archive and its link. */
+  archiveOnly?: boolean;
   line: string;
   role: string;
   /** Optional screenshot in `public/`. Without it the animated `sketch` is shown. */
@@ -444,6 +446,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: "isobar",
+    archiveOnly: true,
     title: "Isobar",
     short: "Isobar",
     icon: "cloud-sun",
@@ -687,6 +690,9 @@ export const STATS: Stat[] = [
 ];
 
 /* ---------- Helpers ---------- */
+
+/** Cases with a card in "Selected projects". */
+export const FEATURED = CASES.filter((c) => !c.archiveOnly);
 
 export const CASE_BY_ID = Object.fromEntries(CASES.map((c) => [c.id, c])) as Record<CaseId, CaseStudy>;
 
