@@ -35,6 +35,8 @@ export interface ResumeProject {
   caseId?: CaseId;
   /** False leaves it out of the portfolio-style PDFs, whose 3×2 grid holds six projects. */
   portfolioPdf?: false;
+  /** False leaves it out of the ATS PDF, to keep that to two pages. */
+  atsPdf?: false;
 }
 
 export const RESUME = {
@@ -204,6 +206,7 @@ export const RESUME = {
         "Generated report data, headlines and recommendations from a single scenario source, with checks so headlines stay consistent with charts.",
       ],
       caseId: "mrt-operations-monitor",
+      atsPdf: false,
     },
     {
       title: "RoadMaster CMMS Lite",
@@ -218,6 +221,7 @@ export const RESUME = {
       ],
       caseId: "road-cmms-lite",
       portfolioPdf: false,
+      atsPdf: false,
     },
     {
       title: "ANPR Vision",
@@ -227,6 +231,7 @@ export const RESUME = {
       stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "MQTT", "Docker"],
       bullets: ["Designed ANPR/LPR interfaces for camera monitoring, evidence search, traffic flow and journey analytics."],
       portfolioPdf: false,
+      atsPdf: false,
     },
     {
       title: "ARM VINO ANPR Webview",
@@ -240,6 +245,7 @@ export const RESUME = {
       ],
       link: { label: "arm-vino.vercel.app", href: "https://arm-vino.vercel.app" },
       caseId: "arm-vino-anpr-webview",
+      atsPdf: false,
     },
   ] satisfies ResumeProject[],
 

@@ -1,6 +1,6 @@
 import { Document, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 
-import { RESUME } from "@/data/resume";
+import { RESUME, type ResumeProject } from "@/data/resume";
 
 import { registerFonts } from "./fonts";
 
@@ -14,18 +14,20 @@ const INK_2 = "#2b2f36";
 const INK_3 = "#5b616b";
 const ACCENT = "#2c4a00";
 
+const PROJECTS = RESUME.projects.filter((p: ResumeProject) => p.atsPdf !== false);
+
 const s = StyleSheet.create({
   page: {
-    paddingVertical: 40,
-    paddingHorizontal: 45,
+    paddingVertical: 32,
+    paddingHorizontal: 42,
     fontFamily: "Outfit",
-    fontSize: 10,
-    lineHeight: 1.4,
+    fontSize: 9.5,
+    lineHeight: 1.36,
     color: INK_2,
   },
   name: { fontFamily: "Oxanium", fontWeight: 700, fontSize: 20, color: INK, lineHeight: 1.1 },
   title: { marginTop: 3, fontFamily: "Oxanium", fontWeight: 600, fontSize: 11, color: ACCENT },
-  contact: { marginTop: 6, fontSize: 9.5, color: INK_2 },
+  contact: { marginTop: 6, fontSize: 9.2, color: INK_2 },
   link: { color: INK_2, textDecoration: "none" },
 
   section: { marginTop: 20 },
@@ -48,16 +50,16 @@ const s = StyleSheet.create({
   entry: { marginTop: 8 },
   entryHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end" },
   entryTitle: { fontFamily: "Oxanium", fontWeight: 600, fontSize: 10.5, color: INK, flexShrink: 1, paddingRight: 8 },
-  entrySub: { fontFamily: "Outfit", fontWeight: 400, fontSize: 9.5, color: INK_3 },
-  date: { fontSize: 9.5, color: INK_3 },
-  org: { marginTop: 1, fontSize: 9.5, color: INK_3 },
+  entrySub: { fontFamily: "Outfit", fontWeight: 400, fontSize: 9.2, color: INK_3 },
+  date: { fontSize: 9.2, color: INK_3 },
+  org: { marginTop: 1, fontSize: 9.2, color: INK_3 },
 
   bullets: { marginTop: 2.5 },
   bullet: { flexDirection: "row", marginTop: 2 },
   dot: { width: 10, color: INK },
   bulletText: { flex: 1 },
 
-  meta: { marginTop: 2, fontSize: 9.5, color: INK_3 },
+  meta: { marginTop: 2, fontSize: 9.2, color: INK_3 },
 });
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -140,7 +142,7 @@ export function AtsResume() {
         </Section>
 
         <Section title="Projects">
-          {RESUME.projects.map((p) => (
+          {PROJECTS.map((p) => (
             <View key={p.title} style={s.entry} wrap={false}>
               <View style={s.entryHead}>
                 <Text style={s.entryTitle}>
