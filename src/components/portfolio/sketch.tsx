@@ -1952,7 +1952,7 @@ function RecoAdsSketch() {
             Bukit Bintang
           </text>
           <text className={s.label} x="41" y="68" fontSize="5.6">
-            Concourse LCD, 88% full
+            Concourse LCD, 50% full
           </text>
         </g>
       </svg>
