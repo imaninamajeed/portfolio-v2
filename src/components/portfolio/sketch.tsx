@@ -24,6 +24,7 @@ import {
   FileText,
   Gauge,
   House,
+  Images,
   LandPlot,
   LayoutDashboard,
   LayoutGrid,
@@ -31,7 +32,10 @@ import {
   List,
   ListTree,
   Map as MapIcon,
+  Megaphone,
+  MonitorPlay,
   Navigation,
+  Palette,
   PlugZap,
   RadioTower,
   Route,
@@ -49,6 +53,7 @@ import {
   Truck,
   UserCog,
   Users,
+  Wallet,
   Waypoints,
   type LucideIcon,
 } from "lucide-react";
@@ -528,7 +533,7 @@ function navRows(nav: NavGroups, rowHeight: number) {
   return rows;
 }
 
-/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailCMMS, CMMS Lite). */
+/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailCMMS, CMMS Lite, RecoAds). */
 function Sidebar({ rows, active, height = 244 }: { rows: ReturnType<typeof navRows>; active: string; height?: number }) {
   return (
     <>
@@ -1825,8 +1830,219 @@ function CmmsLiteSketch() {
   );
 }
 
+/* ---------- RecoAds ---------- */
+
+const ADS_ROWS = navRows(
+  [
+    [
+      "Advertiser",
+      [
+        [House, "Home"],
+        [Megaphone, "Campaigns"],
+        [Images, "Creatives"],
+        [MonitorPlay, "Media & Screens"],
+        [Calendar, "Bookings"],
+        [ChartColumn, "Analytics"],
+        [Wallet, "Billing & Wallet"],
+      ],
+    ],
+    [
+      "Account",
+      [
+        [Settings, "Profile & Settings"],
+        [Palette, "Appearance"],
+      ],
+    ],
+  ],
+  16,
+);
+const ADS_KPIS: Kpi4 = [
+  { label: "Screens", value: "168", note: "126 active", tone: s.smooth },
+  { label: "Locations", value: "72", note: "Across Malaysia" },
+  { label: "Live bookings", value: "42", note: "On air now", tone: s.data },
+  { label: "To review", value: "21", note: "With owners", tone: s.moderate },
+];
+// Map space is 120×194. Streets first, then the rail lines the stations sit on.
+const ADS_STREETS = "M-4 40L60 58L124 30M22 -4L34 90L16 198M-4 128L70 112L124 130M88 -4L82 84L104 198";
+const ADS_LINES: [string, string][] = [
+  [s.accentS, "M-4 66C22 70 34 88 52 90S82 84 92 104S104 150 124 166"],
+  [s.dataS, "M58 -4C54 30 50 60 52 90S40 150 46 198"],
+];
+/** Screens near each other, as [x, y, how many]. */
+const ADS_CLUSTERS: [number, number, number][] = [
+  [26, 74, 6],
+  [94, 110, 9],
+  [45, 140, 4],
+];
+/** A screen's September: booked stretches as [first day, last day]. */
+const ADS_SCREENS: { name: string; booked: [number, number][]; pick?: [number, number] }[] = [
+  { name: "Concourse LCD", booked: [[1, 9], [25, 30]], pick: [12, 23] },
+  { name: "Platform 01", booked: [[4, 16]] },
+  { name: "Video wall", booked: [[1, 14], [15, 30]] },
+];
+const ADS_DAY = 92 / 30;
+const ADS_STEPS: { label: string; who: string; icon: LucideIcon }[] = [
+  { label: "Pay", who: "Advertiser", icon: Wallet },
+  { label: "Review", who: "Media owner", icon: ClipboardCheck },
+  { label: "Confirm", who: "Media owner", icon: Check },
+  { label: "Live", who: "On screen", icon: MonitorPlay },
+];
+
+/**
+ * RecoAds' Media & Screens: the map of screens, one location's dates with a free stretch picked,
+ * and the steps the booking goes through. Labels and headline figures come from the app and its
+ * simulated seed data; the map and the booked dates are illustrative. Follows the theme like the
+ * sketches above.
+ */
+function RecoAdsSketch() {
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar */}
+      <rect className={s.volt} x="14" y="14" width="18" height="18" rx="5" />
+      <path className={s.inkS} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M18 18.5h10v6.5h-10zM23 25v3M20.5 28h5" />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        RecoAds
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        Digital billboard marketplace
+      </text>
+      <rect className={s.field} x="176" y="15" width="118" height="16" rx="8" />
+      <Search className={s.navIcon} x={182} y={19.5} width={7} height={7} />
+      <text className={s.label} x="193" y="25.2" fontSize="6">
+        Screen, campaign or order
+      </text>
+      <rect className={s.volt} x="300" y="15" width="88" height="16" rx="8" />
+      <text className={s.ink} x="344" y="25.3" fontSize="6.4" textAnchor="middle">
+        3 workspaces
+      </text>
+
+      <Sidebar rows={ADS_ROWS} active="Media & Screens" />
+      <Figures items={ADS_KPIS} />
+
+      {/* Media map. The nested svg clips the streets to it. */}
+      <rect className={s.ground} x="112" y="92" width="120" height="194" rx="8" />
+      <svg x="112" y="92" width="120" height="194" viewBox="0 0 120 194">
+        <path className={s.street} strokeWidth="3" d={ADS_STREETS} />
+        {ADS_LINES.map(([tone, d]) => (
+          <g key={d}>
+            <path className={s.casing} strokeWidth="4.6" d={d} />
+            <path className={clsx(s.corridor, tone)} strokeWidth="2.2" d={d} />
+          </g>
+        ))}
+        {ADS_CLUSTERS.map(([x, y, count]) => (
+          <g key={`${x}-${y}`}>
+            <circle className={s.cluster} cx={x} cy={y} r="7" />
+            <text className={s.strong} x={x} y={y + 2.2} fontSize="6.4" fontWeight="600" textAnchor="middle">
+              {count}
+            </text>
+          </g>
+        ))}
+        {/* The chosen location */}
+        <circle className={clsx(s.volt, s.ping)} cx="70" cy="87" r="5" />
+        <rect className={clsx(s.volt, s.dot)} x="63.5" y="80.5" width="13" height="13" rx="3.6" />
+        <MonitorPlay className={s.stepIcon} x={66.5} y={83.5} width={7} height={7} />
+        <g className={s.read}>
+          <rect className={s.chip} x="36" y="50" width="70" height="23" rx="4" />
+          <text className={s.strong} x="41" y="59.4" fontSize="6" fontWeight="600">
+            Bukit Bintang
+          </text>
+          <text className={s.label} x="41" y="68" fontSize="5.6">
+            Concourse LCD, 88% full
+          </text>
+        </g>
+      </svg>
+      <rect className={s.osdBg} x="118" y="98" width="46" height="13" rx="4" />
+      <text className={s.osd} x="141" y="106.8" fontSize="6" textAnchor="middle">
+        Media map
+      </text>
+
+      {/* Dates: what is taken, and the free stretch being booked */}
+      <rect className={s.aPanel} x="238" y="92" width="150" height="112" rx="8" />
+      <text className={s.strong} x="246" y="105" fontSize="6.6" fontWeight="600">
+        Bukit Bintang
+      </text>
+      <text className={s.label} x="380" y="105" fontSize="5.6" textAnchor="end">
+        September
+      </text>
+      {[1, 10, 20, 30].map((day) => (
+        <text key={day} className={s.dim} x={288 + (day - 0.5) * ADS_DAY} y="117" fontSize="5.2" textAnchor="middle">
+          {day}
+        </text>
+      ))}
+      {ADS_SCREENS.map(({ name, booked, pick }, row) => {
+        const y = 122 + row * 17;
+        return (
+          <g key={name}>
+            <text className={pick ? s.strong : s.label} x="246" y={y + 7.4} fontSize="5.4" fontWeight={pick ? 600 : 400}>
+              {name}
+            </text>
+            <rect className={s.field} x="288" y={y} width="92" height="11" rx="3" />
+            {booked.map(([from, to], i) => (
+              <rect key={from} className={clsx(s.data, s.barx)} style={delay(0.1 + (row + i) * 0.1)} x={288 + (from - 1) * ADS_DAY + 0.8} y={y + 1.6} width={(to - from + 1) * ADS_DAY - 1.6} height="7.8" rx="2" />
+            ))}
+            {pick && (
+              <>
+                <rect className={clsx(s.volt, s.barx)} style={delay(0.5)} x={288 + (pick[0] - 1) * ADS_DAY} y={y + 1.6} width={(pick[1] - pick[0] + 1) * ADS_DAY} height="7.8" rx="2" />
+                <rect className={clsx(s.accentS, s.glow)} strokeWidth="1.2" x={288 + (pick[0] - 1) * ADS_DAY - 1.4} y={y + 0.2} width={(pick[1] - pick[0] + 1) * ADS_DAY + 2.8} height="10.6" rx="3" />
+              </>
+            )}
+          </g>
+        );
+      })}
+      <rect className={s.data} x="246" y="178.4" width="6" height="3" rx="1.5" />
+      <text className={s.label} x="254" y="182" fontSize="5.4">
+        Booked
+      </text>
+      <rect className={s.volt} x="280" y="178.4" width="6" height="3" rx="1.5" />
+      <text className={s.label} x="288" y="182" fontSize="5.4">
+        Your dates
+      </text>
+      <text className={s.strong} x="246" y="196" fontSize="6" fontWeight="600">
+        12 to 23 Sep is free
+      </text>
+      <rect className={s.volt} x="336" y="187" width="44" height="12.6" rx="4" />
+      <text className={s.ink} x="358" y="195.4" fontSize="6" textAnchor="middle">
+        Book screen
+      </text>
+
+      {/* The booking's path through the three workspaces */}
+      <rect className={s.aPanel} x="238" y="210" width="150" height="76" rx="8" />
+      <text className={s.strong} x="246" y="223" fontSize="6.6" fontWeight="600">
+        Booking progress
+      </text>
+      <text className={s.label} x="380" y="223" fontSize="5.6" textAnchor="end">
+        Paid, in review
+      </text>
+      <path className={s.aLine} strokeWidth="1.6" d="M262 245H364" />
+      <path className={s.accentS} strokeWidth="1.6" d="M262 245H296" />
+      {ADS_STEPS.map(({ label, who, icon: StepIcon }, i) => {
+        const x = 262 + i * 34;
+        const reached = i < 2;
+        return (
+          <g key={label}>
+            {i === 1 && <circle className={clsx(s.accentS, s.glow)} strokeWidth="1.2" cx={x} cy="245" r="10" />}
+            <circle className={reached ? s.volt : s.field} cx={x} cy="245" r="7.4" />
+            <StepIcon className={reached ? s.stepIcon : s.navIcon} x={x - 3.5} y={241.5} width={7} height={7} />
+            <text className={reached ? s.strong : s.label} x={x} y="264" fontSize="6" fontWeight="600" textAnchor="middle">
+              {label}
+            </text>
+            <text className={s.label} x={x} y="272.4" fontSize="5" textAnchor="middle">
+              {who}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** Sketches that follow the site theme; the rest always draw a dark screen. */
-export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite"]);
+export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite", "recoads"]);
 
 const SKETCHES: Record<SketchKind, () => ReactNode> = {
   table: TableSketch,
@@ -1839,6 +2055,7 @@ const SKETCHES: Record<SketchKind, () => ReactNode> = {
   isobar: IsobarSketch,
   "cmms-rail": RailCmmsSketch,
   "road-cmms-lite": CmmsLiteSketch,
+  recoads: RecoAdsSketch,
 };
 
 /** Animated stand-in for a project screenshot. */

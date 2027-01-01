@@ -224,6 +224,22 @@ export const RESUME = {
       atsPdf: false,
     },
     {
+      title: "RecoAds",
+      subtitle: "Digital billboard marketplace",
+      year: 2026,
+      status: "Working prototype",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Leaflet", "Recharts", "FastAPI", "pytest", "Docker"],
+      bullets: [
+        "Rebuilt an existing company product from the ground up as a full-stack prototype, with advertiser, media-owner and platform workspaces: all 136 commits in the new codebase.",
+        "Built the booking flow in FastAPI, from payment and review to going live, with checks for overlapping dates, campaign budgets and expired holds.",
+        "Designed the media map, wallet, invoices, payouts and refunds on simulated data, with role-based access and records kept separate for each organisation.",
+      ],
+      link: { label: "demo.recogine.com", href: "https://demo.recogine.com:9443/recoads/login" },
+      caseId: "recoads",
+      portfolioPdf: false,
+      atsPdf: false,
+    },
+    {
       title: "ANPR Vision",
       subtitle: "Plate-recognition interfaces",
       year: 2026,

@@ -19,6 +19,7 @@ export type IconName =
   | "scan-eye"
   | "cctv"
   | "siren"
+  | "megaphone"
   | "cloud-sun"
   | "layout-template"
   | "chart-line"
@@ -33,13 +34,14 @@ export type IconName =
 export type ProjectStatus = "Prototype" | "Working prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
-export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite";
+export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite" | "recoads";
 
 export type CaseId =
   | "kkr-nitmc-dashboard"
   | "cmms-plus"
   | "cmms-rail"
   | "road-cmms-lite"
+  | "recoads"
   | "analytics-presentation"
   | "mrt-operations-monitor"
   | "roadperfect"
@@ -266,6 +268,37 @@ export const CASES: CaseStudy[] = [
     ],
     result: "A working prototype on demo data for the MRT Kajang and Putrajaya lines, built to run in the operator’s own data centre.",
     stack: ["React", "TypeScript", "Fastify", "PostgreSQL", "Three.js", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zod", "Kysely", "NATS", "Keycloak", "Docker", "Playwright"],
+  },
+  {
+    id: "recoads",
+    title: "RecoAds",
+    short: "RecoAds",
+    icon: "megaphone",
+    domain: "Advertising marketplace",
+    year: 2026,
+    status: "Working prototype",
+    line: "A marketplace for digital billboards: advertisers book screens, media owners approve, the platform settles.",
+    role: "Product design, full-stack engineering, demo data",
+    sketch: "recoads",
+    links: [
+      { label: "Live demo", href: "https://demo.recogine.com:9443/recoads/login", icon: "external-link", primary: true },
+    ],
+    metrics: [
+      { v: "3", l: "workspaces: advertiser, media owner, platform" },
+      { v: "168", l: "simulated screens at 72 locations" },
+      { v: "136", l: "of 136 commits in the rebuild" },
+    ],
+    problem: "Booking one billboard involves a buyer, a media owner and a platform team, and each needs a different view of the same order and the same money.",
+    did: [
+      "Rebuilt Recogine’s existing RecoAds product from the ground up in Next.js and FastAPI, in a new codebase",
+      "One booking followed through three workspaces: pay, review, confirm, go live",
+      "Media map with clustered screens, each with its rate, occupancy and how its figures were estimated",
+      "Booking rules in the API: no overlapping dates, no spending past the campaign budget, and unpaid holds expire",
+      "Each organisation sees only its own records, and campaign editors can’t see or touch billing",
+      "Wallet, invoices, payouts and refunds traced back to the order, with money kept in whole sen",
+    ],
+    result: "A working prototype anyone can try by picking a persona at sign-in. Screens, rates and audience figures are simulated, and naming a network doesn’t imply a partnership.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Table", "Leaflet", "Recharts", "FastAPI", "Pydantic", "pytest", "Docker"],
   },
   {
     id: "kkr-nitmc-dashboard",
@@ -502,6 +535,7 @@ export const CASES: CaseStudy[] = [
 export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, FastAPI, MapLibre", status: "In progress", caseId: "roadperfect" },
   { year: 2026, title: "RailCMMS", desc: "Rail maintenance with safety rules built in", domain: "Operations", stack: "React, Fastify, PostgreSQL", status: "Working prototype", caseId: "cmms-rail" },
+  { year: 2026, title: "RecoAds", desc: "Digital billboards, booked and settled", domain: "Marketplace", stack: "Next.js, FastAPI, Leaflet", status: "Working prototype", caseId: "recoads" },
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance operations for every role", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
   { year: 2026, title: "HxGN EAM Workspace", desc: "Live enterprise records, safely read-only", domain: "Operations", stack: "Next.js, FastAPI, REST", status: "Prototype", caseId: "cmms-plus" },
