@@ -177,7 +177,7 @@ export const RESUME = {
       stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "FastAPI", "Docker"],
       bullets: [
         "Designed five role-based views (management, technician, control room, asset, incident) with shared table, filter, export and notification patterns.",
-        "Built a FastAPI proxy for read-only HxGN EAM assets, work orders and maintenance schedules, alongside a mock-data demo.",
+        "Built a FastAPI proxy for read-only HxGN EAM assets, work orders and maintenance schedules, plus a mock demo.",
       ],
       caseId: "cmms-plus",
     },
@@ -238,6 +238,19 @@ export const RESUME = {
       caseId: "recoads",
       portfolioPdf: false,
       atsPdf: false,
+    },
+    {
+      title: "AirMaster AerOps",
+      subtitle: "Air operations & aircraft maintenance",
+      year: 2026,
+      status: "Working prototype",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Leaflet", "Recharts", "FastAPI", "Docker"],
+      bullets: [
+        "Built a full-stack prototype linking missions, aircraft, crew, weather and maintenance on fictional data.",
+        "Added nine-role access checks in FastAPI, mission approval with an audit log, and aircraft tracking maps.",
+      ],
+      caseId: "airmaster",
+      portfolioPdf: false,
     },
     {
       title: "ANPR Vision",
