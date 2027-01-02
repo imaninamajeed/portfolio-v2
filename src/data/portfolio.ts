@@ -20,6 +20,7 @@ export type IconName =
   | "cctv"
   | "siren"
   | "megaphone"
+  | "plane"
   | "cloud-sun"
   | "layout-template"
   | "chart-line"
@@ -34,7 +35,7 @@ export type IconName =
 export type ProjectStatus = "Prototype" | "Working prototype" | "Completed" | "In progress" | "Concept";
 
 /** Which animated interface sketch to draw when a case has no screenshot. */
-export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite" | "recoads" | "cmms-plus";
+export type SketchKind = "map" | "table" | "periods" | "line" | "anpr" | "nitmc" | "roadperfect" | "isobar" | "cmms-rail" | "road-cmms-lite" | "recoads" | "cmms-plus" | "airmaster";
 
 export type CaseId =
   | "kkr-nitmc-dashboard"
@@ -42,6 +43,7 @@ export type CaseId =
   | "cmms-rail"
   | "road-cmms-lite"
   | "recoads"
+  | "airmaster"
   | "analytics-presentation"
   | "mrt-operations-monitor"
   | "roadperfect"
@@ -303,6 +305,34 @@ export const CASES: CaseStudy[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Table", "Leaflet", "Recharts", "FastAPI", "Pydantic", "pytest", "Docker"],
   },
   {
+    id: "airmaster",
+    title: "AirMaster AerOps",
+    short: "AirMaster",
+    icon: "plane",
+    domain: "Air operations",
+    year: 2026,
+    status: "Working prototype",
+    line: "One command-centre view of missions, aircraft, crew and maintenance, so a grounded helicopter shows up everywhere it matters.",
+    role: "Product design, full-stack engineering, demo data",
+    sketch: "airmaster",
+    metrics: [
+      { v: "9", l: "roles, commander to maintenance officer" },
+      { v: "61", l: "simulated aircraft and drones" },
+      { v: "8", l: "bases in the demo data" },
+    ],
+    problem: "Whether a mission can fly depends on aircraft, crew, weather and maintenance records that usually sit apart.",
+    did: [
+      "Command centre that brings missions, readiness, alerts, weather and maintenance blockers onto one page",
+      "Linked records: an overdue inspection and an open fault on one helicopter lead to its work order, its alert and the mission it delays",
+      "Tracking maps that say whether each position is live, delayed or last known, without relying on colour",
+      "Missions move through set stages, from draft to completed, and every step is written to the audit log",
+      "Nine roles decide which pages each person sees, and the API checks permissions again on every change",
+      "Flight logs, weather, emergencies, personnel currency, reports and a briefing room in the same app",
+    ],
+    result: "A working prototype for an air-operations unit, used to show the whole workflow end to end. All records are fictional, tracking is simulated, and it isn’t connected to any live system.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Leaflet", "Recharts", "FastAPI", "Pydantic", "Docker", "Traefik"],
+  },
+  {
     id: "kkr-nitmc-dashboard",
     title: "KKR NITMC Dashboard",
     short: "KKR NITMC",
@@ -544,6 +574,7 @@ export const ARCHIVE: ArchiveEntry[] = [
   { year: 2026, title: "RoadPerfect", desc: "AI road inspection to verified repair", domain: "Operations", stack: "Next.js, FastAPI, MapLibre", status: "In progress", caseId: "roadperfect" },
   { year: 2026, title: "RailMaster CMMSRail", desc: "Rail maintenance with safety rules built in", domain: "Operations", stack: "React, Fastify, PostgreSQL", status: "Working prototype", caseId: "cmms-rail" },
   { year: 2026, title: "RecoAds", desc: "Digital billboards, booked and settled", domain: "Marketplace", stack: "Next.js, FastAPI, Leaflet", status: "Working prototype", caseId: "recoads" },
+  { year: 2026, title: "AirMaster AerOps", desc: "Missions, aircraft and maintenance in one view", domain: "Operations", stack: "Next.js, FastAPI, Leaflet", status: "Working prototype", caseId: "airmaster" },
   { year: 2026, title: "KKR NITMC Dashboard", desc: "Traffic & transit operations in one place", domain: "Operations", stack: "Next.js, TS, Recharts", status: "Prototype", caseId: "kkr-nitmc-dashboard" },
   { year: 2026, title: "CMMS Plus", desc: "Maintenance views on read-only HxGN EAM data", domain: "Operations", stack: "Next.js, TS, FastAPI", status: "Prototype", caseId: "cmms-plus" },
   { year: 2026, title: "RoadMaster CMMS Lite", desc: "Highway assets, work and stock in one place", domain: "Operations", stack: "React, FastAPI, Leaflet", status: "Working prototype", caseId: "road-cmms-lite" },

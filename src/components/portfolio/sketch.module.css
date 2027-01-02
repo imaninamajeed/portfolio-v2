@@ -117,7 +117,7 @@
   }
 }
 
-/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds, CMMS Plus). Unlike the other sketches (always a dark
+/* ---------- Labelled scenes (ARM VINO, KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds, CMMS Plus, AirMaster AerOps). Unlike the other sketches (always a dark
    screen) they follow the theme: night scene in dark, day scene in light. */
 .scene {
   --a-bg: var(--screen);
@@ -421,6 +421,7 @@
 .heavyIcon,
 .moderateIcon,
 .smoothIcon,
+.onTone,
 .busIcon,
 .stepIcon {
   font-size: 7px;
@@ -613,4 +614,9 @@
 }
 .smoothIcon {
   color: var(--a-smooth);
+}
+
+/* ---------- AirMaster AerOps: an icon on a solid status marker */
+.onTone {
+  color: #fff;
 }

@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import {
   Activity,
+  Bell,
   BookOpen,
   Box,
   Boxes,
@@ -17,6 +18,7 @@ import {
   ClipboardList,
   Cloud,
   CloudRain,
+  CloudSun,
   Command,
   Cpu,
   DatabaseZap,
@@ -42,6 +44,8 @@ import {
   MonitorPlay,
   Navigation,
   Palette,
+  Plane,
+  PlaneTakeoff,
   PlugZap,
   Radar,
   RadioTower,
@@ -55,6 +59,7 @@ import {
   Siren,
   Smartphone,
   Sparkles,
+  Target,
   TrainFront,
   TrendingDown,
   TrendingUp,
@@ -64,6 +69,7 @@ import {
   Users,
   Wallet,
   Waypoints,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -542,7 +548,7 @@ function navRows(nav: NavGroups, rowHeight: number) {
   return rows;
 }
 
-/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds, CMMS Plus). */
+/** The app's own sidebar with one page open (KKR NITMC, RoadPerfect, Isobar, RailMaster CMMSRail, CMMS Lite, RecoAds, CMMS Plus, AirMaster AerOps). */
 function Sidebar({ rows, active, height = 244 }: { rows: ReturnType<typeof navRows>; active: string; height?: number }) {
   return (
     <>
@@ -1613,12 +1619,13 @@ const geo = (lat: number, lon: number): [number, number] => [
 ];
 const geoPath = (points: [number, number][]) => `M${points.map((p) => geo(...p).join(" ")).join("L")}`;
 // Peninsular Malaysia, simplified: down the west coast, up the east, back along the Thai border
-const LITE_LAND = `${geoPath([
+const PENINSULA: [number, number][] = [
   [6.45, 100.13], [6.1, 100.3], [5.65, 100.36], [5.1, 100.38], [4.75, 100.6], [4.2, 100.6], [3.95, 100.75], [3.35, 101.2],
   [3, 101.3], [2.75, 101.48], [2.48, 101.82], [2.2, 102.2], [2, 102.55], [1.75, 102.95], [1.3, 103.45], [1.45, 103.8],
   [1.35, 104.2], [1.8, 104.1], [2.4, 103.86], [2.8, 103.52], [3.4, 103.46], [3.8, 103.4], [4.25, 103.5], [4.8, 103.46],
   [5.38, 103.2], [5.8, 102.62], [6.2, 102.12], [5.78, 101.95], [5.72, 101.6], [5.95, 101.1], [6.25, 100.86], [6.5, 100.72], [6.68, 100.3],
-])}Z`;
+];
+const LITE_LAND = `${geoPath(PENINSULA)}Z`;
 // Expressways through the places in the app's own demo network
 const LITE_E1 = geoPath([[6.48, 100.42], [6.15, 100.38], [5.82, 100.47], [5.31, 100.46], [4.85, 100.76], [4.54, 101.11], [4, 101.34], [3.68, 101.52], [3.32, 101.58], [3.21, 101.57]]);
 const LITE_E2 = geoPath([[3.065, 101.706], [2.818, 101.798], [2.725, 101.938], [2.548, 102.048], [2.27, 102.283], [2.15, 102.73], [2.016, 103.066], [1.917, 103.183], [1.66, 103.6], [1.537, 103.657]]);
@@ -2262,8 +2269,208 @@ function CmmsPlusSketch() {
   );
 }
 
+const AERO_ROWS = navRows(
+  [
+    ["Emergency", [[Siren, "Emergency Board"]]],
+    [
+      "Operations",
+      [
+        [LayoutDashboard, "Command Centre"],
+        [Target, "Missions"],
+        [PlaneTakeoff, "Movement Board"],
+        [Bell, "Alerts"],
+      ],
+    ],
+    ["Tracking", [[Navigation, "Aircraft Tracking"]]],
+    ["Environment", [[CloudSun, "Weather"]]],
+    [
+      "Assets",
+      [
+        [Plane, "Aircraft"],
+        [Wrench, "Maintenance"],
+      ],
+    ],
+    [
+      "Management",
+      [
+        [Users, "Personnel"],
+        [ChartColumn, "Reports"],
+      ],
+    ],
+  ],
+  12.2,
+);
+const AERO_KPIS: Kpi4 = [
+  { label: "Active missions", value: "4", note: "6 planned", tone: s.data },
+  { label: "Aircraft ready", value: "18/23", note: "2 not ready", tone: s.heavy },
+  { label: "Drones ready", value: "34/38", note: "1 not ready", tone: s.moderate },
+  { label: "Active alerts", value: "10", note: "Open now", tone: s.moderate },
+];
+/** Latitude and longitude to the whole scene's space, with both halves of Malaysia in the map panel. */
+const aeroGeo = (lat: number, lon: number): [number, number] => [
+  Math.round((120 + (lon - 99.8) * 13.2) * 10) / 10,
+  Math.round((99 + (7.2 - lat) * 13.2) * 10) / 10,
+];
+const aeroPath = (points: [number, number][]) => `M${points.map((p) => aeroGeo(...p).join(" ")).join("L")}Z`;
+// Sarawak and Sabah (with Brunei), simplified: along the north coast, then back down the land border
+const BORNEO: [number, number][] = [
+  [2.08, 109.65], [1.7, 110.3], [1.6, 111], [2.4, 111.35], [2.9, 112.5], [3.2, 113.05], [4, 113.8], [4.6, 114.1], [5, 115], [5.6, 115.6],
+  [6.2, 116.1], [7, 116.75], [6.9, 117.2], [6.4, 117.7], [5.9, 118.1], [5.4, 119.2], [5, 118.3], [4.3, 118.6], [4.2, 117.6], [4.35, 116.5],
+  [4.3, 115.8], [3.5, 115.6], [2.9, 115.1], [2, 114.7], [1.4, 113.5], [1.5, 112.2], [1, 111.5], [0.95, 110.5], [1.3, 109.9],
+];
+const AERO_LAND = [aeroPath(PENINSULA), aeroPath(BORNEO)];
+/** Bases, as [latitude, longitude]. */
+const AERO_BASES: [number, number][] = [
+  [3.13, 101.55],
+  [4.57, 101.09],
+  [3.78, 103.21],
+  [6.19, 100.4],
+  [5.9, 118.06],
+  [1.48, 110.34],
+  [4.32, 113.99],
+];
+const AERO_MISSIONS: [number, number][] = [
+  [6.34, 100.31],
+  [3.16, 101.71],
+  [1.55, 110.42],
+];
+const [HELI_X, HELI_Y] = aeroGeo(5.94, 116.05);
+const AERO_CAUSES: { title: string; status: string; tone: string }[] = [
+  { title: "100-hour inspection", status: "Overdue", tone: s.heavy },
+  { title: "Hydraulic pressure fault", status: "Investigating", tone: s.moderate },
+];
+const AERO_EFFECTS: { title: string; status: string; icon: LucideIcon; tone: string }[] = [
+  { title: "Work order", status: "Critical, in progress", icon: Wrench, tone: s.heavyIcon },
+  { title: "Alert", status: "Aircraft grounded", icon: Bell, tone: s.moderateIcon },
+  { title: "Coastal mission", status: "Delayed", icon: Target, tone: s.moderateIcon },
+];
+
+/**
+ * AirMaster AerOps' Command Centre told through its main demo story: one grounded helicopter, why it
+ * can't fly and what that holds up. Labels, figures, bases and statuses come from the app's fictional
+ * data; the coast is simplified and the client isn't named. Follows the theme like the sketches above.
+ */
+function AirMasterSketch() {
+  return (
+    <svg className={s.scene} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect className={s.aBg} x="-400" y="-200" width="1200" height="700" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} className={s.aGrid} d={`M${-400 + i * 40} -200V500M-400 ${-180 + i * 30}H800`} />
+      ))}
+
+      {/* App bar */}
+      <rect className={s.volt} x="14" y="14" width="18" height="18" rx="5" />
+      <Plane className={s.stepIcon} x={18} y={18} width={10} height={10} />
+      <text className={s.title} x="38" y="22.5" fontSize="9.5">
+        AirMaster AerOps
+      </text>
+      <text className={s.label} x="38" y="32" fontSize="6.2">
+        Air operations, fictional data
+      </text>
+      <rect className={s.field} x="196" y="15" width="122" height="16" rx="8" />
+      <Search className={s.navIcon} x={202} y={19.5} width={7} height={7} />
+      <text className={s.label} x="213" y="25.2" fontSize="6">
+        Mission, aircraft or work order
+      </text>
+      <rect className={s.volt} x="324" y="15" width="64" height="16" rx="8" />
+      <text className={s.ink} x="356" y="25.3" fontSize="6.4" textAnchor="middle">
+        9 roles
+      </text>
+
+      <Sidebar rows={AERO_ROWS} active="Command Centre" />
+      <Figures items={AERO_KPIS} />
+
+      {/* Bases and missions, with the grounded helicopter picked out */}
+      <rect className={s.ground} x="112" y="92" width="276" height="96" rx="8" />
+      {AERO_LAND.map((d) => (
+        <path key={d} className={s.land} d={d} />
+      ))}
+      {AERO_BASES.map(([lat, lon]) => {
+        const [x, y] = aeroGeo(lat, lon);
+        return <circle key={`${lat}-${lon}`} className={s.station} cx={x} cy={y} r="2.6" />;
+      })}
+      {AERO_MISSIONS.map(([lat, lon], i) => {
+        const [x, y] = aeroGeo(lat, lon);
+        return (
+          <g key={`${lat}-${lon}`}>
+            <circle className={clsx(s.data, s.ping)} style={{ animationDelay: `${i * 0.5}s` }} cx={x} cy={y} r="2.4" />
+            <circle className={clsx(s.data, s.dot)} cx={x} cy={y} r="3.2" />
+          </g>
+        );
+      })}
+      <circle className={clsx(s.heavyS, s.glow)} fill="none" strokeWidth="1.2" cx={HELI_X} cy={HELI_Y} r="9" />
+      <circle className={clsx(s.heavy, s.dot)} cx={HELI_X} cy={HELI_Y} r="6" />
+      <Plane className={s.onTone} x={HELI_X - 3.5} y={HELI_Y - 3.5} width={7} height={7} />
+      <rect className={s.chip} x={HELI_X - 84} y={HELI_Y - 11} width="70" height="22" rx="4" />
+      <text className={s.strong} x={HELI_X - 78} y={HELI_Y - 1.8} fontSize="6.2" fontWeight="600">
+        Heli 04
+      </text>
+      <text className={s.heavyText} x={HELI_X - 78} y={HELI_Y + 6.6} fontSize="5.6">
+        Grounded at base
+      </text>
+      <circle className={s.data} cx="198" cy="179" r="2.2" />
+      <text className={s.label} x="203" y="181" fontSize="5.4">
+        Mission
+      </text>
+      <circle className={s.station} cx="230" cy="179" r="2.2" />
+      <text className={s.label} x="235" y="181" fontSize="5.4">
+        Base
+      </text>
+
+      {/* Why it can't fly */}
+      <rect className={s.aPanel} x="112" y="194" width="130" height="92" rx="8" />
+      <text className={s.strong} x="120" y="207" fontSize="6.6" fontWeight="600">
+        Heli 04
+      </text>
+      <text className={s.heavyText} x="234" y="207" fontSize="6" fontWeight="600" textAnchor="end">
+        Not ready
+      </text>
+      {AERO_CAUSES.map(({ title, status, tone }, i) => {
+        const y = 215 + i * 24;
+        return (
+          <g key={title}>
+            <rect className={s.field} x="120" y={y} width="114" height="20" rx="4" />
+            <rect className={tone} x="120" y={y + 4} width="1.8" height="12" rx=".9" />
+            <text className={s.strong} x="127" y={y + 8.6} fontSize="5.8" fontWeight="600">
+              {title}
+            </text>
+            <text className={s.label} x="127" y={y + 16} fontSize="5.4">
+              {status}
+            </text>
+          </g>
+        );
+      })}
+      <text className={s.label} x="120" y="274" fontSize="5.6">
+        106.5 flying hours since inspection
+      </text>
+
+      {/* What that holds up */}
+      <path className={clsx(s.accentS, s.flow)} strokeWidth="1.4" strokeLinecap="round" d="M242 240H258" />
+      <rect className={s.aPanel} x="258" y="194" width="130" height="92" rx="8" />
+      <text className={s.strong} x="266" y="207" fontSize="6.6" fontWeight="600">
+        What it affects
+      </text>
+      {AERO_EFFECTS.map(({ title, status, icon: EffectIcon, tone }, i) => {
+        const y = 223 + i * 22;
+        return (
+          <g key={title} className={s.pop} style={delay(0.2 + i * 0.15)}>
+            <rect className={s.field} x="266" y={y - 7} width="15" height="15" rx="4" />
+            <EffectIcon className={tone} x={269.5} y={y - 3.5} width={8} height={8} />
+            <text className={s.strong} x="287" y={y - 0.6} fontSize="6" fontWeight="600">
+              {title}
+            </text>
+            <text className={s.label} x="287" y={y + 6.8} fontSize="5.4">
+              {status}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** Sketches that follow the site theme; the rest always draw a dark screen. */
-export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite", "recoads", "cmms-plus"]);
+export const THEMED_SKETCHES: ReadonlySet<SketchKind> = new Set(["anpr", "nitmc", "roadperfect", "isobar", "cmms-rail", "road-cmms-lite", "recoads", "cmms-plus", "airmaster"]);
 
 const SKETCHES: Record<SketchKind, () => ReactNode> = {
   table: TableSketch,
@@ -2278,6 +2485,7 @@ const SKETCHES: Record<SketchKind, () => ReactNode> = {
   "road-cmms-lite": CmmsLiteSketch,
   recoads: RecoAdsSketch,
   "cmms-plus": CmmsPlusSketch,
+  airmaster: AirMasterSketch,
 };
 
 /** Animated stand-in for a project screenshot. */
